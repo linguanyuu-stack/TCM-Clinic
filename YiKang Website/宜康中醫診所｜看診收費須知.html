@@ -1,0 +1,1018 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宜康中醫診所｜看診收費須知</title>
+<style>
+:root{
+  --ink:#33291f;
+  --cream:#faf3e5;
+  --board:#36493d;
+  --board2:#44594a;
+  --board-line:#5c7262;
+  --gold:#b8863d;
+  --gold-soft:#f1e2c2;
+  --terracotta:#ab5d3c;
+  --terracotta-soft:#f4ded1;
+  --sage:#5f7f63;
+  --sage-soft:#dfe9dd;
+  --card:#fffdf9;
+  --line:#e6d9bf;
+  --sub:#79705f;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;
+  background:var(--cream); color:var(--ink);
+  padding-bottom:40px;
+}
+/* ---------- header ---------- */
+header{
+  background:linear-gradient(180deg,var(--board),var(--board2));
+  color:var(--cream); padding:22px 20px 18px;
+  text-align:center; position:relative;
+}
+header .ring{
+  width:56px;height:56px;border-radius:50%;
+  background:rgba(255,255,255,0.12); border:2px solid rgba(255,255,255,0.35);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px; font-weight:900; margin:0 auto 10px;
+}
+header h1{ font-size:24px; font-weight:900; letter-spacing:2px;}
+header .sub{ font-size:12px; color:var(--gold-soft); margin-top:4px; letter-spacing:1px;}
+header .lineid{
+  display:inline-block; margin-top:12px; background:rgba(255,255,255,0.14);
+  border:1px solid rgba(255,255,255,0.3); border-radius:30px;
+  padding:6px 18px; font-size:12.5px; font-weight:700;
+}
+/* ---------- tab nav ---------- */
+nav.tabs{
+  position:sticky; top:0; z-index:50;
+  background:var(--board); display:flex; overflow-x:auto;
+  box-shadow:0 3px 10px rgba(0,0,0,0.15);
+  scrollbar-width:none;
+}
+nav.tabs::-webkit-scrollbar{display:none;}
+nav.tabs button{
+  flex:none; appearance:none; border:none; background:none; cursor:pointer;
+  color:#cdd6c9; font-family:inherit; font-size:12.5px; font-weight:700;
+  padding:12px 16px; display:flex; flex-direction:column; align-items:center; gap:3px;
+  border-bottom:3px solid transparent; transition:all .15s;
+  white-space:nowrap;
+}
+nav.tabs button .ic{ font-size:18px; }
+nav.tabs button.active{ color:#fff; background:var(--board2); border-bottom-color:var(--gold); }
+nav.tabs button:hover{ color:#fff; }
+
+/* ---------- language toolbar ---------- */
+.langbar{
+  background:#efe6d2; border-bottom:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; flex-wrap:wrap;
+  gap:6px; padding:8px 12px;
+}
+.langbar .lb{ font-size:11px; color:var(--sub); font-weight:700; margin-right:4px;}
+.langbar button{
+  appearance:none; border:1.3px solid var(--line); background:var(--card);
+  color:var(--ink); font-family:inherit; font-size:11.5px; font-weight:700;
+  padding:6px 13px; border-radius:20px; cursor:pointer; transition:all .15s;
+}
+.langbar button.active{ background:var(--board); color:#fff; border-color:var(--board); }
+.langbar button:hover{ border-color:var(--gold); }
+
+/* ---------- inline translation sub-line ---------- */
+.i18n-sub{
+  display:none; font-size:0.74em; font-weight:600; color:var(--gold);
+  margin-top:2px; line-height:1.35;
+}
+.i18n-sub.show{ display:block; }
+button .i18n-sub.show{ margin-top:1px; white-space:normal; max-width:90px; }
+.feebox .i18n-sub.show, .tiertag .i18n-sub.show{ display:none; } /* keep number boxes clean */
+td .i18n-sub.show{ color:var(--gold); }
+
+main{ max-width:880px; margin:0 auto; padding:22px 16px 10px; }
+.section{ display:none; animation:fade .25s ease; }
+.section.active{ display:block; }
+@keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);} }
+
+.sectitle{
+  background:linear-gradient(180deg,var(--board),var(--board2));
+  color:var(--cream); border-radius:12px;
+  padding:14px 18px; margin-bottom:14px;
+  display:flex; align-items:center; gap:12px;
+  box-shadow:0 3px 10px rgba(54,73,61,0.25);
+}
+.sectitle .ic{ font-size:26px; flex:none;}
+.sectitle .tx{ font-size:16.5px; font-weight:900; letter-spacing:1px;}
+.sectitle .sub{ font-size:11.5px; color:var(--gold-soft); font-weight:500; margin-top:2px;}
+
+/* ---------- id cards (registration fee) ---------- */
+.idgrid{ display:flex; flex-direction:column; gap:10px; margin-bottom:16px;}
+.idcard{
+  background:var(--card); border:1.5px solid var(--line); border-radius:14px;
+  padding:14px 16px; display:grid;
+  grid-template-columns:52px 160px 1fr;
+  grid-template-areas:"icon name fees";
+  align-items:center; gap:10px 14px;
+  box-shadow:0 2px 6px rgba(51,41,31,0.06);
+}
+.idcard .icwrap{ grid-area:icon; }
+.idcard .nm{ grid-area:name; }
+.idcard .fees{ grid-area:fees; }
+@media (max-width:700px){
+  .idcard{
+    grid-template-columns:48px 1fr;
+    grid-template-areas:"icon name" "fees fees";
+    row-gap:12px;
+  }
+  .idcard .fees{ grid-template-columns:1fr 1fr 1fr; gap:8px; }
+}
+@media (max-width:420px){
+  .idcard .fees{ grid-template-columns:1fr; gap:8px; }
+  .feebox{ display:flex; align-items:center; justify-content:space-between; padding:9px 12px; text-align:left;}
+  .feebox .vl{ margin-top:0; }
+  .tiertag{ margin-top:0; justify-content:flex-end; }
+}
+.idcard .icwrap{
+  width:46px;height:46px;border-radius:50%; background:var(--sage-soft);
+  display:flex;align-items:center;justify-content:center; font-size:22px;
+}
+.idcard .nm{ font-size:14px; font-weight:800; line-height:1.35;}
+.idcard .nm .en{ display:block; font-size:9.5px; color:var(--sub); font-weight:500; margin-top:2px;}
+.idcard .fees{ display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; }
+.feebox{ background:var(--sage-soft); border-radius:9px; text-align:center; padding:8px 4px;}
+.feebox.part{ background:#f1ede1; }
+.feebox .lb{ font-size:9.5px; color:var(--sub); font-weight:700;}
+.feebox .vl{ font-size:17px; font-weight:900; color:var(--board); margin-top:3px;}
+.tiertag{ display:flex; gap:5px; justify-content:center; margin-top:4px; flex-wrap:wrap;}
+.tiertag span{ font-size:8.5px; border-radius:6px; padding:2px 6px; font-weight:800;}
+.tiertag .t1{ background:var(--terracotta-soft); color:var(--terracotta); }
+.tiertag .t2{ background:var(--sage-soft); color:var(--sage); border:1px solid #c8d8c6;}
+
+.legend2{ display:flex; gap:16px; margin:2px 0 16px; font-size:11px; color:var(--sub); flex-wrap:wrap;}
+.legend2 .dot{ display:inline-flex; align-items:center; gap:5px;}
+.legend2 .sw{ width:11px;height:11px;border-radius:4px; display:inline-block;}
+
+/* ---------- note / warn box ---------- */
+.notebox{ background:var(--sage-soft); border-left:4px solid var(--sage); border-radius:0 10px 10px 0; padding:11px 14px; font-size:12.3px; color:#3c4b3e; line-height:1.75; margin-bottom:12px;}
+.notebox b{ color:var(--board); }
+.warnbox{ background:var(--terracotta-soft); border-left:4px solid var(--terracotta); border-radius:0 10px 10px 0; padding:11px 14px; font-size:12.3px; color:#5a3324; line-height:1.75; margin-bottom:12px;}
+.warnbox b{ color:var(--terracotta); }
+
+/* ---------- course flow diagram ---------- */
+.examplebox{ background:var(--card); border:1.5px dashed var(--board-line); border-radius:14px; padding:16px 18px; margin-bottom:14px;}
+.examplebox .tt{ font-size:13.5px; font-weight:900; color:var(--board); margin-bottom:12px;}
+.flowline{ display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:12px; overflow-x:auto; gap:4px; padding-bottom:4px;}
+.fnode{ display:flex; flex-direction:column; align-items:center; gap:5px; flex:none; width:70px;}
+.fnode .circ{
+  width:40px;height:40px;border-radius:50%; display:flex; align-items:center;justify-content:center;
+  font-size:15px; font-weight:900; color:#fff; box-shadow:0 2px 6px rgba(0,0,0,0.15);
+  background:var(--sage);
+}
+.fnode.first .circ{ background:var(--terracotta); }
+.fnode.reset .circ{ background:var(--terracotta); opacity:0.6;}
+.fnode .lb{ font-size:10px; color:var(--ink); font-weight:700; text-align:center; line-height:1.3;}
+.fnode .pr{ font-size:11.5px; color:var(--gold); font-weight:900;}
+.farrow{ flex:1; min-width:16px; height:2px; background:repeating-linear-gradient(90deg,var(--line) 0 5px,transparent 5px 9px); margin-top:19px;}
+.timeline{ display:flex; flex-wrap:wrap; gap:8px; }
+.tlitem{ background:#f6f1e4; border-radius:9px; padding:7px 11px; font-size:11.5px; color:var(--ink);}
+.tlitem b{ color:var(--terracotta); }
+
+/* ---------- day-tier mini table ---------- */
+.tierbox{ background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:14px 16px; margin-bottom:14px;}
+.tierbox .tt{ font-size:13px; font-weight:900; color:var(--board); margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+.tiergrid{ display:grid; grid-template-columns:repeat(5,1fr); gap:8px; }
+.tiercell{ background:#f6f1e4; border-radius:8px; text-align:center; padding:8px 2px;}
+.tiercell .d{ font-size:9px; color:var(--sub); font-weight:700;}
+.tiercell .p{ font-size:13px; font-weight:900; color:var(--terracotta); margin-top:3px;}
+@media (max-width:640px){ .tiergrid{ grid-template-columns:repeat(2,1fr);} }
+
+/* ---------- pricebox cards ---------- */
+.cardgrid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;}
+@media (max-width:640px){ .cardgrid{ grid-template-columns:1fr; } }
+.pcard{
+  background:var(--card); border:1.5px solid var(--line); border-radius:14px;
+  padding:11px 16px; display:flex; flex-wrap:wrap; align-items:center;
+  justify-content:space-between; column-gap:12px; row-gap:2px;
+  box-shadow:0 2px 6px rgba(51,41,31,0.06);
+}
+.pcard .hd{ display:flex; align-items:center; gap:10px; flex:1 1 auto; min-width:0;}
+.pcard .hd .icwrap{ width:36px;height:36px;border-radius:50%; background:var(--gold-soft); display:flex;align-items:center;justify-content:center; font-size:17px; flex:none;}
+.pcard .hd .nm{ font-size:13px; font-weight:800; color:var(--ink); line-height:1.35;}
+.pcard .pr{ font-size:19px; font-weight:900; color:var(--gold); flex:none; text-align:right; white-space:nowrap;}
+.pcard .pr .unit{ font-size:11px; color:var(--sub); font-weight:600; margin-left:3px;}
+.pcard .nt{ font-size:10.5px; color:var(--sub); line-height:1.5; flex:0 0 100%; padding-left:46px; margin-top:-1px;}
+.pcard.wide{ grid-column:1 / -1; }
+.pcard.wide .hd{ flex:1; }
+.pcard.wide .side{ text-align:right; flex:none; margin-left:12px;}
+
+/* ---------- simple table ---------- */
+.stable{ width:100%; border-collapse:separate; border-spacing:0; margin-bottom:14px; border-radius:12px; overflow:hidden; box-shadow:0 2px 6px rgba(51,41,31,0.06);}
+.stable th{ background:var(--board); color:var(--cream); font-size:11.5px; padding:10px 8px; text-align:center; font-weight:800;}
+.stable td{ background:var(--card); font-size:12.5px; padding:10px 8px; text-align:center; border-bottom:1px solid var(--line); color:var(--ink); font-weight:700;}
+.stable tr:last-child td{ border-bottom:none;}
+.stable tr:nth-child(even) td{ background:#f8f3e7; }
+
+/* ---------- capsule grid ---------- */
+.capgrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:14px;}
+@media (max-width:640px){ .capgrid{ grid-template-columns:repeat(2,1fr);} }
+.capcell{ background:var(--card); border:1.3px solid var(--line); border-radius:11px; padding:9px 11px; display:flex; align-items:center; gap:8px;}
+.capcell .ic{ font-size:16px; flex:none;}
+.capcell .tx{ flex:1; }
+.capcell .nm{ font-size:11px; font-weight:800; color:var(--ink); line-height:1.3;}
+.capcell .pr{ font-size:11px; font-weight:900; color:var(--gold); white-space:nowrap;}
+
+/* ---------- tea cards ---------- */
+.teagrid{ display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-bottom:16px;}
+@media (max-width:640px){ .teagrid{ grid-template-columns:1fr; } }
+.teacard{ background:var(--card); border:2px solid var(--gold-soft); border-radius:16px; padding:18px 16px; text-align:center; box-shadow:0 3px 10px rgba(184,134,61,0.12);}
+.teacard .ic{ width:56px;height:56px;border-radius:50%; background:var(--gold-soft); display:flex;align-items:center;justify-content:center; font-size:26px; margin:0 auto;}
+.teacard .nm{ font-size:15px; font-weight:900; color:var(--board); margin-top:10px;}
+.teacard .ds{ font-size:11px; color:var(--sub); line-height:1.7; margin-top:8px; text-align:left;}
+.teacard .pr{ font-size:19px; font-weight:900; color:var(--terracotta); margin-top:10px; padding-top:10px; border-top:1px dashed var(--line);}
+
+/* ---------- double card row (monthly limit) ---------- */
+.twogrid{ display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;}
+@media (max-width:640px){ .twogrid{ grid-template-columns:1fr;} }
+.limitcard{ background:var(--card); border:1.5px solid var(--line); border-radius:14px; padding:16px; text-align:center; box-shadow:0 2px 6px rgba(51,41,31,0.06);}
+.limitcard .ic{ font-size:28px; }
+.limitcard .nm{ font-size:12.5px; font-weight:800; margin-top:6px;}
+.limitcard .num{ font-size:28px; font-weight:900; color:var(--gold); margin-top:4px;}
+.limitcard .nt{ font-size:10.5px; color:var(--sub); margin-top:4px;}
+
+footer{ text-align:center; font-size:10.5px; color:var(--sub); padding:24px 16px; border-top:1px solid var(--line); margin-top:20px;}
+footer .brand{ font-weight:800; color:var(--board); margin-bottom:4px;}
+
+/* ---------- comic / visit-flow section ---------- */
+.comicflow{ display:flex; flex-direction:column; gap:0; margin-bottom:10px;}
+.comicpanel{
+  background:var(--card); border:2.5px solid var(--ink); border-radius:18px;
+  padding:16px 16px 14px; display:grid; grid-template-columns:72px 1fr; gap:14px;
+  align-items:center; position:relative; box-shadow:4px 4px 0 rgba(51,41,31,0.12);
+}
+.comicpanel .stepno{
+  position:absolute; top:-12px; left:-12px; width:30px;height:30px;border-radius:50%;
+  background:var(--terracotta); color:#fff; font-size:14px; font-weight:900;
+  display:flex;align-items:center;justify-content:center; border:2.5px solid var(--ink);
+  box-shadow:2px 2px 0 rgba(51,41,31,0.15); z-index:2;
+}
+.chibi{ width:72px; height:72px; flex:none; position:relative; }
+.chibi svg{ width:100%; height:100%; display:block; }
+.chibi .prop{
+  position:absolute; bottom:-4px; right:-6px; font-size:22px;
+  background:var(--cream); border:2px solid var(--ink); border-radius:50%;
+  width:30px;height:30px; display:flex;align-items:center;justify-content:center;
+  box-shadow:1.5px 1.5px 0 rgba(51,41,31,0.12);
+}
+.comicpanel .bubble{ min-width:0; }
+.comicpanel .bubble .tt{ font-size:14.5px; font-weight:900; color:var(--board); line-height:1.5;}
+.comicpanel .bubble .dd{ font-size:11.5px; color:var(--sub); line-height:1.6; margin-top:3px;}
+.flowarrow{
+  display:flex; align-items:center; justify-content:center; gap:6px;
+  color:var(--gold); font-size:20px; font-weight:900; padding:4px 0; margin-left:36px;
+}
+.flowarrow .ln{ width:2.5px; height:22px; background:repeating-linear-gradient(to bottom,var(--gold) 0 5px, transparent 5px 9px);}
+
+.branchlabel{
+  text-align:center; font-size:12.5px; font-weight:900; color:#fff; background:var(--sage);
+  border-radius:20px; padding:6px 16px; display:inline-block; margin:6px auto; box-shadow:2px 2px 0 rgba(51,41,31,0.12);
+}
+.branchrow{ display:flex; justify-content:center; width:100%; margin:4px 0 2px;}
+.branchgrid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; margin:6px 0 2px;}
+@media (max-width:640px){ .branchgrid{ grid-template-columns:1fr; } }
+.branchcol{ display:flex; flex-direction:column; gap:10px; }
+.branchcol .bchead{
+  text-align:center; font-size:12.5px; font-weight:900; color:var(--board);
+  background:var(--gold-soft); border-radius:12px; padding:7px 10px; border:1.5px dashed var(--gold);
+}
+.branchcol .comicpanel{ grid-template-columns:60px 1fr; padding:13px 13px 11px;}
+.branchcol .chibi{ width:60px;height:60px;}
+
+.mergearrow{ text-align:center; color:var(--gold); font-size:20px; font-weight:900; margin:6px 0;}
+
+.tipgrid{ display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin:14px 0;}
+@media (max-width:640px){ .tipgrid{ grid-template-columns:1fr; } }
+.tipcard{
+  background:var(--card); border:2px solid var(--line); border-radius:16px; padding:16px;
+  box-shadow:0 3px 10px rgba(51,41,31,0.06); position:relative;
+}
+.tipcard .tiphd{ display:flex; align-items:center; gap:10px; margin-bottom:8px;}
+.tipcard .tiphd .emoji{
+  width:40px;height:40px;border-radius:50%; background:var(--sage-soft); flex:none;
+  display:flex;align-items:center;justify-content:center; font-size:20px;
+}
+.tipcard .tiphd .tt{ font-size:13.5px; font-weight:900; color:var(--board);}
+.tipcard ul{ list-style:none; padding:0; margin:0;}
+.tipcard li{ font-size:11.5px; color:var(--sub); line-height:1.7; padding-left:18px; position:relative; margin-bottom:5px;}
+.tipcard li::before{ content:"●"; color:var(--gold); position:absolute; left:0; font-size:8px; top:5px;}
+.tipcard.warn{ border-color:var(--terracotta-soft); background:#fffaf7;}
+.tipcard.warn .tiphd .emoji{ background:var(--terracotta-soft); }
+
+.subsectitle{ display:flex; align-items:center; gap:10px; margin:22px 0 12px; }
+.subsectitle .bar{ width:5px; height:20px; background:var(--terracotta); border-radius:3px;}
+.subsectitle .tt{ font-size:15px; font-weight:900; color:var(--board);}
+.subsectitle .sub2{ font-size:11px; color:var(--sub); margin-top:2px;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="ring">宜康</div>
+  <h1>宜康中醫診所</h1>
+  <div class="sub">YI KANG TCM CLINIC · 看診收費須知</div>
+  <div class="lineid">💬 LINE 諮詢・掛號　ID：0977692900</div>
+</header>
+
+<nav class="tabs" id="tabnav">
+  <button class="tab-btn active" data-tab="t1" data-key="tab1"><span class="ic">🧾</span>掛號費</button>
+  <button class="tab-btn" data-tab="t2" data-key="tab2"><span class="ic">📅</span>療程說明</button>
+  <button class="tab-btn" data-tab="t3" data-key="tab3"><span class="ic">🪡</span>自費項目</button>
+  <button class="tab-btn" data-tab="t4" data-key="tab4"><span class="ic">⚖️</span>體重管理</button>
+  <button class="tab-btn" data-tab="t5" data-key="tab5"><span class="ic">🌿</span>科中藥粉</button>
+  <button class="tab-btn" data-tab="t6" data-key="tab6"><span class="ic">💊</span>自費膠囊</button>
+  <button class="tab-btn" data-tab="t7" data-key="tab7"><span class="ic">📋</span>看診須知</button>
+  <button class="tab-btn" data-tab="t8" data-key="tab8"><span class="ic">🍵</span>養生茶飲</button>
+  <button class="tab-btn" data-tab="t9" data-key="tab9"><span class="ic">🧑‍⚕️</span>看診流程</button>
+</nav>
+
+<div class="langbar" id="langbar">
+  <span class="lb">🌐 雙語顯示 / Bilingual：</span>
+  <button class="lang-btn active" data-lang="zh">中文</button>
+  <button class="lang-btn" data-lang="id">中文＋Indonesia</button>
+  <button class="lang-btn" data-lang="tl">中文＋Filipino</button>
+  <button class="lang-btn" data-lang="th">中文＋ภาษาไทย</button>
+  <button class="lang-btn" data-lang="vi">中文＋Tiếng Việt</button>
+</div>
+
+<main>
+
+<!-- ============ T1 掛號費 ============ -->
+<section class="section active" id="t1">
+  <div class="sectitle"><div class="ic">🧑‍🤝‍🧑</div><div><div class="tx" data-key="sec_reg_t">掛號費　依身份別收取</div><div class="sub" data-key="sec_reg_s">不同身份、不同療程次數，收費略有不同，請依下表對照</div></div></div>
+  <div class="idgrid">
+    <div class="idcard">
+      <div class="icwrap">🧍</div>
+      <div class="nm" data-key="id_general">一般民眾<span class="en">General Public</span></div>
+      <div class="fees">
+        <div class="feebox"><div class="lb">掛號費</div><div class="vl">100元</div><div class="tiertag"><span class="t2">不分次數・固定收費</span></div></div>
+        <div class="feebox part"><div class="lb">部份負擔</div><div class="vl">50元</div></div>
+        <div class="feebox part"><div class="lb">健保藥品負擔</div><div class="vl" style="font-size:12px">依天數計</div></div>
+      </div>
+    </div>
+    <div class="idcard">
+      <div class="icwrap">🌾</div>
+      <div class="nm" data-key="id_senior">敬老優待　滿65歲以上<span class="en">Senior 65+</span></div>
+      <div class="fees">
+        <div class="feebox"><div class="lb">掛號費</div><div class="vl">100元</div><div class="tiertag"><span class="t1">之1　100元</span><span class="t2">之2-6　50元</span></div></div>
+        <div class="feebox part"><div class="lb">部份負擔</div><div class="vl">50元</div></div>
+        <div class="feebox part"><div class="lb">健保藥品負擔</div><div class="vl" style="font-size:12px">依天數計</div></div>
+      </div>
+    </div>
+    <div class="idcard">
+      <div class="icwrap">♿</div>
+      <div class="nm" data-key="id_disability">身心障礙（肢手冊）<span class="en">Disability Card</span><span data-key="id_disability_note" style="display:block;font-size:10px;color:var(--terracotta);font-weight:700;margin-top:3px;">📎 看診請攜帶身心障礙手冊</span></div>
+      <div class="fees">
+        <div class="feebox"><div class="lb">掛號費</div><div class="vl">100元</div><div class="tiertag"><span class="t1">之1　100元</span><span class="t2">之2-6　50元</span></div></div>
+        <div class="feebox part"><div class="lb">部份負擔</div><div class="vl">50元</div></div>
+        <div class="feebox part"><div class="lb">健保藥品負擔</div><div class="vl" style="font-size:12px">依天數計</div></div>
+      </div>
+    </div>
+    <div class="idcard">
+      <div class="icwrap">🧒</div>
+      <div class="nm" data-key="id_child">3歲以下兒童<span class="en">Under 3 yrs</span></div>
+      <div class="fees">
+        <div class="feebox"><div class="lb">掛號費</div><div class="vl">100元</div><div class="tiertag"><span class="t2">不分次數・固定收費</span></div></div>
+        <div class="feebox part"><div class="lb">部份負擔</div><div class="vl">0元</div></div>
+        <div class="feebox part"><div class="lb">健保藥品負擔</div><div class="vl" style="font-size:12px">免收費</div></div>
+      </div>
+    </div>
+    <div class="idcard">
+      <div class="icwrap">🎖️</div>
+      <div class="nm" data-key="id_veteran">榮民<span class="en">Veteran</span></div>
+      <div class="fees">
+        <div class="feebox"><div class="lb">掛號費</div><div class="vl">100元</div><div class="tiertag"><span class="t2">不分次數・固定收費</span></div></div>
+        <div class="feebox part"><div class="lb">部份負擔</div><div class="vl">0元</div></div>
+        <div class="feebox part"><div class="lb">健保藥品負擔</div><div class="vl" style="font-size:12px">免收費</div></div>
+      </div>
+    </div>
+    <div class="idcard">
+      <div class="icwrap">🎗️</div>
+      <div class="nm" data-key="id_veteran65">榮民　65歲以上<span class="en">Veteran 65+</span></div>
+      <div class="fees">
+        <div class="feebox"><div class="lb">掛號費</div><div class="vl">50元</div><div class="tiertag"><span class="t2">不分次數・固定收費</span></div></div>
+        <div class="feebox part"><div class="lb">部份負擔</div><div class="vl">0元</div></div>
+        <div class="feebox part"><div class="lb">健保藥品負擔</div><div class="vl" style="font-size:12px">免收費</div></div>
+      </div>
+    </div>
+    <div class="idcard">
+      <div class="icwrap">💠</div>
+      <div class="nm" data-key="id_welfare">福保<span class="en">Welfare Insured</span></div>
+      <div class="fees">
+        <div class="feebox"><div class="lb">掛號費</div><div class="vl">50元</div><div class="tiertag"><span class="t2">不分次數・固定收費</span></div></div>
+        <div class="feebox part"><div class="lb">部份負擔</div><div class="vl">0元</div></div>
+        <div class="feebox part"><div class="lb">健保藥品負擔</div><div class="vl" style="font-size:12px">免收費</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="legend2">
+    <span class="dot" data-key="leg_t1"><span class="sw" style="background:var(--terracotta)"></span>之1＝療程第一次看診</span>
+    <span class="dot" data-key="leg_t2"><span class="sw" style="background:var(--sage)"></span>之2-6＝同一療程第2～6次看診</span>
+    <span class="dot">👉 什麼是「療程」？請見「療程說明」頁籤</span>
+  </div>
+
+  <div class="sectitle"><div class="ic">💰</div><div><div class="tx" data-key="sec_tier_t">健保藥品部份負擔　天數對照</div><div class="sub" data-key="sec_tier_s">一般民眾／敬老／身心障礙適用；3歲以下、榮民、福保皆免收費</div></div></div>
+  <div class="tiergrid">
+    <div class="tiercell"><div class="d">3-5天</div><div class="p">20元</div></div>
+    <div class="tiercell"><div class="d">6-7天</div><div class="p">40元</div></div>
+    <div class="tiercell"><div class="d">8-10天</div><div class="p">60元</div></div>
+    <div class="tiercell"><div class="d">11-13天</div><div class="p">80元</div></div>
+    <div class="tiercell"><div class="d">14-15天</div><div class="p">100元</div></div>
+    <div class="tiercell"><div class="d">16-18天</div><div class="p">120元</div></div>
+    <div class="tiercell"><div class="d">19-21天</div><div class="p">140元</div></div>
+    <div class="tiercell"><div class="d">22-23天</div><div class="p">160元</div></div>
+    <div class="tiercell"><div class="d">24-26天</div><div class="p">180元</div></div>
+    <div class="tiercell"><div class="d">27天以上</div><div class="p">200元</div></div>
+  </div>
+</section>
+
+<!-- ============ T2 療程說明 ============ -->
+<section class="section" id="t2">
+  <div class="sectitle"><div class="ic">🔄</div><div><div class="tx" data-key="sec_course_t">什麼是「一個療程」？</div><div class="sub" data-key="sec_course_s">30天內的針灸治療，以6次為一個療程單位</div></div></div>
+  <div class="notebox" data-key="note_course">
+    <b>簡單說：</b>只要在 <b>30天內</b> 回診針灸，就算同一個療程，最多可累計 <b>6次</b>。
+    第1次（之1）與第2～6次（之2-6）的掛號費<b>不同</b>，之2-6通常較便宜。<br>
+    若超過 <b>30天</b> 沒有回診，療程即重新計算，下一次回診會以「之1」價格起算。患者不需要、也不一定要把6次用完。
+  </div>
+  <div class="examplebox">
+    <div class="tt">📌 舉例說明（以敬老身份為例：之1 掛號費100元／之2-6 掛號費50元）</div>
+    <div class="flowline">
+      <div class="fnode first"><div class="circ">1</div><div class="lb">08/20<br>第一次</div><div class="pr">100元</div></div>
+      <div class="farrow"></div>
+      <div class="fnode"><div class="circ">2</div><div class="lb">08/21<br>第二次</div><div class="pr">50元</div></div>
+      <div class="farrow"></div>
+      <div class="fnode"><div class="circ">3</div><div class="lb">08/25<br>第三次</div><div class="pr">50元</div></div>
+      <div class="farrow"></div>
+      <div class="fnode"><div class="circ">4</div><div class="lb">09/02<br>第四次</div><div class="pr">50元</div></div>
+      <div class="farrow"></div>
+      <div class="fnode reset"><div class="circ">1</div><div class="lb">09/25<br>已超過30天</div><div class="pr">重新計算<br>100元</div></div>
+    </div>
+    <div class="timeline">
+      <div class="tlitem">08/20 → 08/21：<b>相隔1天</b>（在30天內）</div>
+      <div class="tlitem">08/20 → 09/02：<b>相隔13天</b>（仍在30天內，算第4次）</div>
+      <div class="tlitem">08/20 → 09/25：<b>相隔36天</b>（已超過30天，療程歸零重算）</div>
+    </div>
+  </div>
+  <div class="sectitle"><div class="ic">📆</div><div><div class="tx" data-key="sec_limit_t">每月看診次數限制</div><div class="sub" data-key="sec_limit_s">請留意以下健保規定，避免當日無法掛號或治療</div></div></div>
+  <div class="twogrid">
+    <div class="limitcard"><div class="ic">🪡</div><div class="nm" data-key="limit_acu">健保針灸　每月上限</div><div class="num">18次</div><div class="nt" data-key="nt_limitacu">第19次健保無法給付針灸治療</div></div>
+    <div class="limitcard"><div class="ic">🗂️</div><div class="nm" data-key="limit_card">掛號開卡　每月上限</div><div class="num">7次</div><div class="nt" data-key="nt_limitcard">第8次無法再開卡掛號</div></div>
+  </div>
+  <div class="warnbox" data-key="warn_booking">建議提早與櫃檯約定回診時間，避免白跑一趟。</div>
+</section>
+
+<!-- ============ T3 自費項目 ============ -->
+<section class="section" id="t3">
+  <div class="sectitle"><div class="ic">💛</div><div><div class="tx" data-key="sec_selfpay_t">健保＋自費　常見組合收費</div><div class="sub" data-key="sec_selfpay_s">以下為常見的內科、針灸、波動儀自費組合收費</div></div></div>
+  <div class="cardgrid">
+    <div class="pcard"><div class="hd"><div class="icwrap">💉</div><div class="nm" data-key="sp_1">內科＋自費針灸治療</div></div><div class="pr">200<span class="unit">元/次</span></div><div class="nt" data-key="nt_sp1">不含波動儀治療、不含藥布</div></div>
+    <div class="pcard"><div class="hd"><div class="icwrap">〰️</div><div class="nm" data-key="sp_2">內科＋波動儀治療</div></div><div class="pr">50<span class="unit">元/5分鐘</span></div><div class="nt" data-key="nt_sp2">不含藥布</div></div>
+    <div class="pcard"><div class="hd"><div class="icwrap">✨</div><div class="nm" data-key="sp_3">內科＋針灸＋波動儀</div></div><div class="pr">250<span class="unit">元/次</span></div><div class="nt" data-key="nt_sp3">三項合併治療</div></div>
+    <div class="pcard"><div class="hd"><div class="icwrap">🪡</div><div class="nm" data-key="sp_4">純自費針灸治療</div></div><div class="pr">350<span class="unit">元/次</span></div><div class="nt" data-key="nt_sp4">另加掛號費150元（依身份別可能不同）</div></div>
+    <div class="pcard"><div class="hd"><div class="icwrap">🌿</div><div class="nm" data-key="sp_5">自費拿科中藥粉</div></div><div class="pr">110<span class="unit">元起/天</span></div><div class="nt" data-key="nt_sp5">健保針灸療程搭配自費藥粉</div></div>
+    <div class="pcard"><div class="hd"><div class="icwrap">⚡</div><div class="nm" data-key="sp_6">自費電療／拔罐</div></div><div class="pr">350<span class="unit">元/次</span></div><div class="nt" data-key="nt_sp6">傷科項目，不含針灸</div></div>
+    <div class="pcard"><div class="hd"><div class="icwrap">✋</div><div class="nm" data-key="sp_7">刮痧／全息頭部刮痧／頸背滑罐</div></div><div class="pr">250<span class="unit">元/次</span></div><div class="nt" data-key="nt_sp7">單一部位</div></div>
+    <div class="pcard"><div class="hd"><div class="icwrap">➕</div><div class="nm" data-key="sp_8">波動儀治療　每加一部位</div></div><div class="pr">50<span class="unit">元/部位</span></div></div>
+    <div class="pcard"><div class="hd"><div class="icwrap">🔪</div><div class="nm" data-key="sp_9">小針刀（1個部位）</div></div><div class="pr">1200~1500<span class="unit">元起</span></div><div class="nt" data-key="nt_sp9">依部位與狀況評估</div></div>
+    <div class="pcard"><div class="hd"><div class="icwrap">🕯️</div><div class="nm" data-key="sp_moxa">艾粒</div></div><div class="pr">50<span class="unit">元/顆</span></div></div>
+    <div class="pcard"><div class="hd"><div class="icwrap">🩸</div><div class="nm" data-key="sp_blood">放血</div></div><div class="pr">600<span class="unit">元/部位</span></div></div>
+    <div class="pcard wide"><div class="hd"><div class="icwrap">💆</div><div class="nm">美顏針<br><span style="font-weight:500;color:var(--sub);font-size:10.5px;">局部(20-30針)／兩部位(50-60針)／全臉(70-100針)</span></div></div><div class="side"><div class="pr" style="font-size:18px;">800 / 1500 / 2500<span class="unit">元</span></div></div></div>
+    <div class="pcard wide"><div class="hd"><div class="icwrap">📝</div><div class="nm">押單開藥<br><span style="font-weight:500;color:var(--sub);font-size:10.5px;">依身份別另計掛號費・開藥天數最多7天</span></div></div><div class="side"><div class="pr" style="font-size:18px;">500<span class="unit">元＋掛號費</span></div></div></div>
+  </div>
+</section>
+
+<!-- ============ T4 體重管理 ============ -->
+<section class="section" id="t4">
+  <div class="sectitle"><div class="ic">⚖️</div><div><div class="tx" data-key="sec_weight_t">體重管理（減重）專案費用</div><div class="sub" data-key="sec_weight_s">115/11/01起適用　純自費／健保調體質二方案</div></div></div>
+  <table class="stable">
+    <tr><th data-key="th_weightdays">減重天數</th><th>7天</th><th>14天</th><th>21天</th><th>28天</th></tr>
+    <tr><td style="font-weight:800;" data-key="weight_row1">純自費減重（不分身份）</td><td>680元</td><td>1360元</td><td>2040元</td><td>2720元</td></tr>
+  </table>
+  <div class="notebox" data-key="note_weight1">
+    <b>純自費減重：</b>掛號費0元（櫃檯直接掛自費）。方案Ａ：純錠劑每日15顆（7天共105顆，無科中藥粉）。<br>
+    <b>不足7天：</b>以每天100元計算（例：10天＝680＋300＝980元；30天＝2720＋200＝2920元）。
+  </div>
+  <div class="notebox" data-key="note_weight2">
+    <b>健保調體質＋減重（一般身份7天820元起）：</b>掛號費50元＋部份負擔50元＋藥品部份負擔40元（依身份別）＋減重藥費680元起。<br>
+    方案Ａ：藥粉每日14g＋膠錠每日15顆＝680元（藥粉總量98g／膠錠105粒，皆為7天上限）。<br>
+    方案Ｂ：純膠錠每日30顆（7天共210顆）＝680元。
+  </div>
+  <div class="cardgrid">
+    <div class="pcard"><div class="hd"><div class="icwrap">🧵</div><div class="nm" data-key="thread_1">塑身埋線　一組12針</div></div><div class="pr">600<span class="unit">元</span></div></div>
+    <div class="pcard"><div class="hd"><div class="icwrap">🧵</div><div class="nm" data-key="thread_2">加做埋線　每盤（第3盤起）</div></div><div class="pr">500<span class="unit">元/盤</span></div><div class="nt" data-key="nt_thread2">1週加1盤1000元／2週加2盤2000元，以此類推</div></div>
+  </div>
+  <div class="warnbox" data-key="warn_overage">
+    <b>超量提醒：</b>科中藥粉每日最多14公克，超過部分每1公克加收10元（以上）；科中錠劑每日最多14顆，超過部分每1顆加收10元（以上）。
+    減重膠囊、錠劑超過規定顆數，每顆最少加收10元。所有加收金額一律取5的倍數，不收零頭。
+  </div>
+</section>
+
+<!-- ============ T5 科中藥粉 ============ -->
+<section class="section" id="t5">
+  <div class="sectitle"><div class="ic">📦</div><div><div class="tx" data-key="sec_powder_t">科中藥粉　天數與公克數對照</div><div class="sub" data-key="sec_powder_s">每日14公克為上限，依回診天數累計</div></div></div>
+  <table class="stable">
+    <tr><th data-key="th_powderdays">拿藥天數</th><th>7天</th><th>14天</th><th>21天</th><th>28天</th></tr>
+    <tr><td style="font-weight:800;" data-key="th_totalgrams">總公克數</td><td>98克</td><td>196克</td><td>294克</td><td>392克</td></tr>
+  </table>
+  <div class="sectitle"><div class="ic">💎</div><div><div class="tx" data-key="sec_herb_t">高價科中藥材　需另行加收</div><div class="sub" data-key="sec_herb_s">使用以下藥材時，每1公克需加收下列費用</div></div></div>
+  <div class="capgrid">
+    <div class="capcell"><div class="ic">🌱</div><div class="tx"><div class="nm" data-key="herb_ejiao">阿膠</div></div><div class="pr">10元/1g</div></div>
+    <div class="capcell"><div class="ic">🌱</div><div class="tx"><div class="nm" data-key="herb_sanqi">川七</div></div><div class="pr">10元/1g</div></div>
+    <div class="capcell"><div class="ic">🌱</div><div class="tx"><div class="nm" data-key="herb_ginseng">人參</div></div><div class="pr">20元/1g</div></div>
+    <div class="capcell"><div class="ic">🌸</div><div class="tx"><div class="nm" data-key="herb_honeysuckle">金銀花</div></div><div class="pr">10元/1g</div></div>
+    <div class="capcell"><div class="ic">🐛</div><div class="tx"><div class="nm" data-key="herb_leech">水蛭</div></div><div class="pr">15元/1g</div></div>
+    <div class="capcell"><div class="ic">🌱</div><div class="tx"><div class="nm" data-key="herb_americanginseng">西洋参粉</div></div><div class="pr">15元/1g</div></div>
+    <div class="capcell"><div class="ic">🌱</div><div class="tx"><div class="nm" data-key="herb_panax">粉光参</div></div><div class="pr">25元/1g</div></div>
+    <div class="capcell"><div class="ic">🦪</div><div class="tx"><div class="nm" data-key="herb_pearl">珍珠母粉</div></div><div class="pr">15元/1g</div></div>
+  </div>
+  <div class="notebox" data-key="note_herbextra">沒有掛體重管理專案，若有開立「麻杏薏甘」、「洋車前子粉」、「瓜拿納粉」等品項，每公克加收10元。</div>
+</section>
+
+<!-- ============ T6 自費膠囊 ============ -->
+<section class="section" id="t6">
+  <div class="sectitle"><div class="ic">💊</div><div><div class="tx" data-key="sec_cap_t">自費保健膠囊／錠劑　單價表</div><div class="sub" data-key="sec_cap_s">依醫師建議選用，價格以「每粒／每顆」計算</div></div></div>
+  <div class="capgrid">
+    <div class="capcell"><div class="ic">💊</div><div class="tx"><div class="nm" data-key="cap_liyan">立妍膠囊</div></div><div class="pr">10元/粒</div></div>
+    <div class="capcell"><div class="ic">💊</div><div class="tx"><div class="nm" data-key="cap_lituo">麗托膠囊</div></div><div class="pr">10元/粒</div></div>
+    <div class="capcell"><div class="ic">💊</div><div class="tx"><div class="nm" data-key="cap_herbalA">草本A膠囊</div></div><div class="pr">15元/粒</div></div>
+    <div class="capcell"><div class="ic">💊</div><div class="tx"><div class="nm" data-key="cap_guarana">瓜拿納膠囊</div></div><div class="pr">15元/粒</div></div>
+    <div class="capcell"><div class="ic">💊</div><div class="tx"><div class="nm" data-key="cap_shenshou">神授衛生湯</div></div><div class="pr">15元/粒</div></div>
+    <div class="capcell"><div class="ic">💊</div><div class="tx"><div class="nm" data-key="cap_scode">S密碼膠囊</div></div><div class="pr">15元/粒</div></div>
+    <div class="capcell"><div class="ic">💊</div><div class="tx"><div class="nm" data-key="cap_zangyu">藏玉膠囊</div></div><div class="pr">20元/粒</div></div>
+    <div class="capcell"><div class="ic">🟤</div><div class="tx"><div class="nm" data-key="cap_wuzi">五子衍宗丸</div></div><div class="pr">10元/粒</div></div>
+    <div class="capcell"><div class="ic">💊</div><div class="tx"><div class="nm" data-key="cap_redyeast">紅麴膠囊</div></div><div class="pr">15元/粒</div></div>
+    <div class="capcell"><div class="ic">💊</div><div class="tx"><div class="nm" data-key="cap_whitekidney">白腎豆膠囊</div></div><div class="pr">15元/粒</div></div>
+    <div class="capcell"><div class="ic">🟤</div><div class="tx"><div class="nm" data-key="cap_guifu">桂附地黃丸</div></div><div class="pr">10元/粒</div></div>
+    <div class="capcell"><div class="ic">💊</div><div class="tx"><div class="nm" data-key="cap_shucheng">舒呈膠囊</div></div><div class="pr">10元/粒</div></div>
+    <div class="capcell"><div class="ic">💊</div><div class="tx"><div class="nm" data-key="cap_valerian">纈草膠囊</div></div><div class="pr">10元/粒</div></div>
+    <div class="capcell"><div class="ic">🟤</div><div class="tx"><div class="nm" data-key="cap_qiju">杞菊地黃丸</div></div><div class="pr">10元/粒</div></div>
+    <div class="capcell"><div class="ic">💊</div><div class="tx"><div class="nm" data-key="cap_ranzi">燃漬膠囊</div></div><div class="pr">10元/粒</div></div>
+    <div class="capcell"><div class="ic">💊</div><div class="tx"><div class="nm" data-key="cap_coffee">咖啡膠囊</div></div><div class="pr">15元/粒</div></div>
+    <div class="capcell"><div class="ic">🟤</div><div class="tx"><div class="nm" data-key="cap_zhibai">知柏地黃丸</div></div><div class="pr">10元/粒</div></div>
+    <div class="capcell"><div class="ic">💊</div><div class="tx"><div class="nm" data-key="cap_chitosan">B甲殼素膠囊</div></div><div class="pr">15元/粒</div></div>
+    <div class="capcell"><div class="ic">💊</div><div class="tx"><div class="nm" data-key="cap_ginsengb">西洋参B群</div></div><div class="pr">15元/粒</div></div>
+    <div class="capcell"><div class="ic">🟤</div><div class="tx"><div class="nm" data-key="cap_guilu">健保龜鹿二仙錠</div></div><div class="pr">10元/錠</div></div>
+    <div class="capcell"><div class="ic">💊</div><div class="tx"><div class="nm" data-key="cap_shilideng">使麗登膠囊</div></div><div class="pr">10元/粒</div></div>
+    <div class="capcell"><div class="ic">🟤</div><div class="tx"><div class="nm" data-key="cap_rhubarb">大黃錠</div></div><div class="pr">10元/顆</div></div>
+  </div>
+  <div class="notebox" data-key="note_capvary">以上品項依個人體質與醫師處方調整，實際開立項目與數量請以診間醫囑及櫃檯結帳明細為準。</div>
+</section>
+
+<!-- ============ T7 看診須知 ============ -->
+<section class="section" id="t7">
+  <div class="sectitle"><div class="ic">✈️</div><div><div class="tx" data-key="sec_longmed_t">長天數用藥／出國拿藥</div><div class="sub" data-key="sec_longmed_s">拿取30天以上健保藥品，需配合以下規定</div></div></div>
+  <div class="notebox" data-key="note_longmed">
+    領取 <b>30天以上</b> 長期藥品，須提供相關證明並留存影本（例如：機票、船票或臥床證明）。<br>
+    出國拿藥 <b>31天以上</b>（最多可達90天），需檢附慢性病切結書及機票證明，建議提前告知櫃檯安排。
+  </div>
+  <div class="sectitle"><div class="ic">🧾</div><div><div class="tx" data-key="sec_cert_t">診斷證明・收據補印</div><div class="sub" data-key="sec_cert_s">如需申請以下文件，請洽櫃檯辦理</div></div></div>
+  <table class="stable">
+    <tr><th data-key="th_item">項目</th><th data-key="th_fee">費用</th></tr>
+    <tr><td data-key="fee_insurance">保險證明（含就醫明細表）</td><td>150元/份</td></tr>
+    <tr><td data-key="fee_leave">請假證明</td><td>100元/張</td></tr>
+    <tr><td data-key="fee_reprint">掛號收據／用藥收據補印</td><td>5元/張</td></tr>
+    <tr><td data-key="fee_stamp">申請保險相關收據加蓋章</td><td>40元/A4（標準單張計）</td></tr>
+  </table>
+  <div class="warnbox" data-key="warn_insurance">因意外傷害、挫傷、撞傷欲申請私人人壽保險者，請務必於<b>第一次看診時</b>告知醫師；療程結束後，請至櫃台申請診斷證明與收據。</div>
+</section>
+
+<!-- ============ T8 養生茶飲 ============ -->
+<section class="section" id="t8">
+  <div class="sectitle"><div class="ic">🍵</div><div><div class="tx" data-key="sec_tea_t">自製養生茶包</div><div class="sub" data-key="sec_tea_s">每一袋新台幣200元，歡迎於櫃檯選購</div></div></div>
+  <div class="teagrid">
+    <div class="teacard"><div class="ic">🌿</div><div class="nm" data-key="tea_1">養肝茶</div>
+      <div class="ds" data-key="ds_tea1">現代人久坐少動、外食多、作息不正常，容易肝氣鬱結。本茶飲以疏肝清熱、健脾養肝為主，適合應酬多、壓力大的族群日常保養。</div>
+      <div class="pr">200元/袋</div></div>
+    <div class="teacard"><div class="ic">🍃</div><div class="nm" data-key="tea_2">舒喉茶</div>
+      <div class="ds" data-key="ds_tea2">針對長時間用嗓、口乾咽燥所設計，有助潤喉清熱、緩解咽喉不適，適合老師、業務、歌手等需要長時間說話的族群。</div>
+      <div class="pr">200元/袋</div></div>
+    <div class="teacard"><div class="ic">🍵</div><div class="nm" data-key="tea_3">山楂烏梅去濕茶</div>
+      <div class="ds" data-key="ds_tea3">以山楂、烏梅為主的養生茶飲，幫助消脂解膩、健脾袪濕，適合飲食油膩、體內濕氣重、消化較弱者日常保養飲用。</div>
+      <div class="pr">200元/袋</div></div>
+  </div>
+  <div class="notebox" data-key="note_footer">本手冊所列價格與規範，以115年11月1日起之公告為準，如有異動，將以現場櫃檯公告及醫師說明為主。若對掛號費、療程計算或自費項目有任何疑問，歡迎隨時詢問櫃檯人員，我們會耐心為您說明。</div>
+</section>
+
+<!-- ============ T9 看診流程（漫畫） ============ -->
+<section class="section" id="t9">
+  <div class="sectitle"><div class="ic">🧑‍⚕️</div><div><div class="tx" data-key="flow_title">門診看診流程</div><div class="sub" data-key="flow_sub">從報到到領藥，輕鬆了解看診步驟</div></div></div>
+
+  <div class="comicflow">
+    <div class="comicpanel">
+      <div class="stepno">1</div>
+      <div class="chibi">
+        <svg viewBox="0 0 100 100"><path d="M28 96 Q28 58 50 58 Q72 58 72 96 Z" fill="#dfe9dd"/><circle cx="50" cy="36" r="24" fill="#f4d9b0"/><path d="M26 40 Q20 36 26 28" stroke="#33291f" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="42" cy="34" r="3" fill="#33291f"/><circle cx="58" cy="34" r="3" fill="#33291f"/><path d="M41 46 Q50 52 59 46" stroke="#33291f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <div class="prop">🪪</div>
+      </div>
+      <div class="bubble"><div class="tt" data-key="flow_s1_t">出示健保卡</div><div class="dd" data-key="flow_s1_d">至櫃檯報到，將健保卡交給櫃檯人員</div></div>
+    </div>
+    <div class="flowarrow"><div class="ln"></div>▼</div>
+
+    <div class="comicpanel">
+      <div class="stepno">2</div>
+      <div class="chibi">
+        <svg viewBox="0 0 100 100"><path d="M28 96 Q28 58 50 58 Q72 58 72 96 Z" fill="#dfe9dd"/><circle cx="50" cy="36" r="24" fill="#f4d9b0"/><circle cx="42" cy="34" r="3" fill="#33291f"/><circle cx="58" cy="34" r="3" fill="#33291f"/><path d="M41 46 Q50 52 59 46" stroke="#33291f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <div class="prop">💰</div>
+      </div>
+      <div class="bubble"><div class="tt" data-key="flow_s2_t">繳交掛號費</div><div class="dd" data-key="flow_s2_d">依身份別繳交掛號費用</div></div>
+    </div>
+    <div class="flowarrow"><div class="ln"></div>▼</div>
+
+    <div class="comicpanel">
+      <div class="stepno">3</div>
+      <div class="chibi">
+        <svg viewBox="0 0 100 100"><path d="M28 96 Q28 58 50 58 Q72 58 72 96 Z" fill="#dfe9dd"/><circle cx="50" cy="36" r="24" fill="#f4d9b0"/><circle cx="42" cy="34" r="3" fill="#33291f"/><circle cx="58" cy="34" r="3" fill="#33291f"/><path d="M43 48 Q50 46 57 48" stroke="#33291f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <div class="prop">🔔</div>
+      </div>
+      <div class="bubble"><div class="tt" data-key="flow_s3_t">候診等叫號</div><div class="dd" data-key="flow_s3_d">請在候診區稍坐，留意叫號燈號或廣播</div></div>
+    </div>
+    <div class="flowarrow"><div class="ln"></div>▼</div>
+
+    <div class="comicpanel">
+      <div class="stepno">4</div>
+      <div class="chibi">
+        <svg viewBox="0 0 100 100"><path d="M28 96 Q28 58 50 58 Q72 58 72 96 Z" fill="#dfe9dd"/><circle cx="50" cy="36" r="24" fill="#f4d9b0"/><circle cx="42" cy="34" r="3" fill="#33291f"/><circle cx="58" cy="34" r="3" fill="#33291f"/><path d="M41 46 Q50 52 59 46" stroke="#33291f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <div class="prop">🚪</div>
+      </div>
+      <div class="bubble"><div class="tt" data-key="flow_s4_t">進入診間</div><div class="dd" data-key="flow_s4_d">聽到醫師叫號後，進入診間看診</div></div>
+    </div>
+    <div class="flowarrow"><div class="ln"></div>▼</div>
+
+    <div class="comicpanel">
+      <div class="stepno">5</div>
+      <div class="chibi">
+        <svg viewBox="0 0 100 100"><path d="M28 96 Q28 58 50 58 Q72 58 72 96 Z" fill="#fff" stroke="#5f7f63" stroke-width="2"/><circle cx="50" cy="36" r="24" fill="#f4d9b0"/><rect x="38" y="52" width="24" height="6" rx="3" fill="#5f7f63"/><circle cx="42" cy="34" r="3" fill="#33291f"/><circle cx="58" cy="34" r="3" fill="#33291f"/><path d="M41 46 Q50 51 59 46" stroke="#33291f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+        <div class="prop">📝</div>
+      </div>
+      <div class="bubble"><div class="tt" data-key="flow_s5_t">討論病情、擬定治療計畫</div><div class="dd" data-key="flow_s5_d">和醫師說明您的狀況，一起討論合適的治療方式</div></div>
+    </div>
+    <div class="flowarrow"><div class="ln"></div>▼</div>
+  </div>
+
+  <div class="branchrow"><div class="branchlabel" data-key="flow_branch_label">接下來，依治療計畫分成兩種情況</div></div>
+
+  <div class="branchgrid">
+    <div class="branchcol">
+      <div class="bchead" data-key="flow_branchA_head">🪡 需要針灸</div>
+      <div class="comicpanel">
+        <div class="chibi">
+          <svg viewBox="0 0 100 100"><path d="M28 96 Q28 58 50 58 Q72 58 72 96 Z" fill="#dfe9dd"/><circle cx="50" cy="36" r="24" fill="#f4d9b0"/><circle cx="42" cy="34" r="3" fill="#33291f"/><circle cx="58" cy="34" r="3" fill="#33291f"/><path d="M43 48 Q50 46 57 48" stroke="#33291f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+          <div class="prop">🛏️</div>
+        </div>
+        <div class="bubble"><div class="tt" data-key="flow_branchA_t">至後場等候針灸</div><div class="dd" data-key="flow_branchA_d">等待時請先將不舒服的部位露出，方便醫師直接進針治療</div></div>
+      </div>
+    </div>
+    <div class="branchcol">
+      <div class="bchead" data-key="flow_branchB_head">💊 需要拿藥</div>
+      <div class="comicpanel">
+        <div class="chibi">
+          <svg viewBox="0 0 100 100"><path d="M28 96 Q28 58 50 58 Q72 58 72 96 Z" fill="#dfe9dd"/><circle cx="50" cy="36" r="24" fill="#f4d9b0"/><circle cx="42" cy="34" r="3" fill="#33291f"/><circle cx="58" cy="34" r="3" fill="#33291f"/><path d="M41 46 Q50 52 59 46" stroke="#33291f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+          <div class="prop">⏳</div>
+        </div>
+        <div class="bubble"><div class="tt" data-key="flow_branchB_t">在櫃檯等候領藥</div><div class="dd" data-key="flow_branchB_d">請在櫃檯稍候，藥師會為您準備藥品</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mergearrow">▼▼</div>
+  <div class="comicpanel">
+    <div class="chibi">
+      <svg viewBox="0 0 100 100"><path d="M28 96 Q28 58 50 58 Q72 58 72 96 Z" fill="#dfe9dd"/><circle cx="50" cy="36" r="24" fill="#f4d9b0"/><circle cx="42" cy="34" r="3" fill="#33291f"/><circle cx="58" cy="34" r="3" fill="#33291f"/><path d="M41 44 Q50 54 59 44" stroke="#33291f" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+      <div class="prop">👋</div>
+    </div>
+    <div class="bubble"><div class="tt" data-key="flow_merge_t">結帳付款，即可離開</div><div class="dd" data-key="flow_merge_d">針灸完成或領藥後，至櫃檯結帳，看診流程結束</div></div>
+  </div>
+
+  <div class="subsectitle"><div class="bar"></div><div><div class="tt" data-key="med_title">服藥小叮嚀</div><div class="sub2" data-key="med_sub">藥粉與藥水的正確服用方式</div></div></div>
+  <div class="tipgrid">
+    <div class="tipcard">
+      <div class="tiphd"><div class="emoji">🌿</div><div class="tt" data-key="med_powder_t">藥粉（裝於藥袋）</div></div>
+      <ul>
+        <li data-key="med_powder_d1">本診所大多數中藥為藥粉，裝於藥袋中</li>
+        <li data-key="med_powder_d2">依醫師處方分為飯前或飯後服用，請依藥袋標示服用</li>
+        <li data-key="med_powder_d3">若不確定服用時間，請詢問醫師或藥師</li>
+      </ul>
+    </div>
+    <div class="tipcard">
+      <div class="tiphd"><div class="emoji">🍵</div><div class="tt" data-key="med_liquid_t">藥水</div></div>
+      <ul>
+        <li data-key="med_liquid_d1">若拿到的是藥水，建議隔水加熱後飲用</li>
+        <li data-key="med_liquid_d2">也可用微波爐加熱</li>
+        <li data-key="med_liquid_d3">溫熱服用效果較佳，避免冰冷直接飲用</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="subsectitle"><div class="bar"></div><div><div class="tt" data-key="acu_title">針灸注意事項</div><div class="sub2" data-key="acu_sub">讓針灸治療更安心</div></div></div>
+  <div class="tipgrid">
+    <div class="tipcard">
+      <div class="tiphd"><div class="emoji">🍽️</div><div class="tt" data-key="acu_eat_t">針灸前先進食</div></div>
+      <ul>
+        <li data-key="acu_eat_d1">建議針灸前先吃些東西，預防暈針</li>
+        <li data-key="acu_eat_d2">空腹針灸較容易出現頭暈、冒冷汗等不適</li>
+      </ul>
+    </div>
+    <div class="tipcard">
+      <div class="tiphd"><div class="emoji">🩹</div><div class="tt" data-key="acu_bruise_t">針灸後小瘀青</div></div>
+      <ul>
+        <li data-key="acu_bruise_d1">針灸後出現小範圍瘀青是正常現象</li>
+        <li data-key="acu_bruise_d2">通常是碰到附近微小血管所致，幾天內會自行消退</li>
+        <li data-key="acu_bruise_d3">若瘀青久久不消，請回診與醫師討論</li>
+      </ul>
+    </div>
+    <div class="tipcard warn">
+      <div class="tiphd"><div class="emoji">♨️</div><div class="tt" data-key="acu_avoid_t">治療期間請避免</div></div>
+      <ul>
+        <li data-key="acu_avoid_d1">避免泡湯、三溫暖等大面積接觸性活動</li>
+        <li data-key="acu_avoid_d2">針孔尚未癒合前，減少感染風險</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="brand">宜康中醫診所</div>
+  <div>LINE 諮詢・掛號　ID：0977692900　｜　收費標準：115/11/01(起)　如有異動以現場公告為準</div>
+</footer>
+
+<script>
+document.querySelectorAll('.tab-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+});
+
+/* ---------- multilingual overlay (中文 + 一種語言，上下雙語顯示) ---------- */
+const I18N = {
+  tab1:{id:"Biaya Pendaftaran",tl:"Bayad sa Pagpaparehistro",th:"ค่าลงทะเบียน",vi:"Phí đăng ký"},
+  tab2:{id:"Penjelasan Paket Terapi",tl:"Paliwanag sa Kurso ng Paggamot",th:"คำอธิบายคอร์สการรักษา",vi:"Giải thích liệu trình"},
+  tab3:{id:"Biaya Sendiri (Self-Pay)",tl:"Self-Pay na mga Item",th:"รายการชำระเอง",vi:"Mục tự chi trả"},
+  tab4:{id:"Program Penurunan Berat Badan",tl:"Pamamahala sa Timbang",th:"โปรแกรมควบคุมน้ำหนัก",vi:"Quản lý cân nặng"},
+  tab5:{id:"Bubuk Obat Herbal",tl:"Pulbos na Herbal na Gamot",th:"ผงยาสมุนไพรจีน",vi:"Bột thuốc Đông y"},
+  tab6:{id:"Kapsul Berbayar Sendiri",tl:"Self-Pay na Kapsula",th:"แคปซูลชำระเอง",vi:"Viên nang tự chi trả"},
+  tab7:{id:"Info Penting Berobat",tl:"Mahahalagang Paalala",th:"ข้อควรทราบในการรักษา",vi:"Lưu ý khi khám"},
+  tab8:{id:"Teh Kesehatan",tl:"Teh na Pangkalusugan",th:"ชาเพื่อสุขภาพ",vi:"Trà dưỡng sinh"},
+
+  sec_reg_t:{id:"Biaya pendaftaran berdasarkan status pasien",tl:"Bayad sa pagpaparehistro ayon sa katayuan",th:"ค่าลงทะเบียนตามประเภทผู้ป่วย",vi:"Phí đăng ký theo đối tượng"},
+  sec_reg_s:{id:"Biaya berbeda sesuai status & jumlah kunjungan terapi, lihat tabel di bawah",tl:"Iba-iba ang bayad depende sa katayuan at bilang ng dalaw, tingnan sa ibaba",th:"ค่าบริการต่างกันตามสถานะและจำนวนครั้งที่รักษา โปรดดูตารางด้านล่าง",vi:"Phí khác nhau theo đối tượng và số lần khám, xem bảng bên dưới"},
+
+  id_general:{id:"Masyarakat Umum",tl:"Pangkalahatang Publiko",th:"ประชาชนทั่วไป",vi:"Người dân thường"},
+  id_senior:{id:"Lansia (65 tahun ke atas)",tl:"Senior Citizen (65 taong gulang pataas)",th:"ผู้สูงอายุ (65 ปีขึ้นไป)",vi:"Người cao tuổi (từ 65 tuổi)"},
+  id_disability:{id:"Penyandang Disabilitas",tl:"May Kapansanan",th:"ผู้พิการ (มีบัตร)",vi:"Người khuyết tật"},
+  id_child:{id:"Anak di bawah 3 tahun",tl:"Batang wala pang 3 taong gulang",th:"เด็กอายุต่ำกว่า 3 ปี",vi:"Trẻ dưới 3 tuổi"},
+  id_veteran:{id:"Veteran",tl:"Beterano",th:"ทหารผ่านศึก",vi:"Cựu chiến binh"},
+  id_veteran65:{id:"Veteran (65 tahun ke atas)",tl:"Beterano (65 taong gulang pataas)",th:"ทหารผ่านศึก (65 ปีขึ้นไป)",vi:"Cựu chiến binh (từ 65 tuổi)"},
+  id_welfare:{id:"Asuransi Kesejahteraan",tl:"Welfare Insurance",th:"ประกันสวัสดิการ",vi:"Bảo hiểm phúc lợi"},
+  id_disability_note:{id:"📎 Harap bawa buku disabilitas saat berobat",tl:"📎 Dalhin ang Disability Handbook kapag magpapagamot",th:"📎 กรุณานำสมุดประจำตัวผู้พิการมาด้วยทุกครั้ง",vi:"📎 Vui lòng mang theo sổ người khuyết tật khi khám"},
+
+  leg_t1:{id:"Kunjungan ke-1 = kunjungan pertama satu paket terapi",tl:"Ika-1 = unang dalaw sa isang kurso",th:"ครั้งที่ 1 = การรักษาครั้งแรกในคอร์ส",vi:"Lần 1 = lần khám đầu liệu trình"},
+  leg_t2:{id:"Kunjungan ke-2~6 = dalam paket terapi yang sama",tl:"Ika-2~6 = sa parehong kurso",th:"ครั้งที่ 2-6 = ในคอร์สเดียวกัน",vi:"Lần 2-6 = trong cùng liệu trình"},
+
+  sec_tier_t:{id:"Tabel biaya obat berdasarkan jumlah hari",tl:"Talahanayan ng bayad sa gamot ayon sa araw",th:"ตารางส่วนร่วมจ่ายค่ายาตามจำนวนวัน",vi:"Bảng phí thuốc theo số ngày"},
+  sec_tier_s:{id:"Berlaku untuk Umum/Lansia/Disabilitas; Anak<3th, Veteran, Asuransi Kesejahteraan gratis",tl:"Para sa Umum/Senior/Disability; Bata<3, Beterano, Welfare libre",th:"สำหรับทั่วไป/สูงอายุ/ผู้พิการ; เด็ก<3ปี ทหารผ่านศึก สวัสดิการ ฟรี",vi:"Áp dụng Thường/Cao tuổi/Khuyết tật; Trẻ<3,CCB,Phúc lợi miễn phí"},
+
+  sec_course_t:{id:"Apa itu \"satu paket terapi\"?",tl:"Ano ang \"isang kurso ng paggamot\"?",th:'"หนึ่งคอร์สการรักษา" คืออะไร?',vi:'"Một liệu trình" là gì?'},
+  sec_course_s:{id:"Akupunktur dalam 30 hari, 6 kali kunjungan = 1 paket terapi",tl:"Akupunktura sa loob ng 30 araw, 6 dalaw = 1 kurso",th:"ฝังเข็มภายใน 30 วัน 6 ครั้ง = 1 คอร์ส",vi:"Châm cứu trong 30 ngày, 6 lần = 1 liệu trình"},
+
+  sec_limit_t:{id:"Batas jumlah kunjungan per bulan",tl:"Limitasyon sa dalaw bawat buwan",th:"ข้อจำกัดจำนวนครั้งต่อเดือน",vi:"Giới hạn số lần khám mỗi tháng"},
+  sec_limit_s:{id:"Perhatikan aturan BPJS berikut agar tidak gagal daftar/berobat",tl:"Pansinin ang mga patakaran ng NHI para hindi mabigo sa pagpaparehistro",th:"โปรดทราบกฎประกันสุขภาพเพื่อไม่ให้ลงทะเบียนไม่ได้",vi:"Lưu ý quy định BHYT để tránh không đăng ký được"},
+  limit_acu:{id:"Akupunktur BPJS – maks/bulan",tl:"Akupunktura NHI – max/buwan",th:"ฝังเข็มประกัน – สูงสุด/เดือน",vi:"Châm cứu BHYT – tối đa/tháng"},
+  limit_card:{id:"Buka kartu daftar – maks/bulan",tl:"Pagbukas ng rehistro – max/buwan",th:"เปิดบัตรลงทะเบียน – สูงสุด/เดือน",vi:"Mở thẻ đăng ký – tối đa/tháng"},
+
+  sec_selfpay_t:{id:"Kombinasi BPJS + Biaya Sendiri Umum",tl:"Karaniwang Kombinasyon ng NHI + Self-Pay",th:"ชุดบริการประกัน+ชำระเองที่พบบ่อย",vi:"Kết hợp BHYT + tự trả thường gặp"},
+  sec_selfpay_s:{id:"Kombinasi umum internis, akupunktur, alat gelombang",tl:"Karaniwang kombinasyon ng internal medicine, akupunktura, wave device",th:"ชุดอายุรกรรม ฝังเข็ม เครื่องคลื่นที่พบบ่อย",vi:"Kết hợp nội khoa, châm cứu, máy sóng thường gặp"},
+
+  sp_1:{id:"Internis + Akupunktur (Biaya Sendiri)",tl:"Internal Medicine + Self-Pay Acupuncture",th:"อายุรกรรม+ฝังเข็มชำระเอง",vi:"Nội khoa + Châm cứu tự trả"},
+  sp_2:{id:"Internis + Terapi Alat Gelombang",tl:"Internal Medicine + Wave Device",th:"อายุรกรรม+เครื่องคลื่นบำบัด",vi:"Nội khoa + Máy sóng"},
+  sp_3:{id:"Internis + Akupunktur + Alat Gelombang",tl:"Internal Medicine + Acupuncture + Wave Device",th:"อายุรกรรม+ฝังเข็ม+เครื่องคลื่น",vi:"Nội khoa + Châm cứu + Máy sóng"},
+  sp_4:{id:"Akupunktur Murni Biaya Sendiri",tl:"Purong Self-Pay na Akupunktura",th:"ฝังเข็มชำระเองล้วน",vi:"Châm cứu tự trả hoàn toàn"},
+  sp_5:{id:"Bubuk Obat Herbal (Biaya Sendiri)",tl:"Self-Pay na Pulbos na Herbal",th:"รับผงยาสมุนไพรชำระเอง",vi:"Lấy bột thuốc tự trả"},
+  sp_6:{id:"Terapi Listrik / Bekam (Biaya Sendiri)",tl:"Electrotherapy / Cupping (Self-Pay)",th:"ไฟฟ้าบำบัด/ครอบแก้วชำระเอง",vi:"Điện trị liệu / Giác hơi tự trả"},
+  sp_7:{id:"Kerok / Kerok Kepala / Bekam Luncur Leher-Punggung",tl:"Gua Sha / Scalp Gua Sha / Sliding Cupping",th:"ขูดซา/ขูดซาศีรษะ/ครอบเลื่อนคอ-หลัง",vi:"Cạo gió / Cạo gió đầu / Giác trượt cổ vai"},
+  sp_8:{id:"Terapi Alat Gelombang – tambah 1 area",tl:"Wave Device – dagdag 1 bahagi",th:"เครื่องคลื่นบำบัด – เพิ่ม 1 จุด",vi:"Máy sóng – thêm 1 vùng"},
+  sp_9:{id:"Jarum Kecil / Acupotomy – 1 area",tl:"Maliit na Karayom (Acupotomy) – 1 bahagi",th:"มีดเข็มเล็ก – 1 จุด",vi:"Kim dao nhỏ – 1 vùng"},
+  sp_moxa:{id:"Moksa (Butiran Moxa)",tl:"Moxa Cone",th:"ลูกโกฐจุฬาลัมภา (รมยา)",vi:"Viên ngải cứu (cứu ngải)"},
+  sp_blood:{id:"Bekam Darah (Bloodletting)",tl:"Bloodletting",th:"การปล่อยเลือด",vi:"Trích huyết (giác lể)"},
+
+  sec_weight_t:{id:"Biaya Program Manajemen Berat Badan",tl:"Bayad sa Programa ng Timbang",th:"ค่าโปรแกรมควบคุมน้ำหนัก",vi:"Phí chương trình quản lý cân nặng"},
+  sec_weight_s:{id:"Berlaku mulai 115/11/01　2 paket: murni biaya sendiri / BPJS",tl:"Simula 115/11/01　2 plano: purong self-pay / NHI",th:"เริ่มใช้ 115/11/01　2 แผน: ชำระเองล้วน/ปรับร่างกายประกัน",vi:"Áp dụng từ 115/11/01　2 gói: tự trả / điều chỉnh BHYT"},
+  weight_row1:{id:"Penurunan BB Murni Biaya Sendiri (semua status)",tl:"Purong Self-Pay na Pagbaba ng Timbang",th:"ลดน้ำหนักชำระเองล้วน (ทุกสถานะ)",vi:"Giảm cân tự trả hoàn toàn (mọi đối tượng)"},
+  thread_1:{id:"Tanam Benang Pembentuk Tubuh – 1 set 12 jarum",tl:"Body Thread Embedding – 1 set 12 karayom",th:"ฝังด้ายกระชับสัดส่วน 1 ชุด 12 เข็ม",vi:"Cấy chỉ tạo dáng – 1 bộ 12 kim"},
+  thread_2:{id:"Tambahan Tanam Benang – per set (mulai set ke-3)",tl:"Dagdag na Thread Embedding – bawat set",th:"ฝังด้ายเพิ่ม – ต่อชุด (ตั้งแต่ชุดที่ 3)",vi:"Cấy chỉ thêm – mỗi bộ (từ bộ thứ 3)"},
+
+  sec_powder_t:{id:"Jumlah Hari dan Gram Bubuk Obat Herbal",tl:"Araw at Gramo ng Herbal na Pulbos",th:"จำนวนวันและกรัมผงยาสมุนไพร",vi:"Số ngày và số gram bột thuốc"},
+  sec_powder_s:{id:"Maks 14 gram/hari, dihitung sesuai hari kunjungan",tl:"Max 14 gramo/araw, ayon sa araw ng dalaw",th:"สูงสุด 14 กรัม/วัน คำนวณตามวันที่มารักษา",vi:"Tối đa 14g/ngày, tính theo số ngày khám"},
+  sec_herb_t:{id:"Bahan Obat Herbal Mahal – biaya tambahan",tl:"Mamahaling Herbal – may dagdag na bayad",th:"สมุนไพรราคาสูง – มีค่าใช้จ่ายเพิ่ม",vi:"Dược liệu đắt tiền – tính phí thêm"},
+  sec_herb_s:{id:"Bahan di bawah ini dikenakan biaya tambahan per gram",tl:"Dagdag na bayad bawat gramo para sa mga nasa ibaba",th:"วัตถุดิบด้านล่างมีค่าใช้จ่ายเพิ่มต่อกรัม",vi:"Dược liệu dưới đây tính thêm phí theo gram"},
+
+  sec_cap_t:{id:"Daftar Harga Kapsul/Tablet Suplemen",tl:"Listahan ng Presyo ng Kapsula/Tableta",th:"ตารางราคาแคปซูล/เม็ดยาบำรุง",vi:"Bảng giá viên nang/viên nén"},
+  sec_cap_s:{id:"Sesuai anjuran dokter, harga per butir",tl:"Ayon sa payo ng doktor, presyo bawat butil",th:"ตามคำแนะนำแพทย์ ราคาต่อเม็ด",vi:"Theo chỉ định bác sĩ, giá theo viên"},
+
+  sec_longmed_t:{id:"Obat Jangka Panjang / Obat ke Luar Negeri",tl:"Pangmatagalang Gamot / Gamot Pang-abroad",th:"ยาระยะยาว/รับยาก่อนเดินทางต่างประเทศ",vi:"Thuốc dài ngày / Lấy thuốc ra nước ngoài"},
+  sec_longmed_s:{id:"Perlu dokumen pendukung bila ambil obat BPJS 30 hari+",tl:"Kailangan ng dokumento kung kukuha ng gamot 30 araw+",th:"ต้องมีเอกสารหากรับยาประกันเกิน 30 วัน",vi:"Cần giấy tờ nếu lấy thuốc BHYT trên 30 ngày"},
+  sec_cert_t:{id:"Surat Keterangan・Cetak Ulang Kuitansi",tl:"Diagnosis Certificate・Resibo",th:"ใบรับรองแพทย์・พิมพ์ใบเสร็จใหม่",vi:"Giấy chứng nhận・In lại hóa đơn"},
+  sec_cert_s:{id:"Untuk permohonan dokumen berikut, hubungi resepsionis",tl:"Para sa mga dokumentong ito, lapitan ang resepsyonista",th:"หากต้องการเอกสารด้านล่าง กรุณาติดต่อเคาน์เตอร์",vi:"Để xin các giấy tờ dưới đây, vui lòng hỏi quầy lễ tân"},
+
+  sec_tea_t:{id:"Teh Kesehatan Buatan Sendiri",tl:"Homemade na Teh Pangkalusugan",th:"ชาเพื่อสุขภาพสูตรพิเศษของคลินิก",vi:"Trà dưỡng sinh tự chế"},
+  sec_tea_s:{id:"Satu kantong NT$200, tersedia di resepsionis",tl:"Bawat bag NT$200, available sa resepsyonista",th:"ถุงละ 200 เหรียญไต้หวัน ซื้อได้ที่เคาน์เตอร์",vi:"Mỗi túi 200 Đài tệ, mời mua tại quầy lễ tân"},
+  tea_1:{id:"Teh Perawatan Hati",tl:"Tsaa para sa Atay",th:"ชาบำรุงตับ",vi:"Trà dưỡng gan"},
+  tea_2:{id:"Teh Pelega Tenggorokan",tl:"Tsaa para sa Lalamunan",th:"ชาบำรุงคอ",vi:"Trà dịu họng"},
+  tea_3:{id:"Teh Hawthorn-Plum Pengusir Lembap",tl:"Hawthorn-Plum Tea Pantanggal ng Halumigmig",th:"ชาซัวจาและบ๊วยดำขับความชื้น",vi:"Trà sơn tra ô mai trừ thấp"},
+
+  herb_ejiao:{id:"Ejiao (Gelatin Kulit Keledai)",tl:"Ejiao (Gelatin ng Balat ng Asno)",th:"เอเจียว (เจลาตินหนังลา)",vi:"A giao (Cao da lừa)"},
+  herb_sanqi:{id:"Sanqi (Akar Panax Notoginseng)",tl:"Sanqi (Ugat ng Panax Notoginseng)",th:"ซานชี (โสมสามเจ็ด)",vi:"Tam thất"},
+  herb_ginseng:{id:"Ginseng",tl:"Ginseng",th:"โสม",vi:"Nhân sâm"},
+  herb_honeysuckle:{id:"Bunga Honeysuckle (Jin Yin Hua)",tl:"Bulaklak ng Honeysuckle (Jin Yin Hua)",th:"ดอกสายน้ำผึ้ง (จินอิ๋นฮวา)",vi:"Hoa kim ngân"},
+  herb_leech:{id:"Lintah (Shui Zhi)",tl:"Linta (Shui Zhi)",th:"ปลิง (สุ่ยจือ)",vi:"Đỉa (Thủy trích)"},
+  herb_americanginseng:{id:"Bubuk Ginseng Amerika",tl:"Pulbos ng American Ginseng",th:"ผงโสมอเมริกัน",vi:"Bột sâm Mỹ"},
+  herb_panax:{id:"Akar Ginseng Panax (Fen Guang Shen)",tl:"Ugat ng Panax Ginseng (Fen Guang Shen)",th:"โสมเฟินกวง",vi:"Phấn quang sâm"},
+  herb_pearl:{id:"Bubuk Induk Mutiara",tl:"Pulbos ng Perlas (Mother of Pearl)",th:"ผงเปลือกหอยมุก",vi:"Bột vỏ trai (mẫu châu)"},
+
+  cap_liyan:{id:"Kapsul Li Yan",tl:"Kapsulang Li Yan",th:"แคปซูลลี่เยี่ยน",vi:"Viên nang Lập Nghiên"},
+  cap_lituo:{id:"Kapsul Li Tuo",tl:"Kapsulang Li Tuo",th:"แคปซูลลี่ทัว",vi:"Viên nang Lệ Thác"},
+  cap_herbalA:{id:"Kapsul Herbal A",tl:"Kapsulang Herbal A",th:"แคปซูลสมุนไพร เอ",vi:"Viên nang thảo dược A"},
+  cap_guarana:{id:"Kapsul Guarana",tl:"Kapsulang Guarana",th:"แคปซูลกวารานา",vi:"Viên nang Guarana"},
+  cap_shenshou:{id:"Ramuan Shen Shou Wei Sheng",tl:"Shen Shou Wei Sheng Tang",th:"เซินโซ่วเว่ยเซิงทัง",vi:"Thần Thụ Vệ Sinh Thang"},
+  cap_scode:{id:"Kapsul S-Code",tl:"Kapsulang S-Code",th:"แคปซูล S-Code",vi:"Viên nang S-Code"},
+  cap_zangyu:{id:"Kapsul Zang Yu",tl:"Kapsulang Zang Yu",th:"แคปซูลจางอวี้",vi:"Viên nang Tàng Ngọc"},
+  cap_wuzi:{id:"Pil Wu Zi Yan Zong",tl:"Wu Zi Yan Zong Wan",th:"อู๋จื่อเหยี่ยนจงหวาน",vi:"Ngũ Tử Diễn Tông Hoàn"},
+  cap_redyeast:{id:"Kapsul Ragi Merah (Red Yeast Rice)",tl:"Kapsulang Red Yeast Rice",th:"แคปซูลข้าวยีสต์แดง",vi:"Viên nang hồng khúc (gạo men đỏ)"},
+  cap_whitekidney:{id:"Kapsul Kacang Putih (White Kidney Bean)",tl:"Kapsulang White Kidney Bean",th:"แคปซูลถั่วขาว",vi:"Viên nang đậu trắng"},
+  cap_guifu:{id:"Pil Gui Fu Di Huang",tl:"Gui Fu Di Huang Wan",th:"กุ้ยฟู่ตี้หวงหวาน",vi:"Quế Phụ Địa Hoàng Hoàn"},
+  cap_shucheng:{id:"Kapsul Shu Cheng",tl:"Kapsulang Shu Cheng",th:"แคปซูลซูเฉิง",vi:"Viên nang Thư Trình"},
+  cap_valerian:{id:"Kapsul Valerian",tl:"Kapsulang Valerian",th:"แคปซูลวาเลอเรียน",vi:"Viên nang nữ lang (Valerian)"},
+  cap_qiju:{id:"Pil Qi Ju Di Huang",tl:"Qi Ju Di Huang Wan",th:"ฉีจวี๋ตี้หวงหวาน",vi:"Kỷ Cúc Địa Hoàng Hoàn"},
+  cap_ranzi:{id:"Kapsul Ran Zhi",tl:"Kapsulang Ran Zhi",th:"แคปซูลรันจือ",vi:"Viên nang Nhiên Tý"},
+  cap_coffee:{id:"Kapsul Kopi (Pelangsing)",tl:"Kapsulang Kape (Pampapayat)",th:"แคปซูลกาแฟ (ลดน้ำหนัก)",vi:"Viên nang cà phê (giảm cân)"},
+  cap_zhibai:{id:"Pil Zhi Bai Di Huang",tl:"Zhi Bai Di Huang Wan",th:"จือไป๋ตี้หวงหวาน",vi:"Tri Bá Địa Hoàng Hoàn"},
+  cap_chitosan:{id:"Kapsul Kitosan B",tl:"Kapsulang Chitosan B",th:"แคปซูลไคโตซาน บี",vi:"Viên nang Chitosan B"},
+  cap_ginsengb:{id:"Vitamin B + Ginseng Amerika",tl:"Vitamin B + American Ginseng",th:"วิตามินบี + โสมอเมริกัน",vi:"Vitamin B + Sâm Mỹ"},
+  cap_guilu:{id:"Tablet Gui Lu Er Xian (BPJS)",tl:"Gui Lu Er Xian Tablet (NHI)",th:"เม็ดกุยลู่เอ้อร์เซียน (ประกันสุขภาพ)",vi:"Viên Quy Lộc Nhị Tiên (BHYT)"},
+  cap_shilideng:{id:"Kapsul Shi Li Deng",tl:"Kapsulang Shi Li Deng",th:"แคปซูลสื่อลี่เติง",vi:"Viên nang Sử Lệ Đăng"},
+  cap_rhubarb:{id:"Tablet Rhubarb (Da Huang)",tl:"Rhubarb Tablet (Da Huang)",th:"เม็ดต้าหวง (โกฐน้ำเต้า)",vi:"Viên Đại Hoàng"},
+
+  th_powderdays:{id:"Jumlah Hari Ambil Obat",tl:"Bilang ng Araw ng Gamot",th:"จำนวนวันรับยา",vi:"Số ngày lấy thuốc"},
+  th_totalgrams:{id:"Total Gram",tl:"Kabuuang Gramo",th:"จำนวนกรัมรวม",vi:"Tổng số gram"},
+  th_item:{id:"Item",tl:"Item",th:"รายการ",vi:"Mục"},
+  th_fee:{id:"Biaya",tl:"Bayad",th:"ค่าใช้จ่าย",vi:"Phí"},
+  th_weightdays:{id:"Jumlah Hari Program",tl:"Bilang ng Araw ng Programa",th:"จำนวนวันโปรแกรมลดน้ำหนัก",vi:"Số ngày chương trình"},
+
+  fee_insurance:{id:"Surat Keterangan Asuransi (dengan rincian berobat)",tl:"Insurance Certificate (kasama ang detalye ng paggamot)",th:"ใบรับรองประกัน (พร้อมรายละเอียดการรักษา)",vi:"Giấy chứng nhận bảo hiểm (kèm chi tiết khám)"},
+  fee_leave:{id:"Surat Keterangan Izin/Sakit",tl:"Sick/Leave Certificate",th:"ใบรับรองลาป่วย/ลากิจ",vi:"Giấy chứng nhận xin nghỉ"},
+  fee_reprint:{id:"Cetak Ulang Kuitansi Pendaftaran／Obat",tl:"Reprint ng Resibo sa Pagpaparehistro／Gamot",th:"พิมพ์ใบเสร็จลงทะเบียน/ใบเสร็จค่ายาใหม่",vi:"In lại hóa đơn đăng ký／thuốc"},
+  fee_stamp:{id:"Cap Stempel Kuitansi untuk Asuransi",tl:"Pagpapatatak ng Resibo para sa Insurance",th:"ขอตราประทับใบเสร็จสำหรับเอกสารประกัน",vi:"Đóng dấu hóa đơn liên quan bảo hiểm"},
+
+  note_course:{id:'Sederhananya: selama kembali untuk akupunktur dalam 30 hari, dihitung sebagai paket terapi yang sama, maksimal terakumulasi 6 kali. Biaya pendaftaran kunjungan ke-1 (之1) berbeda dengan kunjungan ke-2~6 (之2-6), biasanya 之2-6 lebih murah. Jika lebih dari 30 hari tidak kembali berobat, paket terapi dihitung ulang, kunjungan berikutnya akan dikenakan harga "之1". Pasien tidak perlu, dan tidak wajib, menghabiskan 6 kali kunjungan.',
+    tl:'Sa madaling sabi: hangga\'t babalik para sa akupunktura sa loob ng 30 araw, itinuturing na parehong kurso, pinakamataas 6 na dalaw ang maiipon. Magkaiba ang bayad sa pagpaparehistro sa ika-1 (之1) at ika-2~6 (之2-6) na dalaw, karaniwang mas mura ang 之2-6. Kung lumagpas ng 30 araw na walang pagbalik, ikukwenta muli ang kurso, at ang susunod na dalaw ay gagamit ng presyong "之1". Hindi kinakailangan, at hindi obligado, na ubusin ang 6 na dalaw.',
+    th:'พูดง่ายๆ คือ ตราบใดที่กลับมาฝังเข็มภายใน 30 วัน จะถือเป็นคอร์สเดียวกัน สะสมได้สูงสุด 6 ครั้ง ค่าลงทะเบียนครั้งที่ 1 (之1) กับครั้งที่ 2-6 (之2-6) จะต่างกัน โดยปกติ 之2-6 จะถูกกว่า หากเกิน 30 วันไม่มาติดต่อกัน คอร์สจะเริ่มคำนวณใหม่ การมาครั้งต่อไปจะคิดราคาแบบ "之1" ผู้ป่วยไม่จำเป็นต้องใช้ให้ครบ 6 ครั้ง',
+    vi:'Nói đơn giản: miễn là quay lại châm cứu trong vòng 30 ngày, được tính là cùng một liệu trình, tối đa tích lũy 6 lần. Phí đăng ký lần 1 (之1) khác với lần 2-6 (之2-6), thường 之2-6 rẻ hơn. Nếu quá 30 ngày không tái khám, liệu trình sẽ tính lại từ đầu, lần khám tiếp theo sẽ tính theo giá "之1". Bệnh nhân không cần, và không bắt buộc phải dùng hết 6 lần.'},
+
+  nt_limitacu:{id:"Kunjungan ke-19 tidak dapat ditanggung BPJS untuk akupunktur",tl:"Ika-19 na dalaw ay hindi na sasakupin ng NHI para sa akupunktura",th:"ครั้งที่ 19 ประกันสุขภาพไม่ครอบคลุมการฝังเข็ม",vi:"Lần thứ 19 BHYT không chi trả cho châm cứu"},
+  nt_limitcard:{id:"Kunjungan ke-8 tidak dapat membuka kartu pendaftaran lagi",tl:"Ika-8 na pagbukas ng kard ay hindi na maaari",th:"ครั้งที่ 8 ไม่สามารถเปิดบัตรลงทะเบียนได้อีก",vi:"Lần thứ 8 không thể mở thẻ đăng ký nữa"},
+
+  nt_sp1:{id:"Tidak termasuk terapi alat gelombang, tidak termasuk plester obat",tl:"Hindi kasama ang wave device therapy, hindi kasama ang medicated patch",th:"ไม่รวมเครื่องคลื่นบำบัด ไม่รวมแผ่นยา",vi:"Không gồm máy sóng, không gồm cao dán thuốc"},
+  nt_sp2:{id:"Tidak termasuk plester obat",tl:"Hindi kasama ang medicated patch",th:"ไม่รวมแผ่นยา",vi:"Không gồm cao dán thuốc"},
+  nt_sp3:{id:"Kombinasi tiga terapi",tl:"Kombinasyon ng tatlong therapy",th:"รวม 3 การรักษา",vi:"Kết hợp 3 liệu pháp"},
+  nt_sp4:{id:"Ditambah biaya pendaftaran NT$150 (bisa berbeda sesuai status)",tl:"Dagdag na bayad sa pagpaparehistro NT$150 (depende sa katayuan)",th:"บวกค่าลงทะเบียนเพิ่ม 150 เหรียญ (ขึ้นกับสถานะ)",vi:"Cộng thêm phí đăng ký 150 Đài tệ (tùy đối tượng)"},
+  nt_sp5:{id:"Dikombinasikan dengan paket akupunktur BPJS + bubuk obat biaya sendiri",tl:"Kasabay ng NHI acupuncture course + self-pay na pulbos na gamot",th:"ใช้ร่วมกับคอร์สฝังเข็มประกัน + ผงยาชำระเอง",vi:"Kết hợp liệu trình châm cứu BHYT + bột thuốc tự trả"},
+  nt_sp6:{id:"Item ortopedi, tidak termasuk akupunktur",tl:"Orthopedic item, hindi kasama ang akupunktura",th:"รายการด้านกระดูก ไม่รวมฝังเข็ม",vi:"Mục chấn thương, không gồm châm cứu"},
+  nt_sp7:{id:"Satu area",tl:"Isang bahagi",th:"หนึ่งจุด",vi:"Một vùng"},
+  nt_sp9:{id:"Dinilai sesuai area & kondisi",tl:"Base sa bahagi at kondisyon",th:"ประเมินตามตำแหน่งและสภาพ",vi:"Đánh giá theo vị trí và tình trạng"},
+  nt_thread2:{id:"1 minggu tambah 1 set NT$1000／2 minggu tambah 2 set NT$2000, dst.",tl:"1 linggo dagdag 1 set NT$1000／2 linggo dagdag 2 set NT$2000, atbp.",th:"1 สัปดาห์เพิ่ม 1 ชุด 1000 เหรียญ/2 สัปดาห์เพิ่ม 2 ชุด 2000 เหรียญ ตามลำดับ",vi:"1 tuần thêm 1 bộ 1000 Đài tệ／2 tuần thêm 2 bộ 2000 Đài tệ, tương tự"},
+
+  note_weight1:{id:"Penurunan berat badan murni biaya sendiri: biaya pendaftaran NT$0 (langsung didaftarkan sebagai biaya sendiri di loket). Paket A: tablet murni 15 butir/hari (total 105 butir dalam 7 hari, tanpa bubuk obat herbal). Kurang dari 7 hari: dihitung NT$100/hari (contoh: 10 hari = 680+300=980; 30 hari=2720+200=2920).",
+    tl:"Purong self-pay na pagbaba ng timbang: bayad sa pagpaparehistro NT$0 (direktang irerehistro bilang self-pay sa counter). Plano A: purong tableta 15 piraso/araw (total 105 piraso sa 7 araw, walang herbal na pulbos). Kulang sa 7 araw: NT$100/araw (hal: 10 araw=680+300=980; 30 araw=2720+200=2920).",
+    th:"ลดน้ำหนักชำระเองล้วน: ค่าลงทะเบียน 0 บาท (ลงทะเบียนชำระเองที่เคาน์เตอร์ได้ทันที) แผน A: เม็ดยาล้วนวันละ 15 เม็ด (7 วันรวม 105 เม็ด ไม่มีผงยาสมุนไพร) หากไม่ครบ 7 วัน: คิดวันละ 100 บาท (เช่น 10 วัน=680+300=980; 30 วัน=2720+200=2920)",
+    vi:"Giảm cân tự trả hoàn toàn: phí đăng ký 0 Đài tệ (đăng ký tự trả trực tiếp tại quầy). Gói A: viên nén thuần 15 viên/ngày (7 ngày tổng 105 viên, không có bột thuốc). Dưới 7 ngày: tính 100 Đài tệ/ngày (ví dụ: 10 ngày=680+300=980; 30 ngày=2720+200=2920)"},
+
+  note_weight2:{id:"Penyesuaian tubuh BPJS + penurunan berat badan (status umum mulai NT$820/7 hari): biaya pendaftaran NT$50 + tanggungan sendiri NT$50 + tanggungan obat NT$40 (sesuai status) + biaya obat diet mulai NT$680. Paket A: bubuk obat 14g/hari + tablet 15 butir/hari = NT$680 (total bubuk 98g／tablet 105 butir, keduanya batas maksimal 7 hari). Paket B: tablet murni 30 butir/hari (210 butir dalam 7 hari) = NT$680.",
+    tl:"NHI pag-aayos ng katawan + pagbaba ng timbang (karaniwang katayuan mula NT$820/7 araw): bayad sa pagpaparehistro NT$50 + copayment NT$50 + copayment sa gamot NT$40 (depende sa katayuan) + bayad sa gamot pang-diet mula NT$680. Plano A: pulbos 14g/araw + tableta 15 piraso/araw = NT$680 (kabuuang pulbos 98g／tableta 105 piraso, 7 araw na limitasyon). Plano B: purong tableta 30 piraso/araw (210 piraso sa 7 araw) = NT$680.",
+    th:"ปรับร่างกายด้วยประกัน + ลดน้ำหนัก (สถานะทั่วไปเริ่มต้น 820 บาท/7 วัน): ค่าลงทะเบียน 50 + ร่วมจ่าย 50 + ร่วมจ่ายค่ายา 40 (ตามสถานะ) + ค่ายาลดน้ำหนักเริ่มต้น 680 บาท แผน A: ผงยา 14 กรัม/วัน + เม็ดยา 15 เม็ด/วัน = 680 บาท (รวมผงยา 98 กรัม/เม็ดยา 105 เม็ด เป็นขีดจำกัด 7 วัน) แผน B: เม็ดยาล้วนวันละ 30 เม็ด (7 วันรวม 210 เม็ด) = 680 บาท",
+    vi:"Điều chỉnh cơ thể BHYT + giảm cân (đối tượng thường từ 820 Đài tệ/7 ngày): phí đăng ký 50 + đồng chi trả 50 + đồng chi trả thuốc 40 (theo đối tượng) + phí thuốc giảm cân từ 680. Gói A: bột thuốc 14g/ngày + viên nén 15 viên/ngày = 680 (tổng bột 98g／viên nén 105 viên, đều là giới hạn 7 ngày). Gói B: viên nén thuần 30 viên/ngày (7 ngày tổng 210 viên) = 680."},
+
+  warn_overage:{id:"Pengingat kelebihan: bubuk obat herbal maks 14 gram/hari, kelebihan dikenakan NT$10/gram (atau lebih); tablet herbal maks 14 butir/hari, kelebihan dikenakan NT$10/butir (atau lebih). Kapsul/tablet diet yang melebihi jumlah yang ditentukan, dikenakan minimal NT$10/butir. Semua biaya tambahan dibulatkan ke kelipatan 5, tidak ada pecahan.",
+    tl:"Paalala sa labis: pulbos na herbal na gamot max 14 gramo/araw, ang labis ay NT$10/gramo (o higit pa); tableta ng herbal max 14 piraso/araw, ang labis ay NT$10/piraso (o higit pa). Kapsula/tableta para sa pagbaba ng timbang na lumagpas sa itinakdang bilang, minimum NT$10/piraso ang dagdag. Lahat ng dagdag na bayad ay i-round off sa multiple ng 5, walang sukli.",
+    th:"เตือนปริมาณเกิน: ผงยาสมุนไพรสูงสุด 14 กรัม/วัน ส่วนที่เกินคิดเพิ่มกรัมละ 10 บาท (ขึ้นไป); เม็ดยาสมุนไพรสูงสุด 14 เม็ด/วัน ส่วนที่เกินคิดเพิ่มเม็ดละ 10 บาท (ขึ้นไป) แคปซูล/เม็ดยาลดน้ำหนักที่เกินจำนวนที่กำหนด คิดเพิ่มอย่างน้อยเม็ดละ 10 บาท ค่าใช้จ่ายเพิ่มทั้งหมดปัดเป็นจำนวนคูณ 5 ไม่มีเศษ",
+    vi:"Nhắc nhở vượt mức: bột thuốc tối đa 14g/ngày, phần vượt tính thêm 10 Đài tệ/gram (hoặc hơn); viên nén tối đa 14 viên/ngày, phần vượt tính thêm 10 Đài tệ/viên (hoặc hơn). Viên nang/viên nén giảm cân vượt số lượng quy định, tính thêm tối thiểu 10 Đài tệ/viên. Tất cả phí phụ thu đều làm tròn theo bội số 5, không tính số dư."},
+
+  note_longmed:{id:"Pengambilan obat jangka panjang lebih dari 30 hari harus menyertakan bukti terkait dan menyimpan salinannya (misalnya: tiket pesawat, tiket kapal, atau surat keterangan rawat tirah). Pengambilan obat untuk ke luar negeri 31 hari atau lebih (maksimal 90 hari), perlu melampirkan surat pernyataan penyakit kronis dan bukti tiket pesawat, disarankan memberi tahu loket terlebih dahulu.",
+    tl:"Ang pagkuha ng gamot na higit sa 30 araw ay nangangailangan ng kaugnay na patunay at kopya nito (hal: tiket ng eroplano, tiket ng barko, o sertipiko ng paggamot sa higaan). Ang pagkuha ng gamot pang-abroad na 31 araw o higit pa (max 90 araw) ay nangangailangan ng affidavit ng malalang sakit at patunay ng tiket, inirerekomendang abisuhan ang counter nang maaga.",
+    th:"การรับยาระยะยาวเกิน 30 วัน ต้องแสดงหลักฐานที่เกี่ยวข้องและเก็บสำเนาไว้ (เช่น ตั๋วเครื่องบิน ตั๋วเรือ หรือใบรับรองผู้ป่วยติดเตียง) การรับยาไปต่างประเทศ 31 วันขึ้นไป (สูงสุด 90 วัน) ต้องแนบหนังสือรับรองโรคเรื้อรังและหลักฐานตั๋วเครื่องบิน แนะนำให้แจ้งเคาน์เตอร์ล่วงหน้า",
+    vi:"Lấy thuốc dài hạn trên 30 ngày phải cung cấp giấy tờ liên quan và lưu bản sao (ví dụ: vé máy bay, vé tàu hoặc giấy chứng nhận nằm liệt giường). Lấy thuốc ra nước ngoài từ 31 ngày trở lên (tối đa 90 ngày), cần kèm giấy cam kết bệnh mạn tính và vé máy bay, nên báo trước cho quầy lễ tân."},
+
+  note_footer:{id:"Harga dan aturan dalam buku panduan ini berlaku sejak pengumuman tanggal 1 November tahun 115 (kalender Taiwan); jika ada perubahan, akan mengacu pada pengumuman loket di tempat dan penjelasan dokter. Jika ada pertanyaan tentang biaya pendaftaran, penghitungan paket terapi, atau item biaya sendiri, jangan ragu untuk bertanya kepada petugas loket, kami akan menjelaskan dengan sabar.",
+    tl:"Ang mga presyo at patakaran na nakalista sa manwal na ito ay base sa anunsyo mula Nobyembre 1, taong 115; kung may pagbabago, ang anunsyo sa counter at paliwanag ng doktor ang susundin. Kung may tanong tungkol sa bayad sa pagpaparehistro, pagkalkula ng kurso, o self-pay na item, huwag mag-atubiling magtanong sa staff ng counter, ipapaliwanag namin nang may pasensya.",
+    th:"ราคาและข้อกำหนดในคู่มือนี้ใช้ตามประกาศตั้งแต่วันที่ 1 พฤศจิกายน ปี 115 หากมีการเปลี่ยนแปลง จะถือตามประกาศหน้าเคาน์เตอร์และคำอธิบายของแพทย์เป็นหลัก หากมีข้อสงสัยเกี่ยวกับค่าลงทะเบียน การคำนวณคอร์ส หรือรายการชำระเอง สามารถสอบถามเจ้าหน้าที่เคาน์เตอร์ได้ตลอดเวลา เรายินดีอธิบายอย่างใจเย็น",
+    vi:"Giá cả và quy định trong tài liệu này áp dụng theo thông báo từ ngày 1/11 năm 115; nếu có thay đổi, sẽ theo thông báo tại quầy và giải thích của bác sĩ. Nếu có thắc mắc về phí đăng ký, cách tính liệu trình hoặc mục tự trả, xin vui lòng hỏi nhân viên quầy lễ tân, chúng tôi sẽ giải thích tận tình."},
+
+  ds_tea1:{id:"Orang modern sering duduk lama, kurang gerak, banyak makan di luar, dan jam tidur tidak teratur, sehingga mudah terjadi stagnasi energi hati. Teh ini berfokus melancarkan hati dan membersihkan panas, menguatkan limpa dan merawat hati, cocok untuk yang sering bersosialisasi dan bertekanan tinggi sebagai perawatan harian.",
+    tl:"Madalas umupo nang matagal, kaunting ehersisyo, madalas kumain sa labas, at hindi regular na oras ng pagtulog ang mga modernong tao, kaya madaling magka-stagnation ng chi ng atay. Ang tsaa na ito ay nakatuon sa pagpapaginhawa ng atay at pag-alis ng init, pagpapalakas ng pali at pag-aalaga ng atay, angkop para sa mga madalas mag-usapan sa negosyo at may mataas na stress bilang pang-araw-araw na pangangalaga.",
+    th:"คนยุคใหม่มักนั่งนาน ขยับตัวน้อย กินนอกบ้านบ่อย และนอนไม่เป็นเวลา ทำให้ชี่ตับติดขัดได้ง่าย ชานี้เน้นระบายตับ ขับความร้อน บำรุงม้ามและตับ เหมาะสำหรับผู้ที่สมาคมบ่อยและมีความเครียดสูงใช้ดูแลสุขภาพประจำวัน",
+    vi:"Người hiện đại thường ngồi lâu ít vận động, ăn ngoài nhiều, sinh hoạt không điều độ, dễ bị khí gan uất kết. Trà này chú trọng điều hòa gan, thanh nhiệt, kiện tỳ dưỡng gan, phù hợp cho người thường giao tiếp xã hội, áp lực cao dùng chăm sóc sức khỏe hàng ngày."},
+
+  ds_tea2:{id:"Dirancang untuk penggunaan suara dalam waktu lama dan mulut/tenggorokan kering, membantu melembabkan tenggorokan dan membersihkan panas, meredakan ketidaknyamanan tenggorokan, cocok untuk guru, sales, penyanyi, dan yang perlu berbicara lama.",
+    tl:"Dinisenyo para sa mahabang oras ng paggamit ng boses at tuyong bibig/lalamunan, tumutulong na basa-basa ang lalamunan at mag-alis ng init, nagpapagaan ng discomfort sa lalamunan, angkop para sa mga guro, sales, mang-aawit, at iba pang nangangailangan ng mahabang pagsasalita.",
+    th:"ออกแบบมาสำหรับผู้ที่ใช้เสียงนานๆ ปากคอแห้ง ช่วยให้คอชุ่มชื้นขับความร้อน บรรเทาอาการระคายคอ เหมาะสำหรับครู พนักงานขาย นักร้อง และผู้ที่ต้องพูดนานๆ",
+    vi:"Thiết kế cho người dùng giọng nói lâu, khô miệng khô họng, giúp dịu họng thanh nhiệt, giảm khó chịu ở họng, phù hợp cho giáo viên, nhân viên kinh doanh, ca sĩ và người cần nói chuyện lâu."},
+
+  ds_tea3:{id:"Teh kesehatan berbasis hawthorn dan plum hitam, membantu mengurai lemak dan rasa berminyak, menguatkan limpa dan mengusir lembap, cocok untuk yang sering makan berminyak, lembap tubuh berat, dan pencernaan lemah sebagai perawatan harian.",
+    tl:"Tsaa na nakabatay sa hawthorn at itim na plum, tumutulong na matunaw ang taba at langis, pagpapalakas ng pali at pag-aalis ng halumigmig, angkop para sa mga madalas kumain ng mamantika, matinding halumigmig sa katawan, at mahinang pagtunaw bilang pang-araw-araw na pangangalaga.",
+    th:"ชาเพื่อสุขภาพจากซัวจาและบ๊วยดำ ช่วยสลายไขมันลดความมัน บำรุงม้ามขับความชื้น เหมาะสำหรับผู้ที่กินอาหารมันบ่อย มีความชื้นสะสมในร่างกายมาก และระบบย่อยอ่อนแอใช้ดูแลสุขภาพประจำวัน",
+    vi:"Trà dưỡng sinh từ sơn tra và ô mai, giúp tiêu mỡ giải ngấy, kiện tỳ trừ thấp, phù hợp cho người ăn nhiều dầu mỡ, cơ thể nhiều thấp và tiêu hóa yếu dùng chăm sóc sức khỏe hàng ngày."},
+
+  tab9:{id:"Alur Berobat",tl:"Daloy ng Pagpapagamot",th:"ขั้นตอนการรักษา",vi:"Quy trình khám bệnh"},
+
+  flow_title:{id:"Alur Berobat di Klinik",tl:"Daloy ng Pagpapagamot sa Klinika",th:"ขั้นตอนการรักษาที่คลินิก",vi:"Quy trình khám tại phòng khám"},
+  flow_sub:{id:"Dari pendaftaran sampai ambil obat, pahami langkahnya dengan mudah",tl:"Mula sa pagpaparehistro hanggang sa pagkuha ng gamot, madaling maintindihan ang mga hakbang",th:"ตั้งแต่ลงทะเบียนจนถึงรับยา เข้าใจขั้นตอนได้ง่ายๆ",vi:"Từ đăng ký đến lấy thuốc, hiểu rõ các bước dễ dàng"},
+
+  flow_s1_t:{id:"Tunjukkan Kartu BPJS",tl:"Ipakita ang NHI Card",th:"แสดงบัตรประกันสุขภาพ",vi:"Đưa thẻ bảo hiểm y tế"},
+  flow_s1_d:{id:"Daftar di loket, serahkan kartu BPJS kepada petugas",tl:"Magparehistro sa counter, ibigay ang NHI card sa staff",th:"ลงทะเบียนที่เคาน์เตอร์ ยื่นบัตรประกันสุขภาพให้เจ้าหน้าที่",vi:"Đăng ký tại quầy, đưa thẻ BHYT cho nhân viên"},
+  flow_s2_t:{id:"Bayar Biaya Pendaftaran",tl:"Bayaran ang Rehistrasyon",th:"ชำระค่าลงทะเบียน",vi:"Thanh toán phí đăng ký"},
+  flow_s2_d:{id:"Bayar biaya pendaftaran sesuai status pasien",tl:"Bayaran ang bayad sa pagpaparehistro ayon sa katayuan",th:"ชำระค่าลงทะเบียนตามประเภทผู้ป่วย",vi:"Thanh toán phí đăng ký theo đối tượng"},
+  flow_s3_t:{id:"Tunggu Nomor Dipanggil",tl:"Maghintay na Tawagin ang Numero",th:"รอเรียกคิว",vi:"Chờ gọi số"},
+  flow_s3_d:{id:"Silakan duduk di ruang tunggu, perhatikan layar/panggilan nomor",tl:"Umupo sa waiting area, bantayan ang tawag ng numero",th:"นั่งรอที่จุดรอตรวจ สังเกตป้ายเรียกคิวหรือเสียงประกาศ",vi:"Ngồi chờ tại khu chờ, chú ý màn hình hoặc loa gọi số"},
+  flow_s4_t:{id:"Masuk ke Ruang Periksa",tl:"Pumasok sa Silid-eksaminasyon",th:"เข้าห้องตรวจ",vi:"Vào phòng khám"},
+  flow_s4_d:{id:"Setelah nomor dipanggil dokter, masuk ke ruang periksa",tl:"Kapag tinawag ng doktor ang numero, pumasok sa silid-eksaminasyon",th:"เมื่อแพทย์เรียกหมายเลขแล้ว ให้เข้าห้องตรวจ",vi:"Khi bác sĩ gọi số, vào phòng khám"},
+  flow_s5_t:{id:"Diskusi Kondisi & Susun Rencana Terapi",tl:"Pag-usapan ang Kondisyon at Gumawa ng Plano sa Paggamot",th:"ปรึกษาอาการและวางแผนการรักษา",vi:"Trao đổi bệnh tình và lập kế hoạch điều trị"},
+  flow_s5_d:{id:"Jelaskan kondisi Anda kepada dokter, diskusikan bersama cara terapi yang sesuai",tl:"Ipaliwanag ang inyong kondisyon sa doktor, pag-usapan ang angkop na paraan ng paggamot",th:"อธิบายอาการของท่านให้แพทย์ทราบ ร่วมกันหารือวิธีการรักษาที่เหมาะสม",vi:"Trình bày tình trạng của bạn với bác sĩ, cùng thảo luận phương pháp điều trị phù hợp"},
+
+  flow_branch_label:{id:"Selanjutnya, sesuai rencana terapi dibagi 2 situasi",tl:"Sa susunod, depende sa plano sa paggamot, may 2 sitwasyon",th:"ต่อไปตามแผนการรักษาแบ่งเป็น 2 กรณี",vi:"Tiếp theo, tùy kế hoạch điều trị chia làm 2 trường hợp"},
+  flow_branchA_head:{id:"🪡 Perlu Akupunktur",tl:"🪡 Kailangan ng Akupunktura",th:"🪡 ต้องฝังเข็ม",vi:"🪡 Cần châm cứu"},
+  flow_branchA_t:{id:"Ke Ruang Belakang untuk Akupunktur",tl:"Pumunta sa Likurang Silid para sa Akupunktura",th:"ไปรอฝังเข็มที่ห้องด้านใน",vi:"Vào khu vực phía sau chờ châm cứu"},
+  flow_branchA_d:{id:"Saat menunggu, silakan buka area tubuh yang tidak nyaman terlebih dahulu, agar dokter bisa langsung menusukkan jarum",tl:"Habang naghihintay, ilantad muna ang bahaging hindi komportable, para madali nang mag-akupunktura ang doktor",th:"ระหว่างรอ กรุณาเปิดบริเวณที่ไม่สบายไว้ล่วงหน้า เพื่อให้แพทย์ฝังเข็มได้ทันที",vi:"Trong khi chờ, vui lòng bộc lộ sẵn vùng khó chịu để bác sĩ châm cứu trực tiếp"},
+  flow_branchB_head:{id:"💊 Perlu Ambil Obat",tl:"💊 Kailangan Kumuha ng Gamot",th:"💊 ต้องรับยา",vi:"💊 Cần lấy thuốc"},
+  flow_branchB_t:{id:"Tunggu Ambil Obat di Loket",tl:"Maghintay sa Counter para Kunin ang Gamot",th:"รอรับยาที่เคาน์เตอร์",vi:"Chờ lấy thuốc tại quầy"},
+  flow_branchB_d:{id:"Silakan tunggu di loket, apoteker akan menyiapkan obat untuk Anda",tl:"Maghintay sa counter, ihahanda ng parmasyutiko ang inyong gamot",th:"รอที่เคาน์เตอร์ เภสัชกรจะจัดเตรียมยาให้ท่าน",vi:"Vui lòng chờ tại quầy, dược sĩ sẽ chuẩn bị thuốc cho bạn"},
+
+  flow_merge_t:{id:"Bayar dan Boleh Pulang",tl:"Magbayad at Maaari nang Umuwi",th:"ชำระเงินแล้วกลับได้",vi:"Thanh toán rồi có thể ra về"},
+  flow_merge_d:{id:"Setelah akupunktur selesai atau obat diterima, bayar di loket, alur berobat selesai",tl:"Pagkatapos ng akupunktura o pagkuha ng gamot, magbayad sa counter, tapos na ang daloy ng pagpapagamot",th:"หลังฝังเข็มเสร็จหรือรับยาแล้ว ชำระเงินที่เคาน์เตอร์ ขั้นตอนการรักษาเสร็จสิ้น",vi:"Sau khi châm cứu xong hoặc nhận thuốc, thanh toán tại quầy, kết thúc quy trình khám"},
+
+  med_title:{id:"Tips Minum Obat",tl:"Mga Paalala sa Pag-inom ng Gamot",th:"คำแนะนำการรับประทานยา",vi:"Lưu ý khi uống thuốc"},
+  med_sub:{id:"Cara minum bubuk obat dan obat cair yang benar",tl:"Tamang paraan ng pag-inom ng pulbos at likidong gamot",th:"วิธีรับประทานผงยาและยาน้ำที่ถูกต้อง",vi:"Cách dùng thuốc bột và thuốc nước đúng cách"},
+  med_powder_t:{id:"Bubuk Obat (dalam kantong obat)",tl:"Pulbos na Gamot (sa sako ng gamot)",th:"ผงยา (บรรจุในถุงยา)",vi:"Thuốc bột (đựng trong túi thuốc)"},
+  med_powder_d1:{id:"Sebagian besar obat herbal di klinik ini berupa bubuk, dikemas dalam kantong obat",tl:"Karamihan sa herbal na gamot sa klinikang ito ay pulbos, nakapaloob sa sako ng gamot",th:"ยาสมุนไพรส่วนใหญ่ของคลินิกเป็นผงยา บรรจุในถุงยา",vi:"Hầu hết thuốc Đông y tại phòng khám là dạng bột, đựng trong túi thuốc"},
+  med_powder_d2:{id:"Sesuai resep dokter, diminum sebelum atau sesudah makan, ikuti petunjuk pada kantong obat",tl:"Ayon sa reseta ng doktor, inumin bago o pagkatapos kumain, sundin ang nakasulat sa sako ng gamot",th:"ตามใบสั่งแพทย์ รับประทานก่อนหรือหลังอาหาร โปรดดูฉลากบนถุงยา",vi:"Theo đơn bác sĩ, uống trước hoặc sau bữa ăn, theo nhãn ghi trên túi thuốc"},
+  med_powder_d3:{id:"Jika tidak yakin waktu minumnya, silakan tanya dokter atau apoteker",tl:"Kung hindi sigurado sa oras ng pag-inom, magtanong sa doktor o parmasyutiko",th:"หากไม่แน่ใจเวลารับประทาน กรุณาสอบถามแพทย์หรือเภสัชกร",vi:"Nếu không chắc thời điểm uống, vui lòng hỏi bác sĩ hoặc dược sĩ"},
+  med_liquid_t:{id:"Obat Cair",tl:"Likidong Gamot",th:"ยาน้ำ",vi:"Thuốc nước"},
+  med_liquid_d1:{id:"Jika menerima obat cair, disarankan dipanaskan dengan cara ditim (double-boil) sebelum diminum",tl:"Kung likidong gamot ang natanggap, inirerekomendang paginitin sa pamamagitan ng double-boil bago inumin",th:"หากได้รับยาน้ำ แนะนำให้อุ่นด้วยวิธีตุ๋นในน้ำก่อนดื่ม",vi:"Nếu nhận thuốc nước, nên hâm nóng bằng cách chưng cách thủy trước khi uống"},
+  med_liquid_d2:{id:"Juga bisa dipanaskan dengan microwave",tl:"Maaari ring paginitin gamit ang microwave",th:"สามารถอุ่นด้วยไมโครเวฟได้เช่นกัน",vi:"Cũng có thể hâm bằng lò vi sóng"},
+  med_liquid_d3:{id:"Diminum hangat lebih baik, hindari minum langsung dalam keadaan dingin",tl:"Mas mabuting inumin nang mainit-init, iwasan ang pag-inom nang malamig",th:"ดื่มขณะอุ่นจะได้ผลดีกว่า หลีกเลี่ยงการดื่มเย็นโดยตรง",vi:"Uống ấm sẽ tốt hơn, tránh uống lạnh trực tiếp"},
+
+  acu_title:{id:"Hal yang Perlu Diperhatikan Saat Akupunktur",tl:"Mga Dapat Pansinin sa Akupunktura",th:"ข้อควรทราบเกี่ยวกับการฝังเข็ม",vi:"Lưu ý khi châm cứu"},
+  acu_sub:{id:"Agar terapi akupunktur lebih tenang & nyaman",tl:"Para mas maging matiwasay ang paggamot sa akupunktura",th:"เพื่อให้การรักษาด้วยการฝังเข็มสบายใจยิ่งขึ้น",vi:"Để việc châm cứu an tâm hơn"},
+  acu_eat_t:{id:"Makan Sebelum Akupunktur",tl:"Kumain Bago ang Akupunktura",th:"รับประทานอาหารก่อนฝังเข็ม",vi:"Ăn trước khi châm cứu"},
+  acu_eat_d1:{id:"Disarankan makan sesuatu sebelum akupunktur, untuk mencegah pingsan akibat jarum",tl:"Inirerekomendang kumain muna bago ang akupunktura, para maiwasan ang pagkahilo dulot ng karayom",th:"แนะนำให้รับประทานอาหารก่อนฝังเข็ม เพื่อป้องกันอาการเป็นลมจากการฝังเข็ม",vi:"Nên ăn một chút trước khi châm cứu để phòng ngừa choáng ngất do châm kim"},
+  acu_eat_d2:{id:"Akupunktur saat perut kosong lebih mudah menyebabkan pusing, keringat dingin, dan ketidaknyamanan lain",tl:"Mas madaling magdulot ng pagkahilo, malamig na pawis, at iba pang discomfort ang akupunktura kapag walang laman ang tiyan",th:"การฝังเข็มขณะท้องว่างมีโอกาสเกิดอาการวิงเวียน เหงื่อเย็น และไม่สบายตัวได้ง่ายขึ้น",vi:"Châm cứu lúc đói dễ gây chóng mặt, vã mồ hôi lạnh và các khó chịu khác"},
+  acu_bruise_t:{id:"Sedikit Memar Setelah Akupunktur",tl:"Bahagyang Pasa Pagkatapos ng Akupunktura",th:"รอยช้ำเล็กน้อยหลังฝังเข็ม",vi:"Bầm nhẹ sau châm cứu"},
+  acu_bruise_d1:{id:"Memar kecil setelah akupunktur adalah hal yang normal",tl:"Normal lamang ang maliit na pasa pagkatapos ng akupunktura",th:"รอยช้ำบริเวณเล็กๆ หลังฝังเข็มเป็นเรื่องปกติ",vi:"Bầm nhỏ sau châm cứu là hiện tượng bình thường"},
+  acu_bruise_d2:{id:"Biasanya disebabkan menyentuh pembuluh darah kecil di sekitarnya, akan hilang sendiri dalam beberapa hari",tl:"Karaniwang dulot ng pagtama sa maliliit na daluyan ng dugo sa paligid, mawawala ito sa loob ng ilang araw",th:"มักเกิดจากการสัมผัสหลอดเลือดฝอยบริเวณใกล้เคียง มักหายได้เองภายในไม่กี่วัน",vi:"Thường do chạm phải mạch máu nhỏ gần đó, thường tự hết trong vài ngày"},
+  acu_bruise_d3:{id:"Jika memar tidak kunjung hilang, silakan kembali berobat dan diskusikan dengan dokter",tl:"Kung matagal na hindi nawawala ang pasa, bumalik para sa konsultasyon at kausapin ang doktor",th:"หากรอยช้ำไม่หายไปนาน กรุณากลับมาพบแพทย์เพื่อปรึกษาอีกครั้ง",vi:"Nếu vết bầm lâu không hết, vui lòng tái khám trao đổi lại với bác sĩ"},
+  acu_avoid_t:{id:"Hindari Selama Masa Terapi",tl:"Iwasan sa Panahon ng Paggamot",th:"สิ่งที่ควรหลีกเลี่ยงระหว่างการรักษา",vi:"Nên tránh trong thời gian điều trị"},
+  acu_avoid_d1:{id:"Hindari pemandian air panas, sauna, dan aktivitas kontak area luas lainnya",tl:"Iwasan ang hot spring, sauna, at iba pang malawakang aktibidad na may contact",th:"หลีกเลี่ยงการแช่น้ำพุร้อน ซาวน่า และกิจกรรมสัมผัสพื้นที่กว้างอื่นๆ",vi:"Tránh tắm suối nước nóng, xông hơi và các hoạt động tiếp xúc diện rộng khác"},
+  acu_avoid_d2:{id:"Sebelum lubang jarum sembuh, kurangi risiko infeksi",tl:"Bago gumaling ang butas ng karayom, bawasan ang panganib ng impeksyon",th:"ก่อนรูเข็มจะสมาน ควรลดความเสี่ยงการติดเชื้อ",vi:"Trước khi lỗ kim lành, giảm nguy cơ nhiễm trùng"},
+};
+
+function applyLanguage(lang){
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.lang===lang));
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const key = el.dataset.key;
+    const entry = I18N[key];
+    let sub = el.querySelector(':scope > .i18n-sub');
+    if(lang==='zh' || !entry || !entry[lang]){
+      if(sub) sub.classList.remove('show');
+      return;
+    }
+    if(!sub){
+      sub = document.createElement('div');
+      sub.className = 'i18n-sub';
+      el.appendChild(sub);
+    }
+    sub.textContent = entry[lang];
+    sub.classList.add('show');
+  });
+}
+document.querySelectorAll('.lang-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=> applyLanguage(btn.dataset.lang));
+});
+</script>
+</body>
+</html>
+
+</body></html>
