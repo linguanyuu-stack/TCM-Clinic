@@ -6,6 +6,9 @@
   <title>五行草本聞香罐｜中醫診所專屬本草調香測驗</title>
   <meta property="og:title" content="五行草本聞香罐｜中醫診所專屬本草調香測驗" />
   <meta property="og:description" content="1 分鐘完成 10 題趣味測驗，從 30 味漢方草本為您訂製專屬 9 味本草藝術花環香方！" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -17,12 +20,96 @@
       --primary: #244e2b;
       --primary-foreground: #ffffff;
     }
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
     body {
       font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
     }
     .serif-title {
       font-family: "Noto Serif TC", "Songti TC", Georgia, serif;
     }
+
+    /* ==================== 全站精品觸感按鈕物理回饋 ==================== */
+    button {
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      transition:
+        transform 150ms cubic-bezier(.22, 1, .36, 1),
+        box-shadow 180ms ease,
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        opacity 180ms ease;
+    }
+    button:not(:disabled):active {
+      transform: scale(0.965) translateY(1px);
+    }
+    button:focus-visible {
+      outline: 2px solid #c5a467;
+      outline-offset: 2px;
+    }
+    .util-btn {
+      background: rgba(250, 247, 240, 0.78);
+      border: 1px solid #d8ccb6;
+      color: #3f382d;
+      box-shadow: 0 1px 2px rgba(30, 45, 34, 0.04);
+    }
+    .util-btn:hover {
+      background: #ffffff;
+      border-color: #b7a27a;
+      color: #1e2d22;
+      box-shadow: 0 4px 12px rgba(30, 45, 34, 0.08);
+      transform: translateY(-1px);
+    }
+    .util-btn.active-pill {
+      background: #244e2b;
+      border-color: #244e2b;
+      color: #faf7f0;
+      box-shadow: 0 4px 12px rgba(36, 78, 43, 0.22);
+    }
+    .util-btn-restart {
+      background: rgba(253, 244, 245, 0.85);
+      border: 1px solid rgba(124, 29, 43, 0.35);
+      color: #7c1d2b;
+    }
+    .util-btn-restart:hover {
+      background: #7c1d2b;
+      border-color: #7c1d2b;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(124, 29, 43, 0.22);
+      transform: translateY(-1px);
+    }
+    .nav-tab {
+      position: relative;
+      color: #6b6152;
+      padding: 10px 4px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .nav-tab:hover { color: #1e2d22; }
+    .nav-tab::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2.5px;
+      border-radius: 999px;
+      background: #244e2b;
+      transform: scaleX(0);
+      transition: transform 240ms cubic-bezier(.22, 1, .36, 1);
+    }
+    .nav-tab.is-active {
+      color: #1e3d28;
+      font-weight: 800;
+    }
+    .nav-tab.is-active::after {
+      transform: scaleX(1);
+    }
+
     .mcq-sage-canvas {
       background: radial-gradient(circle at 50% 42%, #f6f8ef 0%, #e4ecd4 52%, #c9d7b1 100%);
       color: #1f2d21;
@@ -42,58 +129,110 @@
     }
     .arch-card {
       border-radius: 999px 999px 22px 22px;
-      transition: transform 0.2s cubic-bezier(.22,1,.36,1), box-shadow 0.2s ease;
+      box-shadow: 0 4px 12px rgba(34, 52, 36, 0.06);
     }
-    .arch-card:hover { transform: translateY(-3px); }
+    .arch-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px rgba(34, 52, 36, 0.13);
+      border-color: #7ca37e;
+    }
+    .arch-card:active {
+      transform: scale(0.97) translateY(0);
+    }
     .arch-card.selected {
-      box-shadow: 0 0 0 4px #3c7442, 0 12px 24px rgba(42, 84, 48, 0.24);
+      box-shadow: 0 0 0 3.5px #2d6636, 0 14px 26px rgba(42, 84, 48, 0.24);
+      background-color: #ffffff;
     }
     .letter-badge {
       background-color: #d3633e;
       color: #ffffff;
       box-shadow: 0 4px 10px rgba(173, 73, 41, 0.35);
+      transition: transform 180ms ease, background-color 180ms ease;
     }
-    .arch-card.selected .letter-badge { background-color: #2f6937; }
+    .arch-card:hover .letter-badge { transform: scale(1.06); }
+    .arch-card.selected .letter-badge { background-color: #265f30; transform: scale(1.1); }
     .swipe-pill {
-      background-color: #467827;
+      background: linear-gradient(135deg, #2d6235 0%, #204a27 100%);
       color: #ffffff;
-      box-shadow: 0 6px 16px rgba(56, 102, 30, 0.3);
-      transition: transform 0.15s ease, background-color 0.15s ease;
+      box-shadow: 0 6px 16px rgba(32, 74, 39, 0.28);
     }
-    .swipe-pill:hover { background-color: #39631f; transform: translateY(-1px); }
+    .swipe-pill:hover {
+      background: linear-gradient(135deg, #35703e 0%, #26562e 100%);
+      transform: translateY(-1.5px);
+      box-shadow: 0 10px 22px rgba(32, 74, 39, 0.34);
+    }
+    .swipe-pill:active {
+      transform: scale(0.97) translateY(1px);
+      box-shadow: 0 3px 8px rgba(32, 74, 39, 0.25);
+    }
 
-    .split-choice {
-      transition: transform 0.22s cubic-bezier(.22,1,.36,1), box-shadow 0.2s ease;
-    }
-    .split-choice:hover { transform: scale(1.015); }
+    .split-choice:hover { filter: brightness(1.03); }
+    .split-choice:active { transform: scale(0.985); }
     .split-choice.selected { box-shadow: inset 0 0 0 5px #1f4d28; }
 
     .origami-petal {
       background: linear-gradient(145deg, #fbe074 0%, #f1c94c 100%);
       color: #232a1d;
       box-shadow: 0 10px 22px rgba(58, 22, 18, 0.28), inset 0 1px 0 rgba(255,255,255,0.6);
-      transition: transform 0.24s cubic-bezier(.22,1,.36,1), box-shadow 0.2s ease;
     }
     .origami-petal:hover {
-      transform: scale(1.05) rotate(0deg) !important;
+      transform: scale(1.04) rotate(0deg) !important;
       box-shadow: 0 16px 30px rgba(58, 22, 18, 0.36);
       z-index: 10;
+    }
+    .origami-petal:active {
+      transform: scale(0.96) rotate(0deg) !important;
     }
     .origami-petal.selected {
       background: linear-gradient(145deg, #fff5b8 0%, #f5ce47 100%);
       box-shadow: 0 0 0 4px #ffffff, 0 16px 32px rgba(0,0,0,0.35);
     }
+    @media (max-width: 639px) {
+      .origami-petal { transform: none !important; }
+    }
 
+    /* ==================== 明確方向感換頁過場動畫 ==================== */
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(36px) scale(0.985); }
+      to   { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-36px) scale(0.985); }
+      to   { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes slideOutLeft {
+      from { opacity: 1; transform: translateX(0) scale(1); }
+      to   { opacity: 0; transform: translateX(-34px) scale(0.985); }
+    }
+    @keyframes slideOutRight {
+      from { opacity: 1; transform: translateX(0) scale(1); }
+      to   { opacity: 0; transform: translateX(34px) scale(0.985); }
+    }
     @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(14px) scale(0.985); }
+      from { opacity: 0; transform: translateY(14px) scale(0.988); }
       to   { opacity: 1; transform: translateY(0) scale(1); }
     }
-    .card-enter { animation: cardEnter 0.36s cubic-bezier(.22,1,.36,1) both; }
+    @keyframes stepPop {
+      0%   { transform: scale(1); }
+      45%  { transform: scale(1.18); color: #7c1d2b; }
+      100% { transform: scale(1); }
+    }
+    .card-enter { animation: cardEnter 0.34s cubic-bezier(.22,1,.36,1) both; }
+    .slide-in-right { animation: slideInRight 0.32s cubic-bezier(.22,1,.36,1) both; }
+    .slide-in-left  { animation: slideInLeft  0.32s cubic-bezier(.22,1,.36,1) both; }
+    .slide-out-left { animation: slideOutLeft 0.19s cubic-bezier(.4,0,1,1) both; }
+    .slide-out-right{ animation: slideOutRight 0.19s cubic-bezier(.4,0,1,1) both; }
+    .step-pop { animation: stepPop 0.38s cubic-bezier(.22,1,.36,1); }
+
     @keyframes leafPulse {
       0%, 100% { transform: scale(1) rotate(-4deg); }
-      50% { transform: scale(1.12) rotate(6deg); }
+      50% { transform: scale(1.1) rotate(5deg); }
     }
-    .leaf-pulse { animation: leafPulse 0.75s ease-in-out infinite; }
+    .leaf-pulse { animation: leafPulse 0.85s ease-in-out infinite; }
+
+    #stepToast {
+      transition: transform 260ms cubic-bezier(.22,1,.36,1), opacity 220ms ease;
+    }
 
     .wreath-arc {
       transition: stroke-width 0.22s ease, opacity 0.22s ease, filter 0.22s ease;
@@ -104,7 +243,7 @@
     .herb-detail-card:hover {
       border-color: #b79c6b;
       box-shadow: 0 6px 16px rgba(45, 58, 43, 0.08);
-      transform: translateY(-1px);
+      transform: translateY(-1.5px);
     }
     .herb-detail-card.focused {
       background-color: #ffffff;
@@ -114,6 +253,7 @@
     }
     .orbital-node { transition: transform 0.22s cubic-bezier(.22,1,.36,1), z-index 0.1s; }
     .orbital-node:hover { transform: translate(-50%, -50%) scale(1.09); z-index: 25; }
+    .orbital-node:active { transform: translate(-50%, -50%) scale(0.96); }
     .orbital-node .medallion-ring {
       box-shadow: 0 0 0 1.5px rgba(186, 154, 96, 0.65), 0 10px 24px rgba(34, 46, 35, 0.18);
       transition: box-shadow 0.22s ease;
@@ -134,65 +274,107 @@
     }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen p-3 sm:p-6">
-  <div class="max-w-5xl mx-auto space-y-5">
-
-    <!-- ==================== 頂部控制台 ==================== -->
-    <div class="no-print bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 class="text-base sm:text-lg font-bold text-[var(--foreground)]">中醫診所｜五行草本聞香罐 專屬訂製體驗</h1>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">50 題全實景圖庫隨機抽 10 題 ＋ 30 味獨立微距「本草藝術花環」專屬方籤</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="resetAllBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-bold border border-[#7c1d2b] bg-[#fdf4f5] text-[#7c1d2b] hover:bg-[#7c1d2b] hover:text-white transition cursor-pointer">
-            ↺ 重新開始填資料測驗
-          </button>
-          <button id="elderToggle" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">
-            🔍 字體：舒適大字（切換長輩特大字）
-          </button>
-          <button onclick="window.print()" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">
-            🖨️ 列印 / 另存 PDF
-          </button>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap items-end justify-between gap-3 pt-3 border-t border-[var(--border)]">
-        <div class="flex flex-wrap gap-2">
-          <button data-tab="mcq" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] cursor-pointer">① 動態問卷（50 題隨機抽 10）</button>
-          <button data-tab="poster" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] cursor-pointer">② 本草藝術花環方籤</button>
-          <button data-tab="label" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] cursor-pointer">③ 瓶蓋與合法警語貼紙</button>
-          <button data-tab="library" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] cursor-pointer">④ 30 味藥材微距總表</button>
-        </div>
-        <label class="flex items-center gap-2 text-xs">
-          <span class="text-[var(--muted-foreground)] whitespace-nowrap">診所名稱：</span>
-          <input id="clinicInput" type="text" value="青禾中醫診所" class="w-36 px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-xs focus:outline-none" />
-        </label>
-      </div>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen px-3 pt-2 pb-10 sm:px-6 sm:pt-4">
+  <!-- 輕量不遮擋懸浮換題提示膠囊 -->
+  <div id="stepToast" class="no-print fixed top-3 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-4">
+    <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#1e3d28]/95 text-[#faf7f0] text-xs sm:text-sm font-semibold shadow-xl border border-[#c5a467]/40 backdrop-blur-md whitespace-nowrap">
+      <span class="w-4 h-4 rounded-full bg-[#c5a467] text-[#1e3d28] flex items-center justify-center text-[10px] font-black">✓</span>
+      <span id="stepToastText">已記錄，前往下一題</span>
     </div>
+  </div>
 
-    <!-- ==================== ① 動態多樣化問卷 ==================== -->
-    <section id="tabMcq" class="max-w-3xl mx-auto space-y-4">
-      <div class="no-print bg-[var(--card)] border border-[var(--border)] rounded-xl px-4 py-3 space-y-2.5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5 overflow-x-auto" id="stepperDots"></div>
-          <div class="flex items-center gap-2">
-            <button id="rerollQuizBtn" type="button" class="px-2.5 py-1 rounded-full bg-[#faf6ee] border border-[#c8b99a] text-[#5c4e36] hover:border-[#244e2b] hover:text-[#244e2b] text-xs font-bold cursor-pointer transition">
-              🎲 隨機換 10 題（50 題庫）
-            </button>
-            <span id="currentTypeBadge" class="px-2.5 py-1 rounded-full bg-[#e6f0e2] text-[#295c30] text-xs font-bold">個人檔案</span>
+  <div class="max-w-5xl mx-auto space-y-4 sm:space-y-5">
+
+    <!-- ==================== 精品本草品牌頁首（去 AI 感極簡編排） ==================== -->
+    <header class="no-print border-b border-[#d8cbb4] pb-0">
+      <div class="flex items-center justify-between gap-2 py-2.5 sm:py-3">
+        <!-- 左側：精品診所印記與品牌名 -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-full bg-[#1e3d28] text-[#f3e5c3] border border-[#c5a467]/60 flex items-center justify-center serif-title text-sm font-bold shrink-0 shadow-sm">
+            禾
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-baseline gap-2">
+              <h1 class="clinic-name serif-title text-base sm:text-lg font-bold tracking-wider text-[#1e2d22] truncate">青禾中醫診所</h1>
+              <span class="hidden sm:inline text-[10px] tracking-[0.22em] text-[#8a7a5c] font-semibold uppercase">Apothecary</span>
+            </div>
+            <p class="text-[11px] text-[#736857] leading-tight truncate">五行草本聞香罐・專屬訂製</p>
           </div>
         </div>
-        <div class="w-full h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
-          <div id="quizProgressBar" class="h-full rounded-full transition-all duration-300" style="width:10%; background: linear-gradient(90deg, #467827, #c79a4b);"></div>
+
+        <!-- 右側：極簡觸感工具鈕（無 emoji 雜訊） -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="resetAllBtn" type="button" title="清空資料並回到起點重新測驗"
+            class="util-btn-restart inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span class="hidden xs:inline sm:inline">重新測驗</span>
+          </button>
+          <button id="elderToggle" type="button" title="切換長輩大字模式"
+            class="util-btn inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+            <span class="serif-title font-bold text-[13px] leading-none">Aa</span>
+            <span class="hidden sm:inline">大字</span>
+          </button>
+          <button id="clinicDrawerToggle" type="button" title="診所名稱與列印設定"
+            class="util-btn inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+            <span class="hidden sm:inline">診所設定</span>
+          </button>
         </div>
       </div>
 
-      <div class="relative">
-        <div id="transitionOverlay" class="hidden absolute inset-0 z-30 rounded-3xl bg-[#1f3f2c]/95 backdrop-blur-sm flex flex-col items-center justify-center text-center p-8 transition-opacity duration-300">
-          <div class="w-16 h-16 rounded-full bg-white/15 border-2 border-[#e4be6c] flex items-center justify-center text-3xl leaf-pulse mb-4">🌿</div>
-          <div id="transitionTitle" class="text-lg sm:text-xl font-extrabold text-white tracking-wide">已收錄這一抹本草直覺…</div>
-          <div id="transitionSub" class="text-xs sm:text-sm text-[#f3d98d] mt-1.5 font-medium">正在為您切換下一關體驗</div>
+      <!-- 可收合診所管理抽屜（收納診所名稱與列印 PDF，不打擾體驗者） -->
+      <div id="clinicDrawer" class="hidden pb-3 pt-1">
+        <div class="rounded-2xl bg-[#faf7f0] border border-[#dcd1bc] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <label class="flex items-center gap-2 text-xs">
+            <span class="text-[#665e50] font-semibold whitespace-nowrap">診所名稱：</span>
+            <input id="clinicInput" type="text" value="青禾中醫診所"
+              class="w-40 px-3 py-1.5 rounded-xl bg-white border border-[#d6c9b0] text-[#1e2d22] text-xs font-semibold focus:outline-none focus:border-[#244e2b]" />
+          </label>
+          <button onclick="window.print()" type="button"
+            class="util-btn active-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+            列印 / 另存方籤 PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- 極簡底線分頁導覽（手機一列到底不換行） -->
+      <nav class="flex items-center gap-5 sm:gap-7 overflow-x-auto text-xs sm:text-sm" aria-label="主導覽">
+        <button data-tab="mcq" class="tab-btn nav-tab cursor-pointer">調香測驗</button>
+        <button data-tab="poster" class="tab-btn nav-tab cursor-pointer">本草花環方籤</button>
+        <button data-tab="label" class="tab-btn nav-tab cursor-pointer">瓶蓋貼紙</button>
+        <button data-tab="library" class="tab-btn nav-tab cursor-pointer">三十味藥材庫</button>
+      </nav>
+    </header>
+
+    <!-- ==================== ① 動態多樣化問卷 ==================== -->
+    <section id="tabMcq" class="max-w-3xl mx-auto space-y-3.5">
+      <!-- 手機優先・吸頂式霧面進度條（隨時清楚掌握第幾題，絕不迷路） -->
+      <div id="quizStickyBar" class="no-print sticky top-2 z-20 rounded-2xl bg-[#faf7f0]/92 backdrop-blur-md border border-[#dcd1bc] shadow-sm px-3.5 sm:px-4 py-2.5 space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="stepCounterText" class="serif-title text-sm sm:text-base font-black text-[#1e3d28] tracking-wide whitespace-nowrap">STEP 00</span>
+            <span class="text-[#c5b699]">·</span>
+            <span id="currentTypeBadge" class="text-xs font-semibold text-[#5d5444] truncate">建立個人檔案</span>
+          </div>
+          <div class="hidden md:flex items-center gap-1" id="stepperDots"></div>
+          <button id="rerollQuizBtn" type="button" title="從 50 題題庫換一組全新 10 題"
+            class="util-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold cursor-pointer shrink-0">
+            <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+            換組題目
+          </button>
+        </div>
+        <div class="w-full h-1 rounded-full bg-[#e6decb] overflow-hidden">
+          <div id="quizProgressBar" class="h-full rounded-full transition-all duration-500 ease-out" style="width:6%; background: linear-gradient(90deg, #2d6235, #c5a467);"></div>
+        </div>
+      </div>
+
+      <div class="relative overflow-x-clip">
+        <!-- 僅於第 10 題揭曉花環或整組換題時使用的柔光儀式過場 -->
+        <div id="transitionOverlay" class="hidden absolute inset-0 z-30 rounded-3xl bg-[#faf6ee]/95 backdrop-blur-md border border-[#d6c8ad] flex flex-col items-center justify-center text-center p-8 transition-opacity duration-300">
+          <div class="w-16 h-16 rounded-full bg-[#1e3d28] text-[#f3e5c3] border-2 border-[#c5a467] flex items-center justify-center serif-title text-2xl font-bold leaf-pulse mb-4 shadow-lg">禾</div>
+          <div id="transitionTitle" class="serif-title text-lg sm:text-xl font-extrabold text-[#1e3d28] tracking-wider">正在為您編織專屬本草花環…</div>
+          <div id="transitionSub" class="text-xs sm:text-sm text-[#7c6a4a] mt-1.5 font-medium">依十題直覺與體質彩蛋精算九味配比</div>
         </div>
         <div id="mcqStage"></div>
       </div>
@@ -1223,15 +1405,81 @@
       return { primaryEl, secondaryEl, items, baseText: profile.gentle ? "0 ml（零薄荷腦／零樟腦／零冰片）" : baseMlMap[coolingLevel] };
     }
 
-    // ==================== 換題過場動畫（加上防連點鎖） ====================
+    // ==================== 絲滑方向感換頁過場 ＋ 手機自動捲回頂部 ＋ 預載圖片 ====================
+    let stepToastTimer = null;
+    function showStepToast(msg) {
+      const toast = document.getElementById("stepToast");
+      const txt = document.getElementById("stepToastText");
+      if (!toast || !txt) return;
+      txt.textContent = msg;
+      toast.style.opacity = "1";
+      toast.style.transform = "translate(-50%, 0)";
+      clearTimeout(stepToastTimer);
+      stepToastTimer = setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translate(-50%, -14px)";
+      }, 1500);
+    }
+
+    function scrollToQuizTop() {
+      const bar = document.getElementById("quizStickyBar");
+      if (!bar) { window.scrollTo({ top: 0, behavior: "smooth" }); return; }
+      const rect = bar.getBoundingClientRect();
+      // 若使用者在手機上往下滑過題目，換頁時自動平滑捲回題目頂部，絕不迷路
+      if (rect.top < 0 || rect.top > 120 || window.scrollY > 80) {
+        const targetY = Math.max(0, window.scrollY + rect.top - 10);
+        window.scrollTo({ top: targetY, behavior: "smooth" });
+      }
+    }
+
+    function preloadQuestionImages(qIdx) {
+      const q = QUIZ[qIdx];
+      if (!q) return;
+      const imgs = [];
+      if (q.opts) q.opts.forEach(o => imgs.push(getVisual(o.img)));
+      if (q.levels) q.levels.forEach(l => imgs.push(getVisual(l.img)));
+      imgs.forEach(src => { const i = new Image(); i.src = src; });
+    }
+
+    // 方向感滑動換頁（forward: 往左滑出、新題由右滑入；back: 往右滑出、舊題由左滑入）
+    function slideToStep(direction, nextStepFn, toastText, clickedBtn) {
+      if (isTransitioning) return;
+      isTransitioning = true;
+
+      // 1. 立即給予點選按鈕視覺確認（選中框與微彈回饋）
+      if (clickedBtn) {
+        const stage = document.getElementById("mcqStage");
+        stage.querySelectorAll(".pick-btn").forEach(b => b.classList.remove("selected"));
+        clickedBtn.classList.add("selected");
+      }
+
+      const stage = document.getElementById("mcqStage");
+      const card = stage.firstElementChild;
+      const delayBeforeSlide = clickedBtn ? 165 : 0;
+
+      setTimeout(() => {
+        if (card) {
+          card.classList.remove("card-enter", "slide-in-right", "slide-in-left");
+          card.classList.add(direction === "back" ? "slide-out-right" : "slide-out-left");
+        }
+        setTimeout(() => {
+          nextStepFn(direction);
+          scrollToQuizTop();
+          if (toastText) showStepToast(toastText);
+          isTransitioning = false;
+        }, 185);
+      }, delayBeforeSlide);
+    }
+
+    // 僅用於第 10 題揭曉專屬花環／整組重抽的柔光儀式過場
     function advanceWithTransition(toastText, nextStepFn) {
       if (isTransitioning) return;
       isTransitioning = true;
       const overlay = document.getElementById("transitionOverlay");
-      document.getElementById("transitionTitle").textContent = toastText || "🌿 已收錄您的本草直覺…";
+      document.getElementById("transitionTitle").textContent = toastText || "正在為您編織專屬本草花環…";
       document.getElementById("transitionSub").textContent = currentStep === 10
-        ? "正在為您灌注專屬「雙管鼻通」動態配比…"
-        : `即將進入第 ${Math.min(10, currentStep + 1)} 題`;
+        ? "依十題直覺與體質彩蛋精算九味配比"
+        : "已從 50 題庫為您重新抽出全新 10 題";
       overlay.classList.remove("hidden");
       overlay.style.opacity = "1";
       setTimeout(() => {
@@ -1240,8 +1488,8 @@
         setTimeout(() => {
           overlay.classList.add("hidden");
           isTransitioning = false;
-        }, 200);
-      }, 420);
+        }, 220);
+      }, 480);
     }
 
     // ==================== Step 0 暖米亞麻個人檔案卡 ====================
@@ -1411,7 +1659,7 @@
               <strong class="text-[#7c1d2b]">${profile.mbti === 'skip' ? '經典純粹版' : profile.mbti}</strong>
             </div>
             <button type="button" id="startQuizBtn" class="swipe-pill px-7 py-3 rounded-full text-sm sm:text-base font-bold cursor-pointer">
-              建立完成，開始 10 題探索 Swipe &gt;
+              建立完成，開始 10 題探索 →
             </button>
           </div>
         </div>
@@ -1425,9 +1673,9 @@
       const isLast = qIndex === QUIZ.length - 1;
       const footerNav = `
         <div class="flex items-center justify-between pt-3 no-print">
-          <button type="button" data-nav="prev" class="px-4 py-2 rounded-full bg-white/85 text-[#2b4c2f] text-sm font-bold shadow-sm hover:bg-white cursor-pointer">&lt; 上一題</button>
-          <button type="button" data-nav="${isLast ? 'finish' : 'next'}" class="swipe-pill px-6 py-2.5 rounded-full text-sm sm:text-base font-bold cursor-pointer">
-            ${isLast ? '✨ 揭曉雙管鼻通方籤 &gt;' : '下一題 Swipe &gt;'}
+          <button type="button" data-nav="prev" class="px-4 py-2.5 rounded-full bg-white/90 border border-[#d6dec6] text-[#2b4c2f] text-xs sm:text-sm font-bold shadow-sm hover:bg-white cursor-pointer">← 上一題</button>
+          <button type="button" data-nav="${isLast ? 'finish' : 'next'}" class="swipe-pill px-6 py-2.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer">
+            ${isLast ? '揭曉專屬本草花環 →' : '下一題 →'}
           </button>
         </div>
       `;
@@ -1596,7 +1844,7 @@
                 </div>
               </div>
               <button type="button" id="confirmSliderBtn" class="swipe-pill px-7 py-3 rounded-full text-sm sm:text-base font-bold cursor-pointer">
-                鎖定這個程度並繼續 Swipe &gt;
+                鎖定這個程度並繼續 →
               </button>
             </div>
             ${footerNav}
@@ -1605,7 +1853,7 @@
       }
     }
 
-    function renderStepper() {
+    function renderStepper(animatePop) {
       const wrap = document.getElementById("stepperDots");
       const dots = [{ step: 0, label: "檔案" }, ...QUIZ.map((_, i) => ({ step: i + 1, label: `${i + 1}` }))];
       wrap.innerHTML = dots.map(d => {
@@ -1613,20 +1861,45 @@
         const isDone = d.step > 0 && answers[d.step - 1];
         return `
           <button type="button" data-step="${d.step}"
-            class="px-2.5 py-1 rounded-full text-xs font-bold cursor-pointer transition ${
-              isCur ? 'bg-[#3d7244] text-white shadow-sm' : isDone ? 'bg-[#d8e8d3] text-[#26542c]' : 'bg-[var(--background)] text-[var(--muted-foreground)] border border-[var(--border)]'
+            class="min-w-[26px] h-[26px] px-1.5 rounded-full text-[11px] font-bold cursor-pointer ${
+              isCur ? 'bg-[#1e3d28] text-[#faf7f0] shadow-sm ring-2 ring-[#c5a467]/50' : isDone ? 'bg-[#dce9d7] text-[#224c28]' : 'bg-transparent text-[#857966] hover:bg-[#ece4d3]'
             }">${d.label}</button>
         `;
       }).join("");
-      wrap.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => { currentStep = Number(b.dataset.step); renderStage(); }));
-      document.getElementById("quizProgressBar").style.width = `${Math.max(8, Math.round((currentStep / 10) * 100))}%`;
-      document.getElementById("currentTypeBadge").textContent = currentStep === 0 ? "個人檔案" : QUIZ[currentStep - 1].typeLabel;
+      wrap.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => {
+        const target = Number(b.dataset.step);
+        if (target === currentStep) return;
+        const dir = target > currentStep ? "forward" : "back";
+        slideToStep(dir, (d) => { currentStep = target; renderStage(d); }, target === 0 ? "回到個人檔案" : `切換至第 ${target} / 10 題`);
+      }));
+
+      const counterEl = document.getElementById("stepCounterText");
+      if (counterEl) {
+        counterEl.textContent = currentStep === 0 ? "STEP 00" : `第 ${String(currentStep).padStart(2, "0")} / 10 題`;
+        if (animatePop) {
+          counterEl.classList.remove("step-pop");
+          void counterEl.offsetWidth;
+          counterEl.classList.add("step-pop");
+        }
+      }
+      document.getElementById("quizProgressBar").style.width = `${currentStep === 0 ? 6 : Math.round((currentStep / 10) * 100)}%`;
+      document.getElementById("currentTypeBadge").textContent = currentStep === 0 ? "建立個人檔案" : QUIZ[currentStep - 1].typeLabel;
     }
 
-    function renderStage() {
-      renderStepper();
+    function renderStage(slideDir) {
+      renderStepper(Boolean(slideDir));
       const stage = document.getElementById("mcqStage");
       stage.innerHTML = currentStep === 0 ? renderProfileCard() : renderQuestion(currentStep - 1);
+
+      // 套用明確方向感滑入動畫（讓使用者一眼就有「翻到下一頁」的流暢節奏）
+      const card = stage.firstElementChild;
+      if (card && slideDir) {
+        card.classList.remove("card-enter");
+        card.classList.add(slideDir === "back" ? "slide-in-left" : "slide-in-right");
+      }
+
+      // 背景預載下一題所有實景圖片，換頁零閃爍
+      preloadQuestionImages(currentStep);
 
       if (currentStep === 0) {
         stage.querySelector("#guestInput").addEventListener("input", e => { profile.guest = e.target.value.trim() || "貴賓"; syncNames(); renderPoster(); });
@@ -1640,7 +1913,9 @@
           customHerbs = null; renderStage(); renderPoster();
         }));
         stage.querySelector("#highRiskCheck").addEventListener("change", e => { profile.gentle = e.target.checked; customHerbs = null; renderStage(); renderPoster(); });
-        stage.querySelector("#startQuizBtn").addEventListener("click", () => advanceWithTransition("🌿 專屬本草檔案已建立！開始 10 題探索…", () => { currentStep = 1; renderStage(); }));
+        stage.querySelector("#startQuizBtn").addEventListener("click", () => {
+          slideToStep("forward", (dir) => { currentStep = 1; renderStage(dir); }, "檔案已建立 · 開始第 1 / 10 題");
+        });
         return;
       }
 
@@ -1652,10 +1927,17 @@
           customHerbs = null;
           manualTweaks = {};
           renderPoster();
-          advanceWithTransition(q.toast, () => {
-            if (currentStep < 10) { currentStep++; renderStage(); }
-            else { switchTab("poster"); window.scrollTo({ top: 0, behavior: "smooth" }); }
-          });
+          if (currentStep < 10) {
+            const nextNum = currentStep + 1;
+            slideToStep("forward", (dir) => { currentStep = nextNum; renderStage(dir); }, `已記錄 · 前往第 ${nextNum} / 10 題`, btn);
+          } else {
+            btn.classList.add("selected");
+            advanceWithTransition("正在為您編織專屬九味本草花環…", () => {
+              switchTab("poster");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              showStepToast("您的專屬本草花環方籤已完成");
+            });
+          }
         });
       });
 
@@ -1677,19 +1959,36 @@
           if (q.isCooling) coolingLevel = v;
           answers[qIdx] = q.levels[v - 1].el;
           renderPoster();
-          advanceWithTransition(q.toast, () => {
-            if (currentStep < 10) { currentStep++; renderStage(); }
-            else { switchTab("poster"); window.scrollTo({ top: 0, behavior: "smooth" }); }
-          });
+          if (currentStep < 10) {
+            const nextNum = currentStep + 1;
+            slideToStep("forward", (dir) => { currentStep = nextNum; renderStage(dir); }, `已鎖定程度 · 前往第 ${nextNum} / 10 題`);
+          } else {
+            advanceWithTransition("正在為您編織專屬九味本草花環…", () => {
+              switchTab("poster");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              showStepToast("您的專屬本草花環方籤已完成");
+            });
+          }
         });
       }
 
       stage.querySelectorAll("[data-nav]").forEach(btn => {
         btn.addEventListener("click", () => {
           const dir = btn.dataset.nav;
-          if (dir === "prev") { currentStep = Math.max(0, currentStep - 1); renderStage(); }
-          else if (dir === "next") { currentStep = Math.min(10, currentStep + 1); renderStage(); }
-          else if (dir === "finish") { renderPoster(); switchTab("poster"); window.scrollTo({ top: 0, behavior: "smooth" }); }
+          if (dir === "prev") {
+            const prevStep = Math.max(0, currentStep - 1);
+            slideToStep("back", (d) => { currentStep = prevStep; renderStage(d); }, prevStep === 0 ? "回到個人檔案" : `回到第 ${prevStep} / 10 題`);
+          } else if (dir === "next") {
+            const nextStep = Math.min(10, currentStep + 1);
+            slideToStep("forward", (d) => { currentStep = nextStep; renderStage(d); }, `前往第 ${nextStep} / 10 題`);
+          } else if (dir === "finish") {
+            renderPoster();
+            advanceWithTransition("正在為您編織專屬九味本草花環…", () => {
+              switchTab("poster");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              showStepToast("您的專屬本草花環方籤已完成");
+            });
+          }
         });
       });
     }
@@ -2060,11 +2359,7 @@
       const map = { mcq: "tabMcq", poster: "tabPoster", label: "tabLabel", library: "tabLibrary" };
       Object.entries(map).forEach(([k, id]) => document.getElementById(id).classList.toggle("hidden", k !== tab));
       document.querySelectorAll(".tab-btn").forEach(b => {
-        const active = b.dataset.tab === tab;
-        b.classList.toggle("bg-[var(--primary)]", active);
-        b.classList.toggle("text-[var(--primary-foreground)]", active);
-        b.classList.toggle("bg-[var(--background)]", !active);
-        b.classList.toggle("text-[var(--foreground)]", !active);
+        b.classList.toggle("is-active", b.dataset.tab === tab);
       });
     }
 
@@ -2095,11 +2390,17 @@
       syncNames();
       switchTab("mcq");
       window.scrollTo({ top: 0, behavior: "smooth" });
+      showStepToast("已回到起點，請重新建立個人檔案");
       const guestEl = document.getElementById("guestInput");
       if (guestEl) setTimeout(() => guestEl.focus(), 220);
     }
 
     document.getElementById("clinicInput").addEventListener("input", syncNames);
+    document.getElementById("clinicDrawerToggle").addEventListener("click", () => {
+      const drawer = document.getElementById("clinicDrawer");
+      const isOpen = !drawer.classList.toggle("hidden");
+      document.getElementById("clinicDrawerToggle").classList.toggle("active-pill", isOpen);
+    });
     document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
     document.querySelectorAll(".style-btn").forEach(b => b.addEventListener("click", () => { formulaStyle = b.dataset.style; manualTweaks = {}; renderPoster(); }));
     document.getElementById("minusWeightBtn").addEventListener("click", () => {
@@ -2114,12 +2415,13 @@
     });
     document.getElementById("toggleCustomizeBtn").addEventListener("click", () => document.getElementById("customPickerPanel").classList.toggle("hidden"));
     document.getElementById("resetAutoBtn").addEventListener("click", () => { customHerbs = null; manualTweaks = {}; focusedHerbId = null; renderPoster(); });
-    document.getElementById("rerollQuizBtn").addEventListener("click", () => advanceWithTransition("🎲 已從 50 題題庫重新隨機抽出 10 題！", () => restartRandomQuiz(1)));
+    document.getElementById("rerollQuizBtn").addEventListener("click", () => advanceWithTransition("正在為您重抽全新 10 題…", () => { restartRandomQuiz(1); showStepToast("已換上全新 10 題 · 第 1 / 10 題"); }));
     document.getElementById("resetAllBtn").addEventListener("click", resetToOrigin);
     document.getElementById("backToMcqBtn").addEventListener("click", resetToOrigin);
-    document.getElementById("elderToggle").addEventListener("click", e => {
+    document.getElementById("elderToggle").addEventListener("click", () => {
       const isElder = document.body.classList.toggle("elder-mode");
-      e.target.textContent = isElder ? "🔍 字體：長輩特大字（切回舒適大字）" : "🔍 字體：舒適大字（切換長輩特大字）";
+      document.getElementById("elderToggle").classList.toggle("active-pill", isElder);
+      showStepToast(isElder ? "已切換為長輩大字模式" : "已切回標準舒適字體");
     });
 
     currentStep = 0;
