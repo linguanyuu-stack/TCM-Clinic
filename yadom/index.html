@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <style>
     :root {
       --background: #f4efe4;
@@ -328,28 +329,39 @@
         </div>
       </div>
 
-      <!-- 可收合診所管理抽屜（收納診所名稱與列印 PDF，不打擾體驗者） -->
+      <!-- 可收合診所管理抽屜（收納診所名稱、LINE 續香 QR 連結與列印 PDF，不打擾體驗者） -->
       <div id="clinicDrawer" class="hidden pb-3 pt-1">
         <div class="rounded-2xl bg-[#faf7f0] border border-[#dcd1bc] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-          <label class="flex items-center gap-2 text-xs">
-            <span class="text-[#665e50] font-semibold whitespace-nowrap">診所名稱：</span>
-            <input id="clinicInput" type="text" value="青禾中醫診所"
-              class="w-40 px-3 py-1.5 rounded-xl bg-white border border-[#d6c9b0] text-[#1e2d22] text-xs font-semibold focus:outline-none focus:border-[#244e2b]" />
-          </label>
+          <div class="flex flex-wrap items-center gap-3 flex-1 min-w-[240px]">
+            <label class="flex items-center gap-2 text-xs">
+              <span class="text-[#665e50] font-semibold whitespace-nowrap">診所名稱：</span>
+              <input id="clinicInput" type="text" value="青禾中醫診所"
+                class="w-36 px-3 py-1.5 rounded-xl bg-white border border-[#d6c9b0] text-[#1e2d22] text-xs font-semibold focus:outline-none focus:border-[#244e2b]" />
+            </label>
+            <label class="flex items-center gap-2 text-xs flex-1 min-w-[210px]">
+              <span class="text-[#665e50] font-semibold whitespace-nowrap">LINE / 預約網址：</span>
+              <input id="clinicQrInput" type="url" value="https://linguanyuu-stack.github.io/TCM-Clinic/yadom/" placeholder="貼上診所 LINE 官方帳號連結（如 https://lin.ee/...）"
+                class="w-full max-w-xs px-3 py-1.5 rounded-xl bg-white border border-[#d6c9b0] text-[#1e2d22] text-xs font-mono focus:outline-none focus:border-[#244e2b]" />
+            </label>
+          </div>
           <button onclick="window.print()" type="button"
-            class="util-btn active-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
+            class="util-btn active-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer shrink-0">
             <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            列印 / 另存方籤 PDF
+            列印 / 另存 PDF
           </button>
         </div>
       </div>
 
-      <!-- 極簡底線分頁導覽（手機一列到底不換行） -->
-      <nav class="nav-bar-scroll flex items-center gap-5 sm:gap-7 text-xs sm:text-sm" aria-label="主導覽">
-        <button data-tab="mcq" class="tab-btn nav-tab cursor-pointer">調香測驗</button>
-        <button data-tab="poster" class="tab-btn nav-tab cursor-pointer">本草花環方籤</button>
-        <button data-tab="label" class="tab-btn nav-tab cursor-pointer">瓶蓋貼紙</button>
-        <button data-tab="library" class="tab-btn nav-tab cursor-pointer">三十味藥材庫</button>
+      <!-- 極簡底線分頁導覽（左：體驗流程｜右：診所備料與貼紙） -->
+      <nav class="nav-bar-scroll flex items-center justify-between gap-4 text-xs sm:text-sm" aria-label="主導覽">
+        <div class="flex items-center gap-5 sm:gap-7">
+          <button data-tab="mcq" class="tab-btn nav-tab cursor-pointer">調香測驗</button>
+          <button data-tab="poster" class="tab-btn nav-tab cursor-pointer">本草花環方籤</button>
+        </div>
+        <div class="flex items-center gap-4 sm:gap-6 pl-4 border-l border-[#ddd2bd]">
+          <button data-tab="label" class="tab-btn nav-tab cursor-pointer opacity-80 hover:opacity-100">瓶蓋貼紙與 QR</button>
+          <button data-tab="library" class="tab-btn nav-tab cursor-pointer opacity-80 hover:opacity-100">三十味藥材庫</button>
+        </div>
       </nav>
     </header>
 
@@ -469,8 +481,11 @@
             <span>點擊任一花環圓章、色弧或下方明細卡即可現場微調</span>
           </div>
 
+          <!-- ==================== 專屬香氣層次（前調・中調・後調） ==================== -->
+          <div id="scentPyramid" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1"></div>
+
           <!-- ==================== 完整 9 味藥材明細卡片區（桌機與手機皆永久完整顯示） ==================== -->
-          <div class="space-y-2.5 pt-2">
+          <div class="space-y-2.5 pt-1">
             <div class="flex items-center justify-between px-1">
               <div class="flex items-center gap-2">
                 <span class="w-1.5 h-4 rounded-full bg-[#244e2b]"></span>
@@ -495,25 +510,38 @@
           </div>
         </div>
 
-        <!-- 底部基底液／精油／替換按鈕 -->
+        <!-- 底部基底液／精油／一鍵存 IG 圖卡與動作列 -->
         <div class="relative z-10 mt-5 pt-5 border-t border-[#d3c5aa] grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-          <div class="md:col-span-8 space-y-2 text-xs sm:text-sm text-[#2c382f]">
+          <div class="md:col-span-7 space-y-2 text-xs sm:text-sm text-[#2c382f]">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-[#244e2b] text-[#faf6ee] font-bold text-xs">💧 共熔基底液</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#244e2b] text-[#faf6ee] font-bold text-xs">共熔基底液</span>
               <span id="posterBase" class="font-semibold">標準 0.8ml</span>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-[#7c1d2b] text-[#faf6ee] font-bold text-xs">🌸 單方精油</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-[#7c1d2b] text-[#faf6ee] font-bold text-xs">單方精油</span>
               <span id="posterEo" class="font-semibold">澳洲尤加利 3 滴 ＋ 檸檬香茅 2 滴 ＋ 甜橙 2 滴</span>
             </div>
             <p id="posterNote" class="text-xs text-[#5d5444] leading-relaxed"></p>
           </div>
-          <div class="md:col-span-4 flex flex-col sm:flex-row md:flex-col items-stretch sm:items-end gap-2 no-print">
-            <button id="toggleCustomizeBtn" type="button" class="px-4 py-2.5 rounded-full bg-[#244e2b] text-white text-xs font-bold shadow hover:opacity-95 cursor-pointer">
-              ✏️ 從 30 味替換藥材（上限 9 種）
+          <div class="md:col-span-5 flex flex-col gap-2 no-print">
+            <button id="exportStoryBtn" type="button"
+              class="swipe-pill inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold cursor-pointer">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              一鍵存成 IG 限動 / LINE 專屬香方圖卡
             </button>
-            <button id="backToMcqBtn" type="button" class="px-4 py-2 rounded-full border border-[#7c1d2b] text-[#7c1d2b] bg-[#fdf4f5] hover:bg-[#7c1d2b] hover:text-white text-xs font-bold transition cursor-pointer">
-              ↺ 回到原點重新填資料測驗
+            <div class="grid grid-cols-2 gap-2">
+              <button id="toggleCustomizeBtn" type="button"
+                class="util-btn px-3 py-2 rounded-full text-xs font-bold cursor-pointer text-center">
+                自訂 30 選 9 藥材
+              </button>
+              <button id="goToLabelBtn" type="button"
+                class="util-btn px-3 py-2 rounded-full text-xs font-bold cursor-pointer text-center">
+                瓶蓋貼紙與 QR →
+              </button>
+            </div>
+            <button id="backToMcqBtn" type="button"
+              class="util-btn-restart px-4 py-1.5 rounded-full text-xs font-bold cursor-pointer text-center">
+              ↺ 回到起點重新填資料測驗
             </button>
           </div>
         </div>
@@ -532,7 +560,7 @@
       <div id="customPickerPanel" class="hidden no-print bg-[var(--card)] border-2 border-[#244e2b] rounded-2xl p-5 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <div class="text-sm font-bold text-[var(--foreground)]">從 30 味獨立微距藥材庫自由替換（嚴格上限 9 種，雙管腔體分層即時更新！）</div>
+            <div class="text-sm font-bold text-[var(--foreground)]">從 30 味獨立微距藥材庫自由替換（嚴格上限 9 種，花環比例即時更新！）</div>
             <div id="pickerLimitMsg" class="text-xs text-[var(--muted-foreground)] mt-0.5"></div>
           </div>
           <button id="resetAutoBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#244e2b] text-white text-xs font-semibold cursor-pointer">
@@ -543,22 +571,30 @@
       </div>
     </section>
 
-    <!-- ==================== ③ 瓶蓋圓標與合法警語貼紙 ==================== -->
-    <section id="tabLabel" class="hidden max-w-4xl mx-auto">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+    <!-- ==================== ③ 瓶蓋圓標與合法警語貼紙（含診所 LINE 續香 QR Code） ==================== -->
+    <section id="tabLabel" class="hidden max-w-4xl mx-auto space-y-4">
+      <div class="no-print rounded-2xl bg-[#faf7f0] border border-[#dcd1bc] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#5d5444]">
+        <span>此頁供診所印製瓶蓋圓標與瓶底合法貼紙；掃描瓶底 QR Code 可直接導向診所 LINE 官方帳號預約續香或看診。</span>
+        <button id="openClinicSettingsFromLabel" type="button" class="util-btn px-3 py-1 rounded-full text-xs font-bold cursor-pointer shrink-0">
+          修改診所名與 LINE 連結
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
         <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 flex flex-col items-center justify-center space-y-4">
           <div class="text-sm font-semibold text-[var(--foreground)]">瓶身／外盒圓形防水貼紙（直徑 3.8 cm）</div>
           <div class="w-48 h-48 rounded-full linen-poster border-4 border-[#244e2b] shadow-xl flex flex-col items-center justify-center text-center p-4 relative">
             <div class="absolute inset-2 rounded-full border border-[#b89a64] pointer-events-none"></div>
             <div class="clinic-name text-xs text-[#244e2b] tracking-[0.2em] font-bold">青禾中醫診所</div>
             <div id="lidTitle" class="serif-title text-xl font-extrabold tracking-widest mt-1.5 text-[#7c1d2b]">醒脾化濕</div>
-            <div id="lidSub" class="text-xs text-[#4f483b] mt-1">專屬 9 味雙管鼻通</div>
+            <div id="lidSub" class="text-xs text-[#4f483b] mt-1">專屬 9 味草本聞香罐</div>
             <div class="w-12 h-px bg-[#b89a64] my-2.5"></div>
             <div class="text-xs text-[#244e2b] font-bold"><span class="guest-name">林小姐</span> 專屬訂製</div>
           </div>
+          <p class="text-[11px] text-[#736857] text-center max-w-xs">建議使用防水霧面珠光貼紙印製，貼於玻璃聞香瓶蓋或紙盒正面。</p>
         </div>
 
-        <div class="mcq-cream-canvas border border-[#d6c9b0] rounded-2xl p-5 space-y-2.5 text-xs sm:text-sm max-w-md mx-auto w-full shadow-lg">
+        <div class="mcq-cream-canvas border border-[#d6c9b0] rounded-2xl p-5 space-y-3 text-xs sm:text-sm max-w-md mx-auto w-full shadow-lg">
           <div class="flex items-center justify-between border-b border-[#c9b793] pb-2">
             <span class="font-bold text-[#244e2b]"><span class="clinic-name">青禾中醫診所</span>｜五行芳香手作體驗品</span>
             <span class="font-mono text-xs px-2 py-0.5 rounded bg-[#e8dfc9] text-[#4b4335]">非藥品</span>
@@ -579,6 +615,16 @@
             <p>3. <strong>嬰兒及 2 歲以下兒童禁止使用</strong>；蠶豆症（G6PD 缺乏症）、孕哺婦、氣喘、癲癇及過敏體質者，請勿使用含薄荷腦／樟腦／尤加利配方。</p>
             <p>4. 請置於陰涼乾燥處鎖緊瓶蓋，遠離幼童與<strong>寵物（特別是貓咪）</strong>；若受潮發霉請立即停用。</p>
           </div>
+
+          <!-- 瓶底診所 LINE / 預約續香 QR Code 區塊 -->
+          <div class="flex items-center gap-3.5 pt-2.5 border-t border-dashed border-[#c9b793]">
+            <div id="labelQrBox" class="w-[82px] h-[82px] rounded-xl bg-white p-1.5 border border-[#d6c9b0] shadow-sm flex items-center justify-center shrink-0"></div>
+            <div class="min-w-0 flex-1 space-y-0.5">
+              <div class="serif-title text-xs font-extrabold text-[#1e3d28]">香氣變淡了？掃碼回診所續香</div>
+              <div class="text-[11px] text-[#5d5444] leading-snug">加入 <span class="clinic-name font-bold text-[#244e2b]">青禾中醫診所</span> 官方 LINE，憑方籤編號預約補香或體質調理諮詢。</div>
+              <div id="labelQrUrlText" class="text-[10px] font-mono text-[#8a7a5c] truncate pt-0.5"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -596,6 +642,29 @@
         <div id="libraryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
     </section>
+
+    <!-- ==================== IG 限動 / LINE 專屬香方圖卡預覽與下載彈窗 ==================== -->
+    <div id="storyPreviewModal" class="hidden no-print fixed inset-0 z-50 bg-[#18241b]/75 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-[#faf7f0] border border-[#d6c8ad] rounded-3xl max-w-sm w-full p-4 sm:p-5 shadow-2xl space-y-3.5 max-h-[92vh] flex flex-col">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="serif-title text-base font-extrabold text-[#1e3d28]">您的 9:16 專屬香方圖卡</div>
+            <div class="text-[11px] text-[#6b6152]">手機可長按圖片存入相簿，直接分享到 IG 限動或 LINE</div>
+          </div>
+          <button id="closeStoryModalBtn" type="button" class="w-8 h-8 rounded-full bg-[#ece4d3] hover:bg-[#dfd3bc] text-[#3a3428] font-bold text-sm cursor-pointer shrink-0">✕</button>
+        </div>
+        <div class="overflow-y-auto rounded-2xl border border-[#dcd1bc] bg-[#efe9dd] flex-1 flex items-center justify-center p-2">
+          <img id="storyPreviewImg" src="" alt="專屬本草香方圖卡" class="w-full h-auto rounded-xl shadow-md" />
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="storyDownloadLink" download="專屬本草聞香方籤.png" href="#"
+            class="swipe-pill flex-1 text-center py-2.5 rounded-full text-xs sm:text-sm font-bold cursor-pointer">
+            下載高畫質 PNG 圖檔
+          </a>
+          <button id="closeStoryModalBtn2" type="button" class="util-btn px-4 py-2.5 rounded-full text-xs font-bold cursor-pointer">關閉</button>
+        </div>
+      </div>
+    </div>
 
   </div>
 
@@ -1517,10 +1586,35 @@
 
       return `
         <div class="card-enter linen-poster rounded-3xl p-5 sm:p-9 shadow-2xl border border-[#d8cbb2] relative overflow-hidden space-y-7">
-          <div class="relative z-10 text-center space-y-1.5 pb-4 border-b border-[#d6c8ad]">
-            <div class="text-xs tracking-[0.26em] text-[#7c6a4a] font-bold uppercase">STEP 00 ・ BESPOKE BOTANICAL PASSPORT</div>
-            <h2 class="elder-q serif-title text-2xl sm:text-3xl font-extrabold text-[#7c1d2b] tracking-wider">建立您的專屬本草檔案</h2>
-            <p class="elder-body text-sm text-[#4e493e]">透過出生節氣、血型與性格彩蛋，讓您的 9 味草本聞香罐與眾不同、絕不撞香</p>
+          <div class="relative z-10 text-center space-y-2.5 pb-5 border-b border-[#d6c8ad]">
+            <div class="text-[11px] tracking-[0.26em] text-[#7c6a4a] font-bold uppercase">BESPOKE BOTANICAL EXPERIENCE ・ 約 1 分鐘完成</div>
+            <h2 class="elder-q serif-title text-2xl sm:text-3xl font-extrabold text-[#1e3d28] tracking-wider">訂製您的專屬草本聞香罐</h2>
+            <p class="elder-body text-xs sm:text-sm text-[#4e493e] max-w-lg mx-auto">從 30 味漢方草本中精選 9 味，依您的生活節奏與體質彩蛋，配出總重 10.0g、絕不撞香的隨身聞香瓶</p>
+
+            <!-- 三步驟一目了然體驗導引 -->
+            <div class="grid grid-cols-3 gap-2 max-w-lg mx-auto pt-2 text-left">
+              <div class="rounded-xl bg-[#faf6ee]/95 border border-[#dfd2b8] px-2.5 py-2 flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-[#7c1d2b] text-white text-[10px] font-black flex items-center justify-center shrink-0">1</span>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-extrabold text-[#1e2d22] truncate">體質彩蛋</div>
+                  <div class="text-[10px] text-[#736857] truncate">選填個人特色</div>
+                </div>
+              </div>
+              <div class="rounded-xl bg-[#faf6ee]/80 border border-[#e3d8c2] px-2.5 py-2 flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-[#244e2b] text-white text-[10px] font-black flex items-center justify-center shrink-0">2</span>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-extrabold text-[#1e2d22] truncate">10 題直覺</div>
+                  <div class="text-[10px] text-[#736857] truncate">輕鬆點選偏好</div>
+                </div>
+              </div>
+              <div class="rounded-xl bg-[#faf6ee]/80 border border-[#e3d8c2] px-2.5 py-2 flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-[#b8924c] text-white text-[10px] font-black flex items-center justify-center shrink-0">3</span>
+                <div class="min-w-0">
+                  <div class="text-[11px] font-extrabold text-[#1e2d22] truncate">專屬花環</div>
+                  <div class="text-[10px] text-[#736857] truncate">存圖＋現場調配</div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div class="relative z-10 bg-[#faf6ee]/90 rounded-2xl p-4 sm:p-5 border border-[#dfd2b8] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -2234,6 +2328,383 @@
       });
     }
 
+    // ==================== 專屬香氣層次（前調・中調・後調） ====================
+    function renderScentPyramid(items) {
+      const topHerbs = items.slice(0, 2);
+      const midHerbs = items.slice(2, 5);
+      const baseHerbs = items.slice(5);
+      const tiers = [
+        {
+          label: "前調・初聞印象",
+          sub: "一開蓋最先喚醒感官的主角氣韻",
+          herbs: topHerbs,
+          dot: "#244e2b"
+        },
+        {
+          label: "中調・核心層次",
+          sub: "平衡氣息、撐起整體草本結構",
+          herbs: midHerbs,
+          dot: "#9e7c44"
+        },
+        {
+          label: "後調・專屬彩蛋尾韻",
+          sub: "揉合節氣、血型與性格的獨特留香",
+          herbs: baseHerbs,
+          dot: "#7c1d2b"
+        }
+      ];
+      const el = document.getElementById("scentPyramid");
+      if (!el) return;
+      el.innerHTML = tiers.map(t => `
+        <div class="rounded-2xl bg-[#faf6ee]/88 border border-[#dfd2b8] px-3.5 py-2.5 space-y-1">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full shrink-0" style="background:${t.dot};"></span>
+            <span class="serif-title text-xs font-extrabold text-[#1e3d28] tracking-wide">${t.label}</span>
+          </div>
+          <div class="text-xs font-bold text-[#2b362d] leading-snug">${t.herbs.map(h => h.name).join(" · ") || "—"}</div>
+          <div class="text-[10.5px] text-[#736857]">${t.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    // ==================== 診所 LINE / 預約續香 QR Code 即時生成 ====================
+    function getClinicQrUrl() {
+      const el = document.getElementById("clinicQrInput");
+      const v = el ? el.value.trim() : "";
+      return v || "https://linguanyuu-stack.github.io/TCM-Clinic/yadom/";
+    }
+
+    function createQrMatrix(text) {
+      if (typeof window.qrcode !== "function") return null;
+      const qr = window.qrcode(0, "M");
+      qr.addData(text);
+      qr.make();
+      return qr;
+    }
+
+    function renderLabelQrCode() {
+      const box = document.getElementById("labelQrBox");
+      const urlText = document.getElementById("labelQrUrlText");
+      const url = getClinicQrUrl();
+      if (urlText) urlText.textContent = url.replace(/^https?:\/\//, "");
+      if (!box) return;
+      const qr = createQrMatrix(url);
+      if (!qr) {
+        box.innerHTML = `<span class="text-[10px] text-[#736857] text-center">QR 載入中</span>`;
+        return;
+      }
+      const count = qr.getModuleCount();
+      let cells = "";
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) cells += `<rect x="${c}" y="${r}" width="1" height="1" fill="#1e3d28" />`;
+        }
+      }
+      box.innerHTML = `<svg viewBox="0 0 ${count} ${count}" class="w-full h-full" shape-rendering="crispEdges" aria-label="診所 LINE 預約續香 QR Code"><rect width="${count}" height="${count}" fill="#ffffff"/>${cells}</svg>`;
+    }
+
+    function drawQrOnCanvas(ctx, text, x, y, size) {
+      const qr = createQrMatrix(text);
+      if (!qr) return;
+      const count = qr.getModuleCount();
+      const pad = 10;
+      ctx.save();
+      ctx.fillStyle = "#ffffff";
+      ctx.strokeStyle = "#d6c8ad";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(x, y, size, size, 14);
+      ctx.fill();
+      ctx.stroke();
+      const cell = (size - pad * 2) / count;
+      ctx.fillStyle = "#1e3d28";
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect(x + pad + c * cell, y + pad + r * cell, Math.ceil(cell), Math.ceil(cell));
+          }
+        }
+      }
+      ctx.restore();
+    }
+
+    // ==================== 一鍵生成 9:16 精品 IG 限動 / LINE 專屬香方圖卡（1080×1920 PNG） ====================
+    function loadImageForCanvas(src) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    async function exportStoryCard() {
+      const btn = document.getElementById("exportStoryBtn");
+      const origHtml = btn.innerHTML;
+      btn.disabled = true;
+      btn.textContent = "正在繪製高畫質 9:16 專屬香方圖卡…";
+
+      try {
+        const { primaryEl, items, baseText } = computeDynamicRecipe();
+        const primary = ELEMENTS[primaryEl];
+        const birthInfo = BIRTH_ACCENT[profile.birth];
+        const clinic = document.getElementById("clinicInput").value.trim() || "青禾中醫診所";
+        const guest = profile.guest || "貴賓";
+        const mainTitle = profile.gentle ? "溫和版・純花草無樟腦香方" : primary.label;
+        const codeStr = `NO. QH-2612-${profile.blood === "unknown" ? "X" : profile.blood}0${items.length}`;
+        const traitsStr = `${birthInfo.label} ・ ${profile.blood === "unknown" ? "未填血型" : profile.blood + "型"} ・ ${profile.mbti === "skip" ? "經典純粹版" : profile.mbti}`;
+
+        const W = 1080, H = 1920;
+        const canvas = document.createElement("canvas");
+        canvas.width = W;
+        canvas.height = H;
+        const ctx = canvas.getContext("2d");
+
+        // 1. 暖米亞麻底色與柔光暈染
+        const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+        bgGrad.addColorStop(0, "#f7f2e7");
+        bgGrad.addColorStop(0.5, "#efe8da");
+        bgGrad.addColorStop(1, "#e6dcc9");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, W, H);
+
+        // 極細古典外框線
+        ctx.strokeStyle = "rgba(184, 154, 100, 0.55)";
+        ctx.lineWidth = 2.5;
+        ctx.strokeRect(42, 42, W - 84, H - 84);
+        ctx.strokeStyle = "rgba(184, 154, 100, 0.28)";
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(56, 56, W - 112, H - 112);
+
+        // 2. 頂部診所品牌與香方標題
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#7c6a4a";
+        ctx.font = '700 24px "Noto Sans TC", sans-serif';
+        ctx.fillText(`${clinic}  ・  BESPOKE BOTANICAL APOTHECARY`, W / 2, 134);
+
+        ctx.fillStyle = "#1e3d28";
+        ctx.font = '900 66px "Noto Serif TC", Georgia, serif';
+        ctx.fillText(mainTitle, W / 2, 224);
+
+        ctx.fillStyle = "#7c1d2b";
+        ctx.font = '700 32px "Noto Sans TC", sans-serif';
+        ctx.fillText(`敬呈 ${guest} 專屬訂製  ｜  總重 10.0 g`, W / 2, 282);
+
+        ctx.fillStyle = "#665e50";
+        ctx.font = '600 24px "Noto Sans TC", sans-serif';
+        ctx.fillText(`${traitsStr}   ·   ${codeStr}`, W / 2, 326);
+
+        // 3. 中央精品本草動態比例花環（圓心 540, 660）
+        const cx = W / 2, cy = 660;
+        const halo = ctx.createRadialGradient(cx, cy, 80, cx, cy, 310);
+        halo.addColorStop(0, "rgba(255,253,248,0.95)");
+        halo.addColorStop(0.65, "rgba(247,240,224,0.5)");
+        halo.addColorStop(1, "rgba(239,233,221,0)");
+        ctx.fillStyle = halo;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 310, 0, Math.PI * 2);
+        ctx.fill();
+
+        // 外圍雙層金線星點軌跡
+        ctx.save();
+        ctx.strokeStyle = "rgba(185, 156, 104, 0.65)";
+        ctx.lineWidth = 2;
+        ctx.setLineDash([4, 12]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, 268, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = "rgba(185, 156, 104, 0.45)";
+        ctx.beginPath();
+        ctx.arc(cx, cy, 250, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // 繪製 9 味藥材真實比例色弧（r = 212）
+        let startRad = -Math.PI / 2;
+        items.forEach(it => {
+          const span = (it.percent / 100) * Math.PI * 2;
+          const gap = Math.min(0.055, span * 0.14);
+          ctx.beginPath();
+          ctx.arc(cx, cy, 212, startRad + gap / 2, startRad + span - gap / 2);
+          ctx.strokeStyle = it.accentColor;
+          ctx.lineWidth = 24;
+          ctx.lineCap = "round";
+          ctx.stroke();
+          startRad += span;
+        });
+
+        // 中央聞香罐實景圓章
+        const centerImg = await loadImageForCanvas("./assets/studio/centerpiece.jpg");
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, 168, 0, Math.PI * 2);
+        ctx.clip();
+        if (centerImg) {
+          ctx.drawImage(centerImg, cx - 196, cy - 196, 392, 392);
+        } else {
+          ctx.fillStyle = "#2f5a36";
+          ctx.fillRect(cx - 170, cy - 170, 340, 340);
+        }
+        ctx.restore();
+
+        // 聞香罐外框雙金環
+        ctx.strokeStyle = "#faf6ee";
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 168, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.strokeStyle = "#c5a86f";
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 174, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // 中央浮標膠囊
+        ctx.fillStyle = "rgba(250, 246, 238, 0.96)";
+        ctx.beginPath();
+        ctx.roundRect(cx - 118, cy + 88, 236, 60, 18);
+        ctx.fill();
+        ctx.strokeStyle = "#d6c5a3";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = "#1e3d28";
+        ctx.font = '700 22px "Noto Serif TC", Georgia, serif';
+        ctx.fillText(clinic, cx, cy + 115);
+        ctx.fillStyle = "#7c1d2b";
+        ctx.font = '700 18px "Noto Sans TC", sans-serif';
+        ctx.fillText("10.0g 訂製香方", cx, cy + 139);
+
+        // 4. 香氣層次（前調・中調・後調）卡片帶
+        const pyY = 980;
+        const tiers = [
+          { t: "前調・初聞", v: items.slice(0, 2).map(h => h.name).join(" · "), c: "#244e2b" },
+          { t: "中調・核心", v: items.slice(2, 5).map(h => h.name).join(" · "), c: "#9e7c44" },
+          { t: "後調・彩蛋", v: items.slice(5).map(h => h.name).join(" · "), c: "#7c1d2b" }
+        ];
+        tiers.forEach((tier, idx) => {
+          const bx = 84 + idx * 312;
+          ctx.fillStyle = "rgba(250, 246, 238, 0.92)";
+          ctx.strokeStyle = "#d8cbb0";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(bx, pyY, 288, 108, 20);
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = tier.c;
+          ctx.font = '800 22px "Noto Serif TC", serif';
+          ctx.fillText(`●  ${tier.t}`, bx + 20, pyY + 38);
+
+          ctx.fillStyle = "#232b24";
+          ctx.font = '700 21px "Noto Sans TC", sans-serif';
+          ctx.fillText(tier.v.length > 12 ? tier.v.slice(0, 12) + "…" : tier.v, bx + 20, pyY + 78);
+        });
+
+        // 5. 專屬九味本草明細（3×3 精品方格）
+        ctx.textAlign = "center";
+        ctx.fillStyle = "#1e3d28";
+        ctx.font = '800 28px "Noto Serif TC", serif';
+        ctx.fillText("—  專屬九味本草精準配比  —", W / 2, 1146);
+
+        const startX = 84, startY = 1178, colW = 292, rowH = 126, gapX = 18, gapY = 18;
+        items.forEach((it, idx) => {
+          const col = idx % 3;
+          const row = Math.floor(idx / 3);
+          const rx = startX + col * (colW + gapX);
+          const ry = startY + row * (rowH + gapY);
+
+          ctx.fillStyle = "rgba(250, 246, 238, 0.95)";
+          ctx.strokeStyle = "#d8cbb0";
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.roundRect(rx, ry, colW, rowH, 20);
+          ctx.fill();
+          ctx.stroke();
+
+          // 左側本草色條
+          ctx.fillStyle = it.accentColor;
+          ctx.beginPath();
+          ctx.roundRect(rx, ry, 10, rowH, [20, 0, 0, 20]);
+          ctx.fill();
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#1e2d22";
+          ctx.font = '800 28px "Noto Serif TC", serif';
+          ctx.fillText(it.name, rx + 26, ry + 48);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#7c1d2b";
+          ctx.font = '800 25px monospace';
+          ctx.fillText(`${it.gramsStr}g`, rx + colW - 20, ry + 46);
+
+          ctx.textAlign = "left";
+          ctx.fillStyle = "#6b6152";
+          ctx.font = '600 19px "Noto Sans TC", sans-serif';
+          ctx.fillText(it.role, rx + 26, ry + 84);
+
+          ctx.textAlign = "right";
+          ctx.fillStyle = "#355e3b";
+          ctx.font = '700 20px monospace';
+          ctx.fillText(`${it.percent}%`, rx + colW - 20, ry + 84);
+
+          // 佔比進度條
+          ctx.fillStyle = "#e6decb";
+          ctx.beginPath();
+          ctx.roundRect(rx + 26, ry + 100, colW - 46, 7, 4);
+          ctx.fill();
+          ctx.fillStyle = it.accentColor;
+          ctx.beginPath();
+          ctx.roundRect(rx + 26, ry + 100, Math.min(colW - 46, Math.max(24, (colW - 46) * (it.percent / 28))), 7, 4);
+          ctx.fill();
+        });
+
+        // 6. 底部診所續香 QR Code 與合規聲明
+        const footY = 1648;
+        ctx.fillStyle = "rgba(250, 246, 238, 0.94)";
+        ctx.strokeStyle = "#d3c5aa";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(84, footY, W - 168, 178, 24);
+        ctx.fill();
+        ctx.stroke();
+
+        drawQrOnCanvas(ctx, getClinicQrUrl(), 112, footY + 21, 136);
+
+        ctx.textAlign = "left";
+        ctx.fillStyle = "#1e3d28";
+        ctx.font = '800 28px "Noto Serif TC", serif';
+        ctx.fillText(`${clinic} ｜ 掃碼體驗專屬調香與續香`, 276, footY + 66);
+
+        ctx.fillStyle = "#5d5444";
+        ctx.font = '600 22px "Noto Sans TC", sans-serif';
+        ctx.fillText(`共熔基底液：${baseText}`, 276, footY + 108);
+
+        ctx.fillStyle = "#8a7a5c";
+        ctx.font = '500 19px "Noto Sans TC", sans-serif';
+        ctx.fillText("生活芳香手作體驗品・非醫療藥品｜嬰兒及 2 歲以下兒童禁用", 276, footY + 148);
+
+        const dataUrl = canvas.toDataURL("image/png");
+        const safeGuest = guest.replace(/[^\u4e00-\u9fa5a-zA-Z0-9_-]/g, "") || "專屬";
+        const filename = `${clinic}_${safeGuest}_本草聞香方籤.png`;
+
+        document.getElementById("storyPreviewImg").src = dataUrl;
+        const dl = document.getElementById("storyDownloadLink");
+        dl.href = dataUrl;
+        dl.download = filename;
+        document.getElementById("storyPreviewModal").classList.remove("hidden");
+        showStepToast("已產生 9:16 高畫質專屬香方圖卡！");
+      } catch (err) {
+        console.error(err);
+        showStepToast("產生圖卡時發生問題，請稍後再試");
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHtml;
+      }
+    }
+
     function renderPoster() {
       const { primaryEl, secondaryEl, items, baseText } = computeDynamicRecipe();
       const primary = ELEMENTS[primaryEl];
@@ -2263,7 +2734,9 @@
       });
 
       renderBotanicalWreath(items);
+      renderScentPyramid(items);
       renderHerbDetailCards(items);
+      renderLabelQrCode();
 
       const focusedItem = items.find(w => w.herbId === focusedHerbId);
       const infoEl = document.getElementById("focusedHerbInfo");
@@ -2402,10 +2875,18 @@
     }
 
     document.getElementById("clinicInput").addEventListener("input", syncNames);
+    document.getElementById("clinicQrInput").addEventListener("input", renderLabelQrCode);
     document.getElementById("clinicDrawerToggle").addEventListener("click", () => {
       const drawer = document.getElementById("clinicDrawer");
       const isOpen = !drawer.classList.toggle("hidden");
       document.getElementById("clinicDrawerToggle").classList.toggle("active-pill", isOpen);
+    });
+    document.getElementById("openClinicSettingsFromLabel").addEventListener("click", () => {
+      const drawer = document.getElementById("clinicDrawer");
+      drawer.classList.remove("hidden");
+      document.getElementById("clinicDrawerToggle").classList.add("active-pill");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => document.getElementById("clinicQrInput").focus(), 220);
     });
     document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
     document.querySelectorAll(".style-btn").forEach(b => b.addEventListener("click", () => { formulaStyle = b.dataset.style; manualTweaks = {}; renderPoster(); }));
@@ -2419,6 +2900,12 @@
       manualTweaks[focusedHerbId] = Math.min(2.6, (manualTweaks[focusedHerbId] || 1.0) + 0.25);
       renderPoster();
     });
+    document.getElementById("exportStoryBtn").addEventListener("click", exportStoryCard);
+    document.getElementById("goToLabelBtn").addEventListener("click", () => { switchTab("label"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    const closeStoryModal = () => document.getElementById("storyPreviewModal").classList.add("hidden");
+    document.getElementById("closeStoryModalBtn").addEventListener("click", closeStoryModal);
+    document.getElementById("closeStoryModalBtn2").addEventListener("click", closeStoryModal);
+    document.getElementById("storyPreviewModal").addEventListener("click", e => { if (e.target.id === "storyPreviewModal") closeStoryModal(); });
     document.getElementById("toggleCustomizeBtn").addEventListener("click", () => document.getElementById("customPickerPanel").classList.toggle("hidden"));
     document.getElementById("resetAutoBtn").addEventListener("click", () => { customHerbs = null; manualTweaks = {}; focusedHerbId = null; renderPoster(); });
     document.getElementById("rerollQuizBtn").addEventListener("click", () => advanceWithTransition("正在為您重抽全新 10 題…", () => { restartRandomQuiz(1); showStepToast("已換上全新 10 題 · 第 1 / 10 題"); }));
