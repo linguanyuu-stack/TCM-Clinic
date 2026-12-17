@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>五行草本聞香罐｜中醫診所專屬雙管鼻通訂製測驗</title>
-  <meta property="og:title" content="五行草本聞香罐｜專屬中醫雙管鼻通調香測驗" />
-  <meta property="og:description" content="1 分鐘完成 10 題趣味測驗，從 30 味漢方草本為您配出專屬 9 味雙管鼻通香方！" />
+  <title>五行草本聞香罐｜中醫診所專屬本草調香測驗</title>
+  <meta property="og:title" content="五行草本聞香罐｜中醫診所專屬本草調香測驗" />
+  <meta property="og:description" content="1 分鐘完成 10 題趣味測驗，從 30 味漢方草本為您訂製專屬 9 味本草藝術花環香方！" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -33,7 +33,7 @@
     }
     .linen-poster {
       background:
-        radial-gradient(circle at 18% 12%, rgba(255, 252, 244, 0.9) 0%, rgba(244, 238, 227, 0.25) 55%),
+        radial-gradient(circle at 18% 12%, rgba(255, 252, 244, 0.92) 0%, rgba(244, 238, 227, 0.25) 55%),
         radial-gradient(circle at 86% 88%, rgba(214, 202, 180, 0.45) 0%, transparent 50%),
         repeating-linear-gradient(0deg, rgba(160, 145, 120, 0.03) 0px, rgba(160, 145, 120, 0.03) 1px, transparent 1px, transparent 4px),
         repeating-linear-gradient(90deg, rgba(160, 145, 120, 0.03) 0px, rgba(160, 145, 120, 0.03) 1px, transparent 1px, transparent 4px),
@@ -95,21 +95,33 @@
     }
     .leaf-pulse { animation: leafPulse 0.75s ease-in-out infinite; }
 
-    .chamber-slice {
-      transition: filter 0.18s ease, opacity 0.18s ease;
+    .wreath-arc {
+      transition: stroke-width 0.22s ease, opacity 0.22s ease, filter 0.22s ease;
       cursor: pointer;
     }
-    .chamber-slice:hover { filter: brightness(1.09); }
-    .herb-detail-card { transition: all 0.18s ease; }
+    .wreath-arc:hover { filter: brightness(1.08); }
+    .herb-detail-card { transition: all 0.2s cubic-bezier(.22,1,.36,1); }
+    .herb-detail-card:hover {
+      border-color: #b79c6b;
+      box-shadow: 0 6px 16px rgba(45, 58, 43, 0.08);
+      transform: translateY(-1px);
+    }
     .herb-detail-card.focused {
       background-color: #ffffff;
       border-color: #7c1d2b;
-      box-shadow: 0 6px 18px rgba(124, 29, 43, 0.16);
-      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(124, 29, 43, 0.16);
+      transform: translateY(-2px);
     }
-    .orbital-node { transition: transform 0.18s cubic-bezier(.22,1,.36,1); }
-    .orbital-node:hover { transform: translate(-50%, -50%) scale(1.08); z-index: 20; }
-    .orbital-node.focused .medallion-ring { box-shadow: 0 0 0 4px #8b2635, 0 10px 22px rgba(139, 38, 53, 0.28); }
+    .orbital-node { transition: transform 0.22s cubic-bezier(.22,1,.36,1), z-index 0.1s; }
+    .orbital-node:hover { transform: translate(-50%, -50%) scale(1.09); z-index: 25; }
+    .orbital-node .medallion-ring {
+      box-shadow: 0 0 0 1.5px rgba(186, 154, 96, 0.65), 0 10px 24px rgba(34, 46, 35, 0.18);
+      transition: box-shadow 0.22s ease;
+    }
+    .orbital-node.focused { z-index: 24; }
+    .orbital-node.focused .medallion-ring {
+      box-shadow: 0 0 0 3.5px #7c1d2b, 0 0 0 6px rgba(201, 173, 118, 0.45), 0 14px 28px rgba(124, 29, 43, 0.26);
+    }
 
     body.elder-mode .elder-q { font-size: 1.5rem !important; line-height: 1.45 !important; }
     body.elder-mode .elder-opt { font-size: 1.08rem !important; line-height: 1.45 !important; }
@@ -129,8 +141,8 @@
     <div class="no-print bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 class="text-base sm:text-lg font-bold text-[var(--foreground)]">中醫診所｜五行雙管鼻通 專屬訂製體驗</h1>
-          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">50 題全實景圖庫隨機抽 10 題 ＋ 30 味獨立微距「雙管鼻通動態比例剖面圖」</p>
+          <h1 class="text-base sm:text-lg font-bold text-[var(--foreground)]">中醫診所｜五行草本聞香罐 專屬訂製體驗</h1>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">50 題全實景圖庫隨機抽 10 題 ＋ 30 味獨立微距「本草藝術花環」專屬方籤</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button id="elderToggle" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">
@@ -145,7 +157,7 @@
       <div class="flex flex-wrap items-end justify-between gap-3 pt-3 border-t border-[var(--border)]">
         <div class="flex flex-wrap gap-2">
           <button data-tab="mcq" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] cursor-pointer">① 動態問卷（50 題隨機抽 10）</button>
-          <button data-tab="poster" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] cursor-pointer">② 雙管鼻通配比方籤</button>
+          <button data-tab="poster" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] cursor-pointer">② 本草藝術花環方籤</button>
           <button data-tab="label" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] cursor-pointer">③ 瓶蓋與合法警語貼紙</button>
           <button data-tab="library" class="tab-btn px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] cursor-pointer">④ 30 味藥材微距總表</button>
         </div>
@@ -183,11 +195,16 @@
       </div>
     </section>
 
-    <!-- ==================== ② 專屬訂製方籤（雙管鼻通動態剖面 ＋ 環形花環雙模式） ==================== -->
+    <!-- ==================== ② 專屬訂製方籤（精品本草藝術花環 ＋ 完整藥材明細卡） ==================== -->
     <section id="tabPoster" class="hidden max-w-5xl mx-auto space-y-5">
       <div class="linen-poster rounded-3xl overflow-hidden shadow-2xl border border-[#d9ceb8] relative p-5 sm:p-10 print-break">
 
-        <!-- 右上角極淡本草分子結構線飾 -->
+        <!-- 四角精緻古典本草金線角飾 -->
+        <svg class="absolute top-3 left-3 w-20 h-20 pointer-events-none opacity-30 hidden sm:block" viewBox="0 0 80 80" fill="none" stroke="#9e8756" stroke-width="1.2">
+          <path d="M8,36 L8,8 L36,8" />
+          <path d="M14,28 L14,14 L28,14" opacity="0.6" />
+          <circle cx="8" cy="8" r="2.2" fill="#9e8756" />
+        </svg>
         <svg class="absolute top-3 right-3 w-44 h-44 pointer-events-none opacity-25 hidden sm:block" viewBox="0 0 200 200" fill="none" stroke="#9e8756" stroke-width="1.2">
           <polygon points="90,55 120,38 150,55 150,90 120,107 90,90" />
           <polygon points="45,105 75,88 105,105 105,140 75,157 45,140" />
@@ -198,7 +215,7 @@
         <!-- 頂部編輯風大標題 -->
         <div class="relative z-10 text-center space-y-1.5 pb-4">
           <div class="text-xs tracking-[0.28em] text-[#7c6a4a] font-bold uppercase">
-            <span class="clinic-name">青禾中醫診所</span> ・ BESPOKE DUAL-TUBE INHALER FORMULA
+            <span class="clinic-name">青禾中醫診所</span> ・ BESPOKE BOTANICAL APOTHECARY WREATH
           </div>
           <h2 id="posterTitle" class="serif-title text-3xl sm:text-4xl font-extrabold tracking-wider text-[#1e3d28]">
             土行・醒脾化濕方
@@ -207,66 +224,78 @@
             敬呈 <span class="guest-name text-[#7c1d2b] font-bold">林小姐</span> 專屬訂製 ｜ 總重 <span class="font-mono font-bold">10.0 g</span>（<span id="posterTraits">夏季・O型・INFJ</span>）
           </p>
           <div class="flex items-center justify-center gap-2 pt-1">
-            <span class="w-12 h-px bg-[#b8a585]"></span>
+            <span class="w-14 h-px bg-[#b8a585]"></span>
             <span class="text-[#3d7244] text-xs">✦</span>
             <span id="posterCode" class="font-mono text-xs text-[#6a5d47] tracking-widest">NO. QH-2612-O09</span>
             <span class="text-[#3d7244] text-xs">✦</span>
-            <span class="w-12 h-px bg-[#b8a585]"></span>
+            <span class="w-14 h-px bg-[#b8a585]"></span>
           </div>
 
-          <!-- 視覺模式切換 ＋ 配伍比例動態切換 -->
+          <!-- 配伍比例動態切換（君臣均衡／重君突出／溫潤圓融） -->
           <div class="no-print flex flex-wrap items-center justify-center gap-2 pt-3">
-            <div class="inline-flex rounded-full bg-[#e4dbc8] p-1 gap-1">
-              <button type="button" data-view="inhaler" class="view-btn px-3.5 py-1 rounded-full text-xs font-bold cursor-pointer transition">👃 雙管鼻通剖面（推薦）</button>
-              <button type="button" data-view="orbital" class="view-btn px-3.5 py-1 rounded-full text-xs font-bold cursor-pointer transition">⭕ 環形本草花環</button>
-            </div>
-            <span class="text-[#b8a585] hidden sm:inline">|</span>
-            <button type="button" data-style="balanced" class="style-btn px-3 py-1 rounded-full text-xs font-bold cursor-pointer border border-[#b9aa8e]">⚖️ 君臣均衡</button>
-            <button type="button" data-style="emperor" class="style-btn px-3 py-1 rounded-full text-xs font-bold cursor-pointer border border-[#b9aa8e]">👑 重君突出</button>
-            <button type="button" data-style="floral" class="style-btn px-3 py-1 rounded-full text-xs font-bold cursor-pointer border border-[#b9aa8e]">🌸 溫潤圓融</button>
+            <span class="text-xs text-[#7c6a4a] font-semibold mr-1">配伍氣韻：</span>
+            <button type="button" data-style="balanced" class="style-btn px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer border border-[#b9aa8e] transition">⚖️ 君臣均衡</button>
+            <button type="button" data-style="emperor" class="style-btn px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer border border-[#b9aa8e] transition">👑 重君突出</button>
+            <button type="button" data-style="floral" class="style-btn px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer border border-[#b9aa8e] transition">🌸 溫潤圓融</button>
           </div>
         </div>
 
-        <!-- ==================== 視覺模式 A：雙管鼻通「無接縫微距分層＋防重疊外拉線」剖面圖 ==================== -->
-        <div id="inhalerViewWrap" class="relative z-10 my-3 space-y-6">
-          <!-- 桌面＆平板版：680x460 雙管鼻通 SVG（左右防碰撞鬆弛演算法外拉細線，絕不重疊！） -->
-          <div class="w-full max-w-[740px] mx-auto">
-            <svg id="inhalerSvg" viewBox="0 0 680 465" class="w-full h-auto select-none" aria-label="雙管鼻通動態比例剖面圖"></svg>
-            <div class="text-center text-xs text-[#6b5e49] font-medium mt-1">
-              ✦ 雙管鼻通透明腔體內每層面積 ＝ 該味藥材真實克數佔比（點擊任一分層或下方卡片即可現場微調）
-            </div>
-          </div>
-
-          <!-- 下方清晰藥材明細卡片區（藥名、簡短特色、克數 g、佔比 %、君臣佐使/彩蛋標籤） -->
-          <div id="inhalerDetailGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-        </div>
-
-        <!-- ==================== 視覺模式 B：暖米亞麻「9 味本草環形花環」 ==================== -->
-        <div id="orbitalViewWrap" class="hidden relative z-10 my-2">
-          <div class="hidden md:block mx-auto relative" style="width: 100%; max-width: 780px; aspect-ratio: 1 / 1;">
-            <svg id="orbitalSvg" class="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 840 840"></svg>
-            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[27%] h-[27%] rounded-full overflow-hidden border-4 border-[#faf6ee] shadow-2xl bg-[#3c7044] pointer-events-none">
+        <!-- ==================== 精品本草藝術花環（動態比例內環 ＋ 金線桂葉雕花 ＋ 權重圓章） ==================== -->
+        <div id="orbitalViewWrap" class="relative z-10 my-2 space-y-6">
+          <!-- 桌面＆平板版：900×900 精品本草藝術花環 -->
+          <div class="hidden md:block mx-auto relative" style="width: 100%; max-width: 820px; aspect-ratio: 1 / 1;">
+            <svg id="orbitalSvg" class="absolute inset-0 w-full h-full" viewBox="0 0 900 900" aria-label="專屬本草藝術花環比例圖"></svg>
+            <!-- 中央精品聞香罐圓章 -->
+            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[25%] h-[25%] rounded-full overflow-hidden border-[5px] border-[#faf6ee] ring-2 ring-[#c5a86f]/80 shadow-2xl bg-[#2f5a36] pointer-events-none">
               <img src="./assets/studio/centerpiece.jpg" alt="專屬草本聞香瓶" class="w-full h-full object-cover scale-125" />
-              <div class="absolute inset-x-3 bottom-3 rounded-xl bg-[#faf6ee]/95 py-1.5 px-2 text-center shadow border border-[#d6c8ad]">
-                <div class="clinic-name text-[11px] font-bold text-[#244e2b] tracking-wider leading-tight">青禾中醫診所</div>
-                <div class="text-[10px] text-[#7c1d2b] font-semibold tracking-widest mt-0.5">專屬聞香罐</div>
+              <div class="absolute inset-x-3 bottom-3 rounded-xl bg-[#faf6ee]/95 backdrop-blur-sm py-1.5 px-2 text-center shadow-md border border-[#d6c5a3]">
+                <div class="clinic-name serif-title text-[11px] font-bold text-[#1e3d28] tracking-wider leading-tight">青禾中醫診所</div>
+                <div class="text-[9.5px] text-[#7c1d2b] font-bold tracking-[0.18em] mt-0.5">10.0g 訂製香方</div>
               </div>
             </div>
-            <div id="orbitalNodesWrap" class="absolute inset-0"></div>
+            <div id="orbitalNodesWrap" class="absolute inset-0 pointer-events-none"></div>
           </div>
-          <div class="md:hidden space-y-4">
-            <div class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-[#faf6ee] shadow-xl relative bg-[#3c7044]">
-              <img src="./assets/studio/centerpiece.jpg" alt="專屬草本聞香瓶" class="w-full h-full object-cover scale-125" />
+
+          <!-- 手機版：精巧動態比例本草花環主視覺 -->
+          <div class="md:hidden flex flex-col items-center">
+            <div class="relative w-64 h-64">
+              <svg id="mobileWreathSvg" class="absolute inset-0 w-full h-full" viewBox="0 0 280 280" aria-label="本草比例花環"></svg>
+              <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full overflow-hidden border-4 border-[#faf6ee] ring-2 ring-[#c5a86f]/80 shadow-xl bg-[#2f5a36] pointer-events-none">
+                <img src="./assets/studio/centerpiece.jpg" alt="專屬草本聞香瓶" class="w-full h-full object-cover scale-125" />
+                <div class="absolute inset-x-1.5 bottom-1.5 rounded-lg bg-[#faf6ee]/95 py-0.5 px-1 text-center border border-[#d6c5a3]">
+                  <div class="clinic-name text-[9px] font-bold text-[#1e3d28] truncate">青禾中醫診所</div>
+                  <div class="text-[8px] text-[#7c1d2b] font-bold tracking-wider">10.0g 香方</div>
+                </div>
+              </div>
             </div>
-            <div id="mobileOrbitalGrid" class="grid grid-cols-2 gap-3"></div>
+            <p class="text-[11px] text-[#6b5e49] mt-1 text-center">內圈色弧長度 ＝ 各味藥材真實克數佔比，點選下方藥材即可即時微調</p>
+          </div>
+
+          <!-- 視覺圖例說明（桌面版） -->
+          <div class="hidden md:flex items-center justify-center gap-4 text-xs text-[#6b5e49] font-medium -mt-2">
+            <span>✦ 內圈色弧長度與圓章大小 ＝ 該味藥材真實克數佔比</span>
+            <span class="text-[#c5b597]">|</span>
+            <span>點擊任一花環圓章、色弧或下方明細卡即可現場微調</span>
+          </div>
+
+          <!-- ==================== 完整 9 味藥材明細卡片區（桌機與手機皆永久完整顯示） ==================== -->
+          <div class="space-y-2.5 pt-2">
+            <div class="flex items-center justify-between px-1">
+              <div class="flex items-center gap-2">
+                <span class="w-1.5 h-4 rounded-full bg-[#244e2b]"></span>
+                <h3 class="serif-title text-base sm:text-lg font-extrabold text-[#1e3d28] tracking-wide">專屬九味本草明細</h3>
+              </div>
+              <span class="text-[11px] sm:text-xs text-[#7c6a4a] font-medium">總重精準配比 10.0 g（點擊微調）</span>
+            </div>
+            <div id="herbDetailGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
           </div>
         </div>
 
         <!-- 現場動態增減克數控制條 -->
-        <div class="no-print relative z-10 mt-3 rounded-2xl bg-[#faf6ee]/95 border border-[#d3c5aa] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+        <div class="no-print relative z-10 mt-4 rounded-2xl bg-[#faf6ee]/95 border border-[#d3c5aa] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
           <div class="text-xs sm:text-sm text-[#2c382f]">
             <span class="text-[#7c1d2b] font-bold">⚖️ 現場動態調配：</span>
-            <span id="focusedHerbInfo">點選雙管鼻通內任一分層或下方藥材卡片，即可即時增減份量（腔體面積與百分比同步重算！）</span>
+            <span id="focusedHerbInfo">點選花環上任一藥材圓章或下方藥材明細卡，即可即時增減份量（花環色弧與百分比同步重算！）</span>
           </div>
           <div id="focusedHerbControls" class="hidden flex items-center gap-2">
             <button id="minusWeightBtn" type="button" class="w-8 h-8 rounded-full bg-[#e5dcc9] hover:bg-[#d7ccb5] text-[#232b24] font-bold text-base cursor-pointer">−</button>
@@ -1067,7 +1096,6 @@
     let activeMbtiGroup = "NF";
     let customHerbs = null;
     let formulaStyle = "balanced";
-    let posterView = "inhaler"; // inhaler | orbital
     let manualTweaks = {};
     let focusedHerbId = null;
 
@@ -1663,310 +1691,239 @@
       });
     }
 
-    // ==================== 4. 雙管鼻通動態面積分層 ＋ 防重疊外拉細線渲染引擎 ====================
-    // 雙管鼻通下方圓潤腔體（x: 222..458, y: 174..434）在高度 y 的寬度函式 W(y)
-    function chamberWidthAt(y) {
-      const y0 = 174, y1 = 434;
-      const t = (y - y0) / (y1 - y0);
-      if (t <= 0 || t >= 1) return 60;
-      // 模擬 Dumble 雙管鼻通圓潤鵝卵石腔體寬度分布
-      const bulge = Math.sin(Math.pow(t, 0.88) * Math.PI);
-      return 120 + 116 * Math.pow(bulge, 0.45);
+    // ==================== 4. 精品本草藝術花環 ＋ 完整藥材明細渲染引擎 ====================
+    function polarToXY(cx, cy, r, deg) {
+      const rad = (deg * Math.PI) / 180;
+      return { x: cx + r * Math.cos(rad), y: cy + r * Math.sin(rad) };
     }
 
-    // 面積積分映射：確保每層視覺面積嚴格等比於 percent，並保證最小視覺高度 MIN_H
-    function computeChamberBands(items, yTop, yBottom) {
-      const SAMPLES = 240;
-      const dy = (yBottom - yTop) / SAMPLES;
-      const cumArea = [0];
-      for (let s = 1; s <= SAMPLES; s++) {
-        const ym = yTop + (s - 0.5) * dy;
-        cumArea.push(cumArea[s - 1] + chamberWidthAt(ym) * dy);
-      }
-      const totalArea = cumArea[SAMPLES];
-      const yForFrac = (frac) => {
-        const target = frac * totalArea;
-        for (let s = 1; s <= SAMPLES; s++) {
-          if (cumArea[s] >= target) {
-            const prev = cumArea[s - 1];
-            const ratio = (target - prev) / Math.max(1e-6, cumArea[s] - prev);
-            return yTop + (s - 1 + ratio) * dy;
-          }
-        }
-        return yBottom;
-      };
-
-      // 由上往下排列：使藥彩蛋在上、君藥主調穩坐厚實底部
-      const ordered = [...items].reverse();
-      let acc = 0;
-      const ys = [yTop];
-      ordered.forEach((it, idx) => {
-        acc += it.percent / 100;
-        ys.push(idx === ordered.length - 1 ? yBottom : yForFrac(acc));
-      });
-
-      // 保底最小高度 20px（避免 5–6% 窄層變一條細縫）
-      const MIN_H = 20;
-      for (let i = 1; i < ys.length - 1; i++) {
-        if (ys[i] - ys[i - 1] < MIN_H) ys[i] = ys[i - 1] + MIN_H;
-      }
-      for (let i = ys.length - 2; i >= 1; i--) {
-        if (ys[i + 1] - ys[i] < MIN_H) ys[i] = ys[i + 1] - MIN_H;
-      }
-
-      return ordered.map((item, i) => ({
-        item,
-        yStart: ys[i],
-        yEnd: ys[i + 1],
-        midY: (ys[i] + ys[i + 1]) / 2
-      }));
+    function describeArc(cx, cy, r, startDeg, endDeg) {
+      const span = Math.max(1.5, endDeg - startDeg);
+      const s = polarToXY(cx, cy, r, startDeg);
+      const e = polarToXY(cx, cy, r, startDeg + span);
+      const largeArc = span > 180 ? 1 : 0;
+      return `M ${s.x.toFixed(2)} ${s.y.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${e.x.toFixed(2)} ${e.y.toFixed(2)}`;
     }
 
-    // 垂直防碰撞鬆弛演算法：確保左右兩側外拉標籤絕不重疊、不被切字
-    function relaxCalloutYs(nodes, minY, maxY, minGap) {
-      const sorted = [...nodes].sort((a, b) => a.midY - b.midY);
-      sorted.forEach(n => { n.labelY = Math.max(minY, Math.min(maxY, n.midY)); });
-      for (let pass = 0; pass < 8; pass++) {
-        for (let i = 1; i < sorted.length; i++) {
-          if (sorted[i].labelY - sorted[i - 1].labelY < minGap) {
-            const push = (minGap - (sorted[i].labelY - sorted[i - 1].labelY)) / 2;
-            sorted[i - 1].labelY -= push;
-            sorted[i].labelY += push;
-          }
-        }
-        if (sorted[0] && sorted[0].labelY < minY) {
-          const shift = minY - sorted[0].labelY;
-          sorted.forEach(n => n.labelY += shift);
-        }
-        const last = sorted[sorted.length - 1];
-        if (last && last.labelY > maxY) {
-          const shift = last.labelY - maxY;
-          sorted.forEach(n => n.labelY -= shift);
-        }
-      }
-      return sorted;
-    }
-
-    function renderDualTubeInhaler(items) {
-      // 雙管鼻通下方圓潤腔體路徑（中心 x=340, 寬 236px, y: 174..434）
-      const chamberPath = "M236,174 L444,174 C454,202 462,250 458,312 C454,376 422,422 384,432 L296,432 C258,422 226,376 222,312 C218,250 226,202 236,174 Z";
-      const bands = computeChamberBands(items, 176, 430);
-
-      let defs = `
-        <defs>
-          <clipPath id="chamberClip"><path d="${chamberPath}" /></clipPath>
-          <linearGradient id="tubePorcelain" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#d7ccb6"/>
-            <stop offset="28%" stop-color="#f7f2e8"/>
-            <stop offset="68%" stop-color="#e7decb"/>
-            <stop offset="100%" stop-color="#c2b499"/>
-          </linearGradient>
-          <linearGradient id="collarGold" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="#a89062"/>
-            <stop offset="35%" stop-color="#dfd0ae"/>
-            <stop offset="72%" stop-color="#c6b082"/>
-            <stop offset="100%" stop-color="#967e52"/>
-          </linearGradient>
-          <linearGradient id="glassSpecular" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stop-color="rgba(255,255,255,0.34)"/>
-            <stop offset="18%" stop-color="rgba(255,255,255,0.06)"/>
-            <stop offset="82%" stop-color="rgba(0,0,0,0.05)"/>
-            <stop offset="100%" stop-color="rgba(0,0,0,0.22)"/>
-          </linearGradient>
-          <filter id="softShadow" x="-15%" y="-10%" width="130%" height="130%">
-            <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#2c3529" flood-opacity="0.16"/>
-          </filter>
-      `;
-
-      let layersSvg = "";
-      const leftNodes = [];
-      const rightNodes = [];
-
-      bands.forEach((b, idx) => {
-        const it = b.item;
-        const clipId = `bandClip_${idx}`;
-        const wave = idx % 2 === 0 ? 5.5 : -5.5;
-        const nextWave = (idx + 1) % 2 === 0 ? 5.5 : -5.5;
-        const bandPath = idx === 0
-          ? `M210,${b.yStart.toFixed(1)} L470,${b.yStart.toFixed(1)} L470,${b.yEnd.toFixed(1)} Q340,${(b.yEnd + nextWave).toFixed(1)} 210,${b.yEnd.toFixed(1)} Z`
-          : idx === bands.length - 1
-            ? `M210,${b.yStart.toFixed(1)} Q340,${(b.yStart + wave).toFixed(1)} 470,${b.yStart.toFixed(1)} L470,${(b.yEnd + 6).toFixed(1)} L210,${(b.yEnd + 6).toFixed(1)} Z`
-            : `M210,${b.yStart.toFixed(1)} Q340,${(b.yStart + wave).toFixed(1)} 470,${b.yStart.toFixed(1)} L470,${b.yEnd.toFixed(1)} Q340,${(b.yEnd + nextWave).toFixed(1)} 210,${b.yEnd.toFixed(1)} Z`;
-
-        defs += `<clipPath id="${clipId}"><path d="${bandPath}" /></clipPath>`;
-
-        const isFocused = focusedHerbId === it.herbId;
-        const hBox = Math.max(48, b.yEnd - b.yStart + 18);
-        const yImg = b.midY - hBox / 2;
-
-        // 獨立實景微距圖整張無縫裁切（絕不用 pattern 拼貼！）
-        layersSvg += `
-          <g class="chamber-slice" data-focus-herb="${it.herbId}">
-            <g clip-path="url(#${clipId})">
-              <image href="${it.macroImg}" x="215" y="${yImg.toFixed(1)}" width="250" height="${hBox.toFixed(1)}" preserveAspectRatio="xMidYMid slice" />
-              <rect x="215" y="${(b.yStart - 8).toFixed(1)}" width="250" height="${(b.yEnd - b.yStart + 16).toFixed(1)}" fill="${it.accentColor}" opacity="${isFocused ? '0.10' : '0.20'}" />
-            </g>
-            ${idx > 0 ? `<path d="M215,${b.yStart.toFixed(1)} Q340,${(b.yStart + wave).toFixed(1)} 465,${b.yStart.toFixed(1)}" fill="none" stroke="#f7f2e8" stroke-width="2.6" />` : ''}
-            ${isFocused ? `<path d="${bandPath}" fill="none" stroke="#f4d47c" stroke-width="3.5" />` : ''}
-          </g>
-        `;
-
-        // 交替分配左右外拉標註
-        const side = idx % 2 === 0 ? "left" : "right";
-        const halfW = chamberWidthAt(b.midY) / 2;
-        const edgeX = side === "left" ? 340 - halfW + 8 : 340 + halfW - 8;
-        const node = { ...b, side, edgeX };
-        if (side === "left") leftNodes.push(node);
-        else rightNodes.push(node);
-      });
-      defs += `</defs>`;
-
-      // 執行垂直防重疊鬆弛演算法（最小間距 52px，範圍 y: 170..438）
-      const relaxedLeft = relaxCalloutYs(leftNodes, 168, 438, 52);
-      const relaxedRight = relaxCalloutYs(rightNodes, 168, 438, 52);
-
-      const renderCallouts = (nodes) => nodes.map(n => {
-        const it = n.item;
-        const isFocused = focusedHerbId === it.herbId;
-        const isLeft = n.side === "left";
-        const elbowX = isLeft ? 196 : 484;
-        const endX = isLeft ? 168 : 512;
-        const textX = isLeft ? 160 : 520;
-        const anchor = isLeft ? "end" : "start";
-        const lineColor = isFocused ? "#7c1d2b" : it.accentColor;
-
-        return `
-          <g class="cursor-pointer" data-focus-herb="${it.herbId}">
-            <polyline points="${n.edgeX.toFixed(1)},${n.midY.toFixed(1)} ${elbowX},${n.labelY.toFixed(1)} ${endX},${n.labelY.toFixed(1)}"
-              fill="none" stroke="${lineColor}" stroke-width="${isFocused ? '2.2' : '1.35'}" opacity="${isFocused ? '1' : '0.82'}" />
-            <circle cx="${n.edgeX.toFixed(1)}" cy="${n.midY.toFixed(1)}" r="${isFocused ? '4.5' : '3.5'}" fill="#faf6ee" stroke="${lineColor}" stroke-width="2" />
-            <text x="${textX}" y="${(n.labelY - 4).toFixed(1)}" text-anchor="${anchor}" fill="${isFocused ? '#7c1d2b' : '#1e2d22'}" font-size="14" font-weight="800">${it.name}</text>
-            <text x="${textX}" y="${(n.labelY + 13).toFixed(1)}" text-anchor="${anchor}" fill="${isFocused ? '#7c1d2b' : '#4a5a4d'}" font-size="12" font-weight="700" font-family="monospace">${it.gramsStr}g ・ ${it.percent}%</text>
-            <text x="${textX}" y="${(n.labelY + 27).toFixed(1)}" text-anchor="${anchor}" fill="#7c6a4a" font-size="10.5" font-weight="600">${it.role}</text>
-          </g>
-        `;
-      }).join("");
-
-      const svgHtml = `
-        ${defs}
-        <g filter="url(#softShadow)">
-          <!-- 左鼻通管（溫潤霧面象牙陶瓷） -->
-          <rect x="252" y="24" width="76" height="128" rx="28" fill="url(#tubePorcelain)" stroke="#b8a88a" stroke-width="1.6" />
-          <ellipse cx="290" cy="36" rx="22" ry="6" fill="#e8e0cf" stroke="#c7b89c" stroke-width="1.2" />
-          <circle cx="276" cy="126" r="5.5" fill="#3a3328" />
-          <circle cx="304" cy="126" r="5.5" fill="#3a3328" />
-
-          <!-- 右鼻通管 -->
-          <rect x="352" y="24" width="76" height="128" rx="28" fill="url(#tubePorcelain)" stroke="#b8a88a" stroke-width="1.6" />
-          <ellipse cx="390" cy="36" rx="22" ry="6" fill="#e8e0cf" stroke="#c7b89c" stroke-width="1.2" />
-          <circle cx="376" cy="126" r="5.5" fill="#3a3328" />
-          <circle cx="404" cy="126" r="5.5" fill="#3a3328" />
-
-          <!-- 中段霧金頸環（與下方藥材腔體徹底分層，絕無遮擋衝突） -->
-          <rect x="234" y="142" width="212" height="34" rx="10" fill="url(#collarGold)" stroke="#9a8254" stroke-width="1.4" />
-          <text x="340" y="163" text-anchor="middle" fill="#2c2418" font-size="10.5" font-weight="800" letter-spacing="3" opacity="0.82">DUAL-TUBE APOTHECARY</text>
-
-          <!-- 下方透明剖面藥材腔體（內部動態填滿獨立微距實物層） -->
-          <g clip-path="url(#chamberClip)">
-            ${layersSvg}
-            <path d="${chamberPath}" fill="url(#glassSpecular)" pointer-events="none" />
-          </g>
-          <!-- 透明玻璃外框與柔和反光 -->
-          <path d="${chamberPath}" fill="none" stroke="#f7f2e8" stroke-width="6.5" pointer-events="none" />
-          <path d="${chamberPath}" fill="none" stroke="#9e8e70" stroke-width="1.6" pointer-events="none" />
+    // 繪製一束沿花環切線彎曲的古典金綠桂葉雕花
+    function drawBotanicalSprig(cx, cy, r, deg, scale = 1) {
+      const p = polarToXY(cx, cy, r, deg);
+      const rot = deg + 90;
+      return `
+        <g transform="translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)}) rotate(${rot.toFixed(1)}) scale(${scale})">
+          <path d="M -20,3 Q 0,-3 20,3" fill="none" stroke="#9f8959" stroke-width="1.15" stroke-linecap="round" opacity="0.72" />
+          <path d="M -11,1 C -15,-7 -6,-11 -2,-2 C -5,1 -8,2 -11,1 Z" fill="#6b8362" opacity="0.58" />
+          <path d="M 11,1 C 15,-7 6,-11 2,-2 C 5,1 8,2 11,1 Z" fill="#6b8362" opacity="0.58" />
+          <path d="M -4,0 C -7,8 1,10 3,2 C 1,-1 -2,-1 -4,0 Z" fill="#899c7b" opacity="0.48" />
+          <circle cx="0" cy="-4.5" r="2.1" fill="#c7a562" opacity="0.88" />
+          <circle cx="-18" cy="2.5" r="1.3" fill="#c7a562" opacity="0.7" />
+          <circle cx="18" cy="2.5" r="1.3" fill="#c7a562" opacity="0.7" />
         </g>
+      `;
+    }
 
-        <!-- 左右防重疊細線標註 -->
-        ${renderCallouts(relaxedLeft)}
-        ${renderCallouts(relaxedRight)}
+    function renderBotanicalWreath(items) {
+      const cx = 450, cy = 450;
+      const rInnerGuide = 148, rArc = 165, rOuterGuide = 182;
+      const rRing = 250, rOuterFiligree = 286;
+      const rxLabel = 358, ryLabel = 362;
+      const n = items.length;
+
+      // 計算每個藥材在內環的真實比例起訖角度（由 12 點鐘方向順時針展開）
+      let cursorDeg = -90;
+      const arcData = items.map(it => {
+        const span = (it.percent / 100) * 360;
+        const gap = Math.min(2.6, span * 0.14);
+        const startDeg = cursorDeg + gap / 2;
+        const endDeg = cursorDeg + span - gap / 2;
+        const midDeg = cursorDeg + span / 2;
+        cursorDeg += span;
+        return { item: it, startDeg, endDeg, midDeg };
+      });
+
+      let svgParts = `
+        <defs>
+          <radialGradient id="wreathHalo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fffdf8" stop-opacity="0.92" />
+            <stop offset="52%" stop-color="#f7f0e0" stop-opacity="0.62" />
+            <stop offset="78%" stop-color="#e5d7bd" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="#efe9dd" stop-opacity="0" />
+          </radialGradient>
+          <filter id="arcGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#7c1d2b" flood-opacity="0.35" />
+          </filter>
+        </defs>
+
+        <!-- 柔光亞麻暈染底盤 -->
+        <circle cx="${cx}" cy="${cy}" r="318" fill="url(#wreathHalo)" />
+
+        <!-- 古典本草羅盤雙層金線外環與星點軌跡 -->
+        <circle cx="${cx}" cy="${cy}" r="${rOuterFiligree + 9}" fill="none" stroke="#b99c68" stroke-width="1" stroke-dasharray="1.5 7" opacity="0.58" />
+        <circle cx="${cx}" cy="${cy}" r="${rOuterFiligree}" fill="none" stroke="#b99c68" stroke-width="1.2" opacity="0.45" />
+        <circle cx="${cx}" cy="${cy}" r="${rRing}" fill="none" stroke="#8b2635" stroke-width="1.25" opacity="0.28" />
+        <circle cx="${cx}" cy="${cy}" r="${rOuterGuide}" fill="none" stroke="#b99c68" stroke-width="1" stroke-dasharray="3 5" opacity="0.52" />
+        <circle cx="${cx}" cy="${cy}" r="${rInnerGuide}" fill="none" stroke="#b99c68" stroke-width="1.1" opacity="0.5" />
       `;
 
-      const svgEl = document.getElementById("inhalerSvg");
-      svgEl.innerHTML = svgHtml;
+      // 72 刻度極細羅盤刻痕
+      for (let t = 0; t < 72; t++) {
+        const deg = -90 + t * 5;
+        const isMajor = t % 6 === 0;
+        const p1 = polarToXY(cx, cy, rOuterGuide + 3, deg);
+        const p2 = polarToXY(cx, cy, rOuterGuide + (isMajor ? 9 : 5.5), deg);
+        svgParts += `<line x1="${p1.x.toFixed(1)}" y1="${p1.y.toFixed(1)}" x2="${p2.x.toFixed(1)}" y2="${p2.y.toFixed(1)}" stroke="#a88e5b" stroke-width="${isMajor ? '1.2' : '0.75'}" opacity="${isMajor ? '0.55' : '0.32'}" />`;
+      }
+
+      // 在各藥材圓章間隙繪製古典金綠桂葉雕花
+      for (let i = 0; i < n; i++) {
+        const midSprigDeg = -90 + (360 / n) * (i + 0.5);
+        svgParts += drawBotanicalSprig(cx, cy, rRing + 6, midSprigDeg, 1.05);
+      }
+
+      // 內圈真實佔比色弧 ＋ 連接各圓章的優雅金線弧絲
+      let nodesHtml = "";
+      arcData.forEach((seg, i) => {
+        const it = seg.item;
+        const isFocused = focusedHerbId === it.herbId;
+        const nodeDeg = -90 + (360 / n) * i;
+        const arcPath = describeArc(cx, cy, rArc, seg.startDeg, seg.endDeg);
+
+        // 可點擊的真實比例色弧
+        svgParts += `
+          <path d="${arcPath}" fill="none" stroke="${it.accentColor}"
+            stroke-width="${isFocused ? '17.5' : '12.5'}" stroke-linecap="round"
+            opacity="${isFocused ? '1' : '0.88'}"
+            ${isFocused ? 'filter="url(#arcGlow)"' : ''}
+            class="wreath-arc" data-focus-herb="${it.herbId}" />
+        `;
+
+        // 由比例色弧中點優雅連向藥材圓章的曲線細絲
+        const pStart = polarToXY(cx, cy, rArc + 10, seg.midDeg);
+        const pCtrl = polarToXY(cx, cy, (rArc + rRing) / 2 - 4, (seg.midDeg + nodeDeg) / 2);
+        const pEnd = polarToXY(cx, cy, rRing - 36, nodeDeg);
+        const spokeColor = isFocused ? "#7c1d2b" : "#a88953";
+
+        svgParts += `
+          <path d="M ${pStart.x.toFixed(1)} ${pStart.y.toFixed(1)} Q ${pCtrl.x.toFixed(1)} ${pCtrl.y.toFixed(1)} ${pEnd.x.toFixed(1)} ${pEnd.y.toFixed(1)}"
+            fill="none" stroke="${spokeColor}" stroke-width="${isFocused ? '2.4' : '1.25'}" opacity="${isFocused ? '0.96' : '0.62'}" pointer-events="none" />
+          <g transform="translate(${pStart.x.toFixed(1)}, ${pStart.y.toFixed(1)}) rotate(${(seg.midDeg + 45).toFixed(1)})" pointer-events="none">
+            <rect x="-3" y="-3" width="6" height="6" fill="${isFocused ? '#7c1d2b' : '#faf6ee'}" stroke="${spokeColor}" stroke-width="1.3" />
+          </g>
+        `;
+
+        // 依真實克數佔比微調圓章尺寸（君大・臣中・佐使巧）
+        const sizePx = Math.round(58 + Math.min(26, Math.max(0, (it.percent - 5) * 1.45)));
+        const pMed = polarToXY(cx, cy, rRing, nodeDeg);
+        const mxPct = (pMed.x / 900) * 100;
+        const myPct = (pMed.y / 900) * 100;
+
+        const rad = (nodeDeg * Math.PI) / 180;
+        const lxPct = ((cx + rxLabel * Math.cos(rad)) / 900) * 100;
+        const lyPct = ((cy + ryLabel * Math.sin(rad)) / 900) * 100;
+        const isEgg = it.role.includes("🎂") || it.role.includes("🩸") || it.role.includes("🧩");
+
+        nodesHtml += `
+          <button type="button" data-focus-herb="${it.herbId}"
+            class="orbital-node pointer-events-auto ${isFocused ? 'focused' : ''} absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer"
+            style="left:${mxPct.toFixed(2)}%; top:${myPct.toFixed(2)}%;">
+            <div class="relative">
+              <div class="medallion-ring rounded-full overflow-hidden border-[3px] border-[#faf6ee] bg-white" style="width:${sizePx}px; height:${sizePx}px;">
+                <img src="${it.macroImg}" onerror="this.src='./assets/studio/earth.jpg'" alt="${it.name}" class="w-full h-full object-cover" />
+              </div>
+              <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded-full text-[9.5px] font-mono font-extrabold leading-none shadow-sm border border-[#faf6ee] whitespace-nowrap"
+                style="background:${isFocused ? '#7c1d2b' : it.accentColor}; color:#fff;">
+                ${it.percent}%
+              </span>
+            </div>
+          </button>
+
+          <button type="button" data-focus-herb="${it.herbId}"
+            class="pointer-events-auto absolute -translate-x-1/2 -translate-y-1/2 text-center cursor-pointer px-2.5 py-1.5 rounded-2xl transition ${isFocused ? 'bg-[#faf6ee] shadow-lg ring-2 ring-[#7c1d2b]' : 'bg-[#faf6ee]/65 hover:bg-[#faf6ee]/95 border border-transparent hover:border-[#d6c6a5]'}"
+            style="left:${lxPct.toFixed(2)}%; top:${lyPct.toFixed(2)}%; min-width:104px;">
+            <div class="serif-title text-[14px] font-extrabold text-[#1e2d22] whitespace-nowrap leading-tight">${it.name}</div>
+            <div class="flex items-center justify-center gap-1.5 mt-0.5 whitespace-nowrap">
+              <span class="font-mono text-[13px] font-black text-[#7c1d2b]">${it.gramsStr}g</span>
+              <span class="font-mono text-[11px] font-bold text-[#3b6642]">${it.percent}%</span>
+            </div>
+            <span class="inline-block mt-0.5 px-1.5 py-0.5 rounded-full text-[9.5px] font-bold leading-tight whitespace-nowrap ${isEgg ? 'bg-[#f4d47c] text-[#4b340a]' : 'bg-[#e6decb] text-[#443d30]'}">${it.role}</span>
+          </button>
+        `;
+      });
+
+      const svgEl = document.getElementById("orbitalSvg");
+      svgEl.innerHTML = svgParts;
       svgEl.querySelectorAll("[data-focus-herb]").forEach(el => {
         el.addEventListener("click", () => { focusedHerbId = el.dataset.focusHerb; renderPoster(); });
       });
 
-      // 下方完整藥材明細卡片區
-      const grid = document.getElementById("inhalerDetailGrid");
+      const wrap = document.getElementById("orbitalNodesWrap");
+      wrap.innerHTML = nodesHtml;
+      wrap.querySelectorAll("[data-focus-herb]").forEach(b => {
+        b.addEventListener("click", () => { focusedHerbId = b.dataset.focusHerb; renderPoster(); });
+      });
+
+      // 手機版精巧動態比例花環（280×280）
+      const mCx = 140, mCy = 140, mRArc = 86, mROuter = 112;
+      let mSvg = `
+        <circle cx="${mCx}" cy="${mCy}" r="126" fill="none" stroke="#b99c68" stroke-width="1" stroke-dasharray="1.5 6" opacity="0.55" />
+        <circle cx="${mCx}" cy="${mCy}" r="${mROuter}" fill="none" stroke="#b99c68" stroke-width="1" opacity="0.45" />
+        <circle cx="${mCx}" cy="${mCy}" r="74" fill="none" stroke="#b99c68" stroke-width="1" opacity="0.45" />
+      `;
+      for (let i = 0; i < 6; i++) {
+        mSvg += drawBotanicalSprig(mCx, mCy, mROuter, -90 + i * 60 + 30, 0.72);
+      }
+      arcData.forEach(seg => {
+        const it = seg.item;
+        const isFocused = focusedHerbId === it.herbId;
+        mSvg += `
+          <path d="${describeArc(mCx, mCy, mRArc, seg.startDeg, seg.endDeg)}" fill="none"
+            stroke="${it.accentColor}" stroke-width="${isFocused ? '13' : '9.5'}" stroke-linecap="round"
+            opacity="${isFocused ? '1' : '0.88'}" class="wreath-arc" data-focus-herb="${it.herbId}" />
+        `;
+      });
+      const mSvgEl = document.getElementById("mobileWreathSvg");
+      mSvgEl.innerHTML = mSvg;
+      mSvgEl.querySelectorAll("[data-focus-herb]").forEach(el => {
+        el.addEventListener("click", () => { focusedHerbId = el.dataset.focusHerb; renderPoster(); });
+      });
+    }
+
+    // 下方完整 9 味藥材明細卡片區（桌機與手機皆永久顯示，與花環雙向聯動）
+    function renderHerbDetailCards(items) {
+      const grid = document.getElementById("herbDetailGrid");
       grid.innerHTML = items.map(it => {
         const isFocused = focusedHerbId === it.herbId;
         const isEgg = it.role.includes("🎂") || it.role.includes("🩸") || it.role.includes("🧩");
+        const barW = Math.min(100, Math.max(12, it.percent * 3.8));
         return `
           <button type="button" data-focus-herb="${it.herbId}"
-            class="herb-detail-card ${isFocused ? 'focused' : ''} flex items-center gap-3 p-3 rounded-2xl bg-[#faf6ee]/95 border border-[#d8cbb0] text-left cursor-pointer">
-            <div class="w-14 h-14 rounded-xl overflow-hidden border-2 border-white shadow shrink-0">
+            class="herb-detail-card ${isFocused ? 'focused' : ''} relative overflow-hidden flex items-center gap-3 p-3.5 rounded-2xl bg-[#faf6ee]/95 border border-[#d8cbb0] text-left cursor-pointer">
+            <span class="absolute left-0 top-0 bottom-0 w-1.5" style="background:${isFocused ? '#7c1d2b' : it.accentColor};"></span>
+            <div class="w-14 h-14 rounded-xl overflow-hidden border-2 border-white shadow shrink-0 ml-1">
               <img src="${it.macroImg}" onerror="this.src='./assets/studio/earth.jpg'" alt="${it.name}" class="w-full h-full object-cover" />
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center justify-between gap-1">
-                <span class="text-sm sm:text-base font-extrabold text-[#1e2d22] truncate">${it.name}</span>
+                <span class="serif-title text-sm sm:text-base font-extrabold text-[#1e2d22] truncate">${it.name}</span>
                 <span class="font-mono text-sm font-black text-[#7c1d2b] shrink-0">${it.gramsStr}g <span class="text-xs text-[#3b6642]">(${it.percent}%)</span></span>
               </div>
               <div class="text-xs text-[#5d5444] truncate mt-0.5">${it.tagline}</div>
-              <div class="mt-1 flex items-center justify-between">
+              <div class="w-full h-1 rounded-full bg-[#e6decb] overflow-hidden mt-1.5">
+                <div class="h-full rounded-full transition-all duration-300" style="width:${barW.toFixed(0)}%; background:${isFocused ? '#7c1d2b' : it.accentColor};"></div>
+              </div>
+              <div class="mt-1.5 flex items-center justify-between gap-1">
                 <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${
                   isEgg ? 'bg-[#f4d47c] text-[#4b340a]' : 'bg-[#e5ddc9] text-[#443d30]'
                 }">${it.role}</span>
-                <span class="text-[10px] text-[#7c6a4a]">點選微調 ⚖️</span>
+                <span class="text-[10px] text-[#7c6a4a] font-medium">點選微調 ⚖️</span>
               </div>
             </div>
           </button>
         `;
       }).join("");
-      grid.querySelectorAll("[data-focus-herb]").forEach(b => b.addEventListener("click", () => { focusedHerbId = b.dataset.focusHerb; renderPoster(); }));
-    }
-
-    function renderOrbitalInfographic(items) {
-      const cx = 420, cy = 420, rInner = 132, rSpokeEnd = 186, rRing = 236, rLabel = 346;
-      const n = items.length;
-      let svgParts = `<circle cx="${cx}" cy="${cy}" r="${rRing}" fill="none" stroke="#8b2635" stroke-width="1.3" opacity="0.45" />`;
-      let nodesHtml = "";
-
-      items.forEach((it, i) => {
-        const rad = ((-90 + (360 / n) * i) * Math.PI) / 180;
-        const cos = Math.cos(rad), sin = Math.sin(rad);
-        const isFocused = focusedHerbId === it.herbId;
-        svgParts += `<line x1="${(cx+rInner*cos).toFixed(1)}" y1="${(cy+rInner*sin).toFixed(1)}" x2="${(cx+rSpokeEnd*cos).toFixed(1)}" y2="${(cy+rSpokeEnd*sin).toFixed(1)}" stroke="${isFocused?'#7c1d2b':'#7b3b42'}" stroke-width="${isFocused?'2.6':'1.4'}" opacity="${isFocused?'1':'0.65'}" />`;
-
-        const mxPct = ((cx + rRing * cos) / 840) * 100;
-        const myPct = ((cy + rRing * sin) / 840) * 100;
-        const lxPct = ((cx + rLabel * cos) / 840) * 100;
-        const lyPct = ((cy + rLabel * sin) / 840) * 100;
-        const isEgg = it.role.includes("🎂") || it.role.includes("🩸") || it.role.includes("🧩");
-
-        nodesHtml += `
-          <button type="button" data-focus-herb="${it.herbId}" class="orbital-node ${isFocused?'focused':''} absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer" style="left:${mxPct.toFixed(2)}%; top:${myPct.toFixed(2)}%;">
-            <div class="medallion-ring w-16 h-16 lg:w-[74px] lg:h-[74px] rounded-full overflow-hidden border-[3px] border-[#faf6ee] shadow-lg bg-white">
-              <img src="${it.macroImg}" onerror="this.src='./assets/studio/earth.jpg'" alt="${it.name}" class="w-full h-full object-cover" />
-            </div>
-          </button>
-          <button type="button" data-focus-herb="${it.herbId}" class="absolute -translate-x-1/2 -translate-y-1/2 text-center cursor-pointer px-2 py-1 rounded-xl transition ${isFocused?'bg-[#faf6ee] shadow-md ring-2 ring-[#7c1d2b]':'hover:bg-[#faf6ee]/75'}" style="left:${lxPct.toFixed(2)}%; top:${lyPct.toFixed(2)}%; min-width:96px;">
-            <div class="text-sm font-extrabold text-[#1e2d22] whitespace-nowrap">${it.name}</div>
-            <div class="flex items-center justify-center gap-1.5 mt-0.5 whitespace-nowrap">
-              <span class="font-mono text-sm font-black text-[#7c1d2b]">${it.gramsStr}g</span>
-              <span class="font-mono text-xs font-bold text-[#4a664f]">${it.percent}%</span>
-            </div>
-            <span class="inline-block px-1.5 rounded-full text-[10px] font-bold ${isEgg?'bg-[#f4d47c] text-[#4b340a]':'bg-[#e3dac6] text-[#443d30]'}">${it.role}</span>
-          </button>
-        `;
+      grid.querySelectorAll("[data-focus-herb]").forEach(b => {
+        b.addEventListener("click", () => { focusedHerbId = b.dataset.focusHerb; renderPoster(); });
       });
-
-      document.getElementById("orbitalSvg").innerHTML = svgParts;
-      const wrap = document.getElementById("orbitalNodesWrap");
-      wrap.innerHTML = nodesHtml;
-      wrap.querySelectorAll("[data-focus-herb]").forEach(b => b.addEventListener("click", () => { focusedHerbId = b.dataset.focusHerb; renderPoster(); }));
-
-      document.getElementById("mobileOrbitalGrid").innerHTML = items.map(it => `
-        <button type="button" data-focus-herb="${it.herbId}" class="flex items-center gap-2 p-2.5 rounded-2xl bg-[#faf6ee] border border-[#d6c8ad] text-left cursor-pointer">
-          <img src="${it.macroImg}" onerror="this.src='./assets/studio/earth.jpg'" alt="${it.name}" class="w-11 h-11 rounded-full object-cover shrink-0" />
-          <div class="min-w-0">
-            <div class="text-sm font-extrabold text-[#1e2d22] truncate">${it.name}</div>
-            <div class="font-mono text-xs font-black text-[#7c1d2b]">${it.gramsStr}g (${it.percent}%)</div>
-          </div>
-        </button>
-      `).join("");
-      document.getElementById("mobileOrbitalGrid").querySelectorAll("[data-focus-herb]").forEach(b => b.addEventListener("click", () => { focusedHerbId = b.dataset.focusHerb; renderPoster(); }));
     }
 
     function renderPoster() {
@@ -1988,15 +1945,6 @@
         ? "★ 已啟用安全溫和配比，全數採用天然花草與果皮，零薄荷腦與樟腦刺激。"
         : `★ 依您的 10 題得分與藥材性味強度動態計算：主調「${primary.short}」揉合「${secondary.short}」；${birthInfo.reason}，${bloodInfo.reason}。`;
 
-      document.querySelectorAll(".view-btn").forEach(b => {
-        const active = b.dataset.view === posterView;
-        b.classList.toggle("bg-[#244e2b]", active);
-        b.classList.toggle("text-white", active);
-        b.classList.toggle("text-[#4b4335]", !active);
-      });
-      document.getElementById("inhalerViewWrap").classList.toggle("hidden", posterView !== "inhaler");
-      document.getElementById("orbitalViewWrap").classList.toggle("hidden", posterView !== "orbital");
-
       document.querySelectorAll(".style-btn").forEach(b => {
         const active = b.dataset.style === formulaStyle;
         b.classList.toggle("bg-[#7c1d2b]", active);
@@ -2006,8 +1954,8 @@
         b.classList.toggle("text-[#3b3328]", !active);
       });
 
-      renderDualTubeInhaler(items);
-      renderOrbitalInfographic(items);
+      renderBotanicalWreath(items);
+      renderHerbDetailCards(items);
 
       const focusedItem = items.find(w => w.herbId === focusedHerbId);
       const infoEl = document.getElementById("focusedHerbInfo");
@@ -2017,12 +1965,12 @@
         document.getElementById("focusedWeightDisplay").textContent = `${focusedItem.gramsStr} g`;
         ctrlEl.classList.remove("hidden");
       } else {
-        infoEl.textContent = "點選雙管鼻通內任一分層或下方藥材卡片，即可即時增減份量（腔體面積與百分比同步重算！）";
+        infoEl.textContent = "點選花環上任一藥材圓章或下方藥材明細卡，即可即時增減份量（花環色弧與百分比同步重算！）";
         ctrlEl.classList.add("hidden");
       }
 
       document.getElementById("lidTitle").textContent = profile.gentle ? "花草舒心" : primary.short;
-      document.getElementById("lidSub").textContent = `專屬 ${items.length} 味雙管鼻通`;
+      document.getElementById("lidSub").textContent = `專屬 ${items.length} 味草本聞香罐`;
       document.getElementById("lblTitle").textContent = mainTitle;
       document.getElementById("lblCode").textContent = codeStr;
       document.getElementById("lblCount").textContent = items.length;
@@ -2130,7 +2078,6 @@
 
     document.getElementById("clinicInput").addEventListener("input", syncNames);
     document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
-    document.querySelectorAll(".view-btn").forEach(b => b.addEventListener("click", () => { posterView = b.dataset.view; renderPoster(); }));
     document.querySelectorAll(".style-btn").forEach(b => b.addEventListener("click", () => { formulaStyle = b.dataset.style; manualTweaks = {}; renderPoster(); }));
     document.getElementById("minusWeightBtn").addEventListener("click", () => {
       if (!focusedHerbId) return;
