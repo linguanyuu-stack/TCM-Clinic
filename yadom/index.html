@@ -145,6 +145,9 @@
           <p class="text-xs text-[var(--muted-foreground)] mt-0.5">50 題全實景圖庫隨機抽 10 題 ＋ 30 味獨立微距「本草藝術花環」專屬方籤</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
+          <button id="resetAllBtn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-bold border border-[#7c1d2b] bg-[#fdf4f5] text-[#7c1d2b] hover:bg-[#7c1d2b] hover:text-white transition cursor-pointer">
+            ↺ 重新開始填資料測驗
+          </button>
           <button id="elderToggle" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] cursor-pointer">
             🔍 字體：舒適大字（切換長輩特大字）
           </button>
@@ -321,8 +324,8 @@
             <button id="toggleCustomizeBtn" type="button" class="px-4 py-2.5 rounded-full bg-[#244e2b] text-white text-xs font-bold shadow hover:opacity-95 cursor-pointer">
               ✏️ 從 30 味替換藥材（上限 9 種）
             </button>
-            <button id="backToMcqBtn" type="button" class="px-4 py-2 rounded-full border border-[#8e8068] text-[#3a3428] text-xs font-semibold hover:bg-white/60 cursor-pointer">
-              ↺ 重新隨機抽 10 題體驗
+            <button id="backToMcqBtn" type="button" class="px-4 py-2 rounded-full border border-[#7c1d2b] text-[#7c1d2b] bg-[#fdf4f5] hover:bg-[#7c1d2b] hover:text-white text-xs font-bold transition cursor-pointer">
+              ↺ 回到原點重新填資料測驗
             </button>
           </div>
         </div>
@@ -1263,7 +1266,7 @@
           <div class="relative z-10 text-center space-y-1.5 pb-4 border-b border-[#d6c8ad]">
             <div class="text-xs tracking-[0.26em] text-[#7c6a4a] font-bold uppercase">STEP 00 ・ BESPOKE BOTANICAL PASSPORT</div>
             <h2 class="elder-q serif-title text-2xl sm:text-3xl font-extrabold text-[#7c1d2b] tracking-wider">建立您的專屬本草檔案</h2>
-            <p class="elder-body text-sm text-[#4e493e]">透過出生節氣、血型與性格彩蛋，讓您的 9 味雙管鼻通與眾不同、絕不撞香</p>
+            <p class="elder-body text-sm text-[#4e493e]">透過出生節氣、血型與性格彩蛋，讓您的 9 味草本聞香罐與眾不同、絕不撞香</p>
           </div>
 
           <div class="relative z-10 bg-[#faf6ee]/90 rounded-2xl p-4 sm:p-5 border border-[#dfd2b8] shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1271,7 +1274,7 @@
               <span class="w-10 h-10 rounded-full bg-[#244e2b] text-[#faf6ee] flex items-center justify-center text-base font-bold shrink-0">01</span>
               <div>
                 <div class="elder-body text-sm sm:text-base font-extrabold text-[#1f2e22]">怎麼稱呼您？</div>
-                <div class="text-xs text-[#6a604e]">將尊榮印製在您的雙管鼻通方籤與貼紙上</div>
+                <div class="text-xs text-[#6a604e]">將尊榮印製在您的本草藝術花環方籤與貼紙上</div>
               </div>
             </div>
             <div class="flex items-center gap-2 sm:w-56">
@@ -2050,7 +2053,7 @@
     function syncNames() {
       const clinic = document.getElementById("clinicInput").value.trim() || "○○中醫診所";
       document.querySelectorAll(".clinic-name").forEach(el => el.textContent = clinic);
-      document.querySelectorAll(".guest-name").forEach(el => el.textContent = profile.guest);
+      document.querySelectorAll(".guest-name").forEach(el => el.textContent = profile.guest || "貴賓");
     }
 
     function switchTab(tab) {
@@ -2071,9 +2074,29 @@
       QUIZ = drawRandomQuiz();
       customHerbs = null;
       manualTweaks = {};
+      focusedHerbId = null;
       currentStep = goStep;
       renderStage();
       renderPoster();
+    }
+
+    // 一鍵回到原點：清空個資與全部作答、重新隨機抽 10 題、切回 Step 0 個人檔案頁
+    function resetToOrigin() {
+      isTransitioning = false;
+      const overlay = document.getElementById("transitionOverlay");
+      if (overlay) { overlay.classList.add("hidden"); overlay.style.opacity = "0"; }
+      profile = { guest: "", birth: "summer", blood: "O", mbti: "INFJ", gentle: false };
+      activeMbtiGroup = "NF";
+      coolingLevel = 3;
+      formulaStyle = "balanced";
+      const pickerPanel = document.getElementById("customPickerPanel");
+      if (pickerPanel) pickerPanel.classList.add("hidden");
+      restartRandomQuiz(0);
+      syncNames();
+      switchTab("mcq");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      const guestEl = document.getElementById("guestInput");
+      if (guestEl) setTimeout(() => guestEl.focus(), 220);
     }
 
     document.getElementById("clinicInput").addEventListener("input", syncNames);
@@ -2092,7 +2115,8 @@
     document.getElementById("toggleCustomizeBtn").addEventListener("click", () => document.getElementById("customPickerPanel").classList.toggle("hidden"));
     document.getElementById("resetAutoBtn").addEventListener("click", () => { customHerbs = null; manualTweaks = {}; focusedHerbId = null; renderPoster(); });
     document.getElementById("rerollQuizBtn").addEventListener("click", () => advanceWithTransition("🎲 已從 50 題題庫重新隨機抽出 10 題！", () => restartRandomQuiz(1)));
-    document.getElementById("backToMcqBtn").addEventListener("click", () => { restartRandomQuiz(0); switchTab("mcq"); window.scrollTo({ top: 0, behavior: "smooth" }); });
+    document.getElementById("resetAllBtn").addEventListener("click", resetToOrigin);
+    document.getElementById("backToMcqBtn").addEventListener("click", resetToOrigin);
     document.getElementById("elderToggle").addEventListener("click", e => {
       const isElder = document.body.classList.toggle("elder-mode");
       e.target.textContent = isElder ? "🔍 字體：長輩特大字（切回舒適大字）" : "🔍 字體：舒適大字（切換長輩特大字）";
