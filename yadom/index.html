@@ -95,13 +95,19 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -1px;
+      bottom: 0;
       height: 2.5px;
       border-radius: 999px;
       background: #244e2b;
       transform: scaleX(0);
       transition: transform 240ms cubic-bezier(.22, 1, .36, 1);
     }
+    .nav-bar-scroll {
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: none;
+    }
+    .nav-bar-scroll::-webkit-scrollbar { display: none; }
     .nav-tab.is-active {
       color: #1e3d28;
       font-weight: 800;
@@ -339,7 +345,7 @@
       </div>
 
       <!-- 極簡底線分頁導覽（手機一列到底不換行） -->
-      <nav class="flex items-center gap-5 sm:gap-7 overflow-x-auto text-xs sm:text-sm" aria-label="主導覽">
+      <nav class="nav-bar-scroll flex items-center gap-5 sm:gap-7 text-xs sm:text-sm" aria-label="主導覽">
         <button data-tab="mcq" class="tab-btn nav-tab cursor-pointer">調香測驗</button>
         <button data-tab="poster" class="tab-btn nav-tab cursor-pointer">本草花環方籤</button>
         <button data-tab="label" class="tab-btn nav-tab cursor-pointer">瓶蓋貼紙</button>
