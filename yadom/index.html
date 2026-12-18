@@ -437,9 +437,9 @@
           <!-- 配伍比例動態切換（君臣均衡／重君突出／溫潤圓融） -->
           <div class="no-print flex flex-wrap items-center justify-center gap-2 pt-3">
             <span class="text-xs text-[#7c6a4a] font-semibold mr-1">配伍氣韻：</span>
-            <button type="button" data-style="balanced" class="style-btn px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer border border-[#b9aa8e] transition">⚖️ 君臣均衡</button>
-            <button type="button" data-style="emperor" class="style-btn px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer border border-[#b9aa8e] transition">👑 重君突出</button>
-            <button type="button" data-style="floral" class="style-btn px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer border border-[#b9aa8e] transition">🌸 溫潤圓融</button>
+            <button type="button" data-style="balanced" class="style-btn px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer border border-[#b9aa8e] transition">君臣均衡</button>
+            <button type="button" data-style="emperor" class="style-btn px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer border border-[#b9aa8e] transition">重君突出</button>
+            <button type="button" data-style="floral" class="style-btn px-3.5 py-1.5 rounded-full text-xs font-bold cursor-pointer border border-[#b9aa8e] transition">溫潤圓融</button>
           </div>
         </div>
 
@@ -500,7 +500,7 @@
         <!-- 現場動態增減克數控制條 -->
         <div class="no-print relative z-10 mt-4 rounded-2xl bg-[#faf6ee]/95 border border-[#d3c5aa] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
           <div class="text-xs sm:text-sm text-[#2c382f]">
-            <span class="text-[#7c1d2b] font-bold">⚖️ 現場動態調配：</span>
+            <span class="text-[#7c1d2b] font-bold">現場微調：</span>
             <span id="focusedHerbInfo">點選花環上任一藥材圓章或下方藥材明細卡，即可即時增減份量（花環色弧與百分比同步重算！）</span>
           </div>
           <div id="focusedHerbControls" class="hidden flex items-center gap-2">
@@ -1267,14 +1267,14 @@
       // 五、體感互動滑桿（3 題）
       {
         type: "slider", typeLabel: "涼度體感滑桿", isCooling: true,
-        title: "這支雙管鼻通，你希望吸進去有多「涼」？",
+        title: "這罐草本聞香瓶，你希望聞起來有多「涼」？",
         sub: "拖動滑桿感受 5 種不同層次，直接微調你的基底液比例！",
-        toast: "❄️ 涼度已校準！基底液比例同步更新…",
-        minLabel: "🔥 溫潤暖木", midLabel: "⚖️ 泰式經典", maxLabel: "❄️ 極致冰涼",
+        toast: "涼度已校準，基底液比例同步更新",
+        minLabel: "溫潤暖木", midLabel: "泰式經典", maxLabel: "極致冰涼",
         levels: [
           { val: 1, el: "water", img: "cinnamon",   label: "Lv.1 溫潤暖木（幾乎不涼）", desc: "肉桂與暖薑為主，溫和暖心不刺激" },
           { val: 2, el: "wood",  img: "lavender",   label: "Lv.2 輕柔微涼（花果清甜）", desc: "淡淡清涼點綴，像微風拂過花園" },
-          { val: 3, el: "earth", img: "earth",      label: "Lv.3 經典泰式（涼辛平衡）", desc: "道地曼谷草本鼻通的黃金比例" },
+          { val: 3, el: "earth", img: "earth",      label: "Lv.3 經典泰式（涼辛平衡）", desc: "道地曼谷草本聞香的黃金比例" },
           { val: 4, el: "fire",  img: "mint",       label: "Lv.4 爽朗沁涼（薄荷醒神）", desc: "像喝一口冰薄荷水般俐落降溫" },
           { val: 5, el: "metal", img: "eucalyptus", label: "Lv.5 極致通透（森林衝擊）", desc: "尤加利與薄荷腦全開，一秒醒腦" }
         ]
@@ -1283,8 +1283,8 @@
         type: "slider", typeLabel: "辛香濃度滑桿", isCooling: false,
         title: "你對「草本辛香料（荳蔻・丁香・肉桂）」的接受度？",
         sub: "左右滑動，幫你拿捏「花草清新」與「泰漢辛香」的黃金界線！",
-        toast: "🌶️ 辛香濃度已鎖定！正在校準藥材克數…",
-        minLabel: "🌸 純淨花果", midLabel: "🌿 溫潤漢方", maxLabel: "🌶️ 濃厚重辛",
+        toast: "辛香濃度已鎖定，正在校準藥材克數",
+        minLabel: "純淨花果", midLabel: "溫潤漢方", maxLabel: "濃厚重辛",
         levels: [
           { val: 1, el: "wood",  img: "rose",       label: "Lv.1 純淨花果（幾乎無辛香）", desc: "以玫瑰、青檸、薰衣草的溫柔花果為主" },
           { val: 2, el: "fire",  img: "jasmine",    label: "Lv.2 清雅茶韻（微辛點綴）", desc: "乾淨清爽，尾韻才帶一絲草本氣息" },
@@ -1297,8 +1297,8 @@
         type: "slider", typeLabel: "香氣氛圍滑桿", isCooling: false,
         title: "你期待這罐香氣偏向「靜心放鬆」還是「瞬間醒神」？",
         sub: "拖動滑桿決定你的主調氣場！",
-        toast: "🧭 主調氣場已定位！正在精算最佳配比…",
-        minLabel: "🌙 深度靜心", midLabel: "⚖️ 身心平衡", maxLabel: "⚡ 極致醒腦",
+        toast: "主調氣場已定位，正在精算最佳配比",
+        minLabel: "深度靜心", midLabel: "身心平衡", maxLabel: "極致醒腦",
         levels: [
           { val: 1, el: "wood",  img: "sc_night",  label: "Lv.1 深度靜心（睡前／冥想感）", desc: "薰衣草、洋甘菊與柔和玫瑰包覆" },
           { val: 2, el: "water", img: "water",     label: "Lv.2 溫暖舒壓（午後暖茶感）", desc: "陳皮、肉桂與甘草的安定暖意" },
@@ -1347,7 +1347,46 @@
       unknown: { herb: "chenpi", reason: "點綴百搭「陳皮」讓香氣更加圓潤順口" }
     };
 
+    // 16 型 MBTI 各自對應專屬本草彩蛋（充分發揮 30 味藥材庫，絕不千篇一律）
+    const MBTI_HERB_MAP = {
+      INTJ: "rosemary",  INTP: "bayleaf",    ENTJ: "baizhi",     ENTP: "verbena",
+      INFJ: "chamomile", INFP: "rose",       ENFJ: "osmanthus",  ENFP: "lime",
+      ISTJ: "chenpi",    ISFJ: "licorice",   ESTJ: "clove",      ESFJ: "jasmine",
+      ISTP: "eucalyptus",ISFP: "lavender",   ESTP: "sichuan",    ESFP: "lemongrass"
+    };
+
+    // 20 組實景選項 → 精準對應 2–3 味本草共振加權（確保每題選擇真正改變配出的 9 味藥材！）
+    const SCENE_HERB_AFFINITY = {
+      sc_lemon_tart:    ["lime", "verbena", "lemongrass"],
+      sc_cinnamon_roll: ["cinnamon", "clove", "staranise"],
+      sc_forest:        ["eucalyptus", "rosemary", "thyme"],
+      sc_beach:         ["mint", "lemongrass", "verbena"],
+      sc_rain:          ["patchouli", "peilan", "fennel"],
+      sc_night:         ["lavender", "chamomile", "foshou"],
+      sc_bedroom:       ["lavender", "chamomile", "rose"],
+      sc_focus:         ["rosemary", "baizhi", "verbena"],
+      sc_stress:        ["rose", "foshou", "chamomile"],
+      sc_stuffy:        ["baizhi", "perilla", "eucalyptus"],
+      sc_hungry:        ["shairen", "caodoukou", "chenpi"],
+      sc_hot:           ["mint", "jasmine", "lemongrass"],
+      sc_cold:          ["ginger", "pepper", "cinnamon"],
+      sc_bath:          ["ginger", "bayleaf", "clove"],
+      sc_sleepy:        ["baizhi", "sichuan", "rosemary"],
+      sc_commute:       ["perilla", "peilan", "chenpi"],
+      sc_shower:        ["eucalyptus", "thyme", "mint"],
+      sc_hug:           ["rose", "licorice", "osmanthus"],
+      sc_media:         ["caodoukou", "bayleaf", "patchouli"],
+      sc_colors:        ["staranise", "cinnamon", "fennel"],
+      wood:             ["rose", "foshou", "lime"],
+      fire:             ["jasmine", "mint", "osmanthus"],
+      earth:            ["patchouli", "shairen", "cardamom"],
+      metal:            ["baizhi", "rosemary", "perilla"],
+      water:            ["cinnamon", "ginger", "staranise"],
+      peppercorn:       ["sichuan", "pepper", "clove"]
+    };
+
     const answers = {};
+    const answerMeta = {}; // { [qIdx]: { el, img, optIdx } }
     const sliderValues = {};
     let coolingLevel = 3;
     let currentStep = 0;
@@ -1360,34 +1399,106 @@
     let focusedHerbId = null;
 
     const MBTI_GROUPS = [
-      { key: "NT", label: "🧠 理性分析", types: ["INTJ", "INTP", "ENTJ", "ENTP"] },
-      { key: "NF", label: "🌸 溫柔共感", types: ["INFJ", "INFP", "ENFJ", "ENFP"] },
-      { key: "SJ", label: "🛡️ 務實守護", types: ["ISTJ", "ISFJ", "ESTJ", "ESFJ"] },
-      { key: "SP", label: "🌿 自由探索", types: ["ISTP", "ISFP", "ESTP", "ESFP"] }
+      { key: "NT", label: "理性分析", types: ["INTJ", "INTP", "ENTJ", "ENTP"] },
+      { key: "NF", label: "溫柔共感", types: ["INFJ", "INFP", "ENFJ", "ENFP"] },
+      { key: "SJ", label: "務實守護", types: ["ISTJ", "ISFJ", "ESTJ", "ESFJ"] },
+      { key: "SP", label: "自由探索", types: ["ISTP", "ISFP", "ESTP", "ESFP"] }
     ];
 
     function getHerb(id) { return HERB_CATALOG.find(h => h.id === id); }
 
-    // ==================== 動態配方計算引擎（回傳標準 FormulaItem[]） ====================
+    // 穩定指紋雜湊：同一個人、同一組答案永遠穩定一致；不同人的選擇組合則絕不撞香
+    function fingerprintHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return (h >>> 0) / 4294967295;
+    }
+
+    // ==================== 30 味精準個人化配方引擎（回傳標準 FormulaItem[]） ====================
     function computeDynamicRecipe() {
       const scores = { wood: 0, fire: 0, earth: 0, metal: 0, water: 0 };
-      Object.values(answers).forEach(el => scores[el]++);
-      if (Object.keys(answers).length === 0) {
+      const herbAffinity = {};
+      HERB_CATALOG.forEach(h => { herbAffinity[h.id] = 0; });
+
+      const answeredEntries = Object.entries(answers);
+      answeredEntries.forEach(([qIdxStr, el]) => {
+        if (scores[el] !== undefined) scores[el] += 1;
+        // 五行基礎共振
+        HERB_CATALOG.filter(h => h.element === el).forEach(h => { herbAffinity[h.id] += 1.25; });
+
+        // 精準加權該題選中的實物藥材或實景對應藥材
+        const meta = answerMeta[qIdxStr];
+        if (meta && meta.img) {
+          if (herbAffinity[meta.img] !== undefined) {
+            herbAffinity[meta.img] += 3.8; // 直接命中該味藥材
+          }
+          const linked = SCENE_HERB_AFFINITY[meta.img];
+          if (linked) {
+            linked.forEach((hid, idx) => {
+              if (herbAffinity[hid] !== undefined) {
+                herbAffinity[hid] += idx === 0 ? 2.8 : 2.0;
+              }
+            });
+          }
+        }
+      });
+
+      if (answeredEntries.length === 0) {
         scores.earth = 4; scores.wood = 3; scores.metal = 2; scores.fire = 1; scores.water = 0;
+        ["patchouli", "shairen", "cardamom", "rose", "chenpi", "baizhi"].forEach((id, i) => {
+          herbAffinity[id] += 3.0 - i * 0.3;
+        });
       }
-      const ranked = Object.entries(scores).sort((a, b) => b[1] - a[1]);
+
+      // 涼度滑桿直接微調清涼 vs 溫陽藥材權重
+      if (coolingLevel >= 4) {
+        ["mint", "eucalyptus", "baizhi", "verbena"].forEach(id => { herbAffinity[id] += 1.8; });
+      } else if (coolingLevel <= 2) {
+        ["cinnamon", "ginger", "clove", "staranise", "pepper", "licorice"].forEach(id => { herbAffinity[id] += 1.8; });
+      }
+
+      // 個人指紋微調（打破同分僵局，避免多人測驗落在同一組預設五行與藥材）
+      const sigStr = [
+        profile.birth, profile.blood, profile.mbti, coolingLevel,
+        ...Object.keys(answers).sort().map(k => `${k}:${answers[k]}:${answerMeta[k]?.img || ""}`)
+      ].join("|");
+
+      HERB_CATALOG.forEach(h => {
+        herbAffinity[h.id] += fingerprintHash(`${sigStr}#${h.id}`) * 0.65;
+      });
+
+      // 五行排序（結合實際得分 + 該五行前兩強藥材總分，徹底消除同分總選木行的偏差）
+      const ranked = Object.entries(scores).sort((a, b) => {
+        if (b[1] !== a[1]) return b[1] - a[1];
+        const topSum = (el) => HERB_CATALOG
+          .filter(h => h.element === el && (!profile.gentle || h.gentleSafe))
+          .map(h => herbAffinity[h.id])
+          .sort((x, y) => y - x)
+          .slice(0, 2)
+          .reduce((s, v) => s + v, 0);
+        return topSum(b[0]) - topSum(a[0]);
+      });
+
       const primaryEl = ranked[0][0];
       const secondaryEl = ranked[1][0];
       const totalPts = Math.max(1, Object.values(scores).reduce((a, b) => a + b, 0));
 
+      const eligible = HERB_CATALOG.filter(h => !profile.gentle || h.gentleSafe);
+      const sortedAll = [...eligible].sort((a, b) => herbAffinity[b.id] - herbAffinity[a.id]);
+      const sortedByEl = (el) => sortedAll.filter(h => h.element === el);
+
       const picked = [];
       const addUnique = (id, role, roleTier) => {
-        if (picked.length >= 9) return;
+        if (picked.length >= 9) return false;
         const h = getHerb(id);
-        if (!h) return;
-        if (profile.gentle && !h.gentleSafe) return;
-        if (picked.some(p => p.herbId === id)) return;
+        if (!h) return false;
+        if (profile.gentle && !h.gentleSafe) return false;
+        if (picked.some(p => p.herbId === id)) return false;
         picked.push({ herbId: id, role, roleTier });
+        return true;
       };
 
       if (customHerbs) {
@@ -1396,35 +1507,27 @@
           const role = i < 2 ? "君藥" : i < 4 ? "臣藥" : i < 6 ? "佐藥" : "使藥";
           addUnique(id, role, roleTier);
         });
-      } else if (profile.gentle) {
-        [
-          ["chenpi", "君藥", "emperor"], ["rose", "君藥", "emperor"],
-          ["lime", "臣藥", "minister"], ["osmanthus", "臣藥", "minister"],
-          ["lavender", "佐藥", "assistant"], ["chamomile", "佐藥", "assistant"],
-          ["jasmine", "🎂節氣", "envoy"], ["licorice", "調和", "envoy"], ["cardamom", "🩸血型", "envoy"]
-        ].forEach(([id, role, rt]) => addUnique(id, role, rt));
       } else {
-        const core = ELEMENTS[primaryEl].core;
-        addUnique(core[0], "君藥", "emperor");
-        addUnique(core[1], "君藥", "emperor");
-        addUnique(core[2], "臣藥", "minister");
-        addUnique(core[3], "臣藥", "minister");
-        addUnique(core[4], "佐藥", "assistant");
-
-        for (const id of ELEMENTS[secondaryEl].core) {
-          if (!picked.some(p => p.herbId === id)) { addUnique(id, "輔調", "assistant"); break; }
+        // 1. 君藥 ×2：主五行中與作答最共振的 2 味
+        sortedByEl(primaryEl).slice(0, 2).forEach(h => addUnique(h.id, "君藥", "emperor"));
+        // 2. 臣藥 ×2：次五行中最共振的 2 味（讓主次調真正交織，不再只拿 1 味）
+        sortedByEl(secondaryEl).slice(0, 2).forEach(h => addUnique(h.id, "臣藥", "minister"));
+        // 3. 佐藥 ×2：全 30 味中最高分的其餘共振藥材（直接反映每題實景與直覺）
+        let assistAdded = 0;
+        for (const h of sortedAll) {
+          if (assistAdded >= 2) break;
+          if (addUnique(h.id, "佐藥", "assistant")) assistAdded++;
         }
-        addUnique(BIRTH_ACCENT[profile.birth].herb, "🎂節氣", "envoy");
-        addUnique(BLOOD_ACCENT[profile.blood].herb, "🩸血型", "envoy");
-        if (profile.mbti !== "skip") {
-          const mh = profile.mbti.startsWith("I")
-            ? (profile.mbti.includes("F") ? "chamomile" : "bayleaf")
-            : (profile.mbti.includes("F") ? "lime" : "sichuan");
-          addUnique(mh, `🧩${profile.mbti}`, "envoy");
+        // 4. 使藥彩蛋 ×3：出生節氣 ＋ 血型 ＋ 16 型專屬 MBTI
+        addUnique(BIRTH_ACCENT[profile.birth].herb, "節氣彩蛋", "envoy");
+        addUnique(BLOOD_ACCENT[profile.blood].herb, "血型彩蛋", "envoy");
+        if (profile.mbti !== "skip" && MBTI_HERB_MAP[profile.mbti]) {
+          addUnique(MBTI_HERB_MAP[profile.mbti], `${profile.mbti} 彩蛋`, "envoy");
         }
-        for (const fb of ["chenpi", "licorice", "foshou", "peilan", "perilla"]) {
+        // 5. 若因彩蛋與主調重複未滿 9 味，依個人化最高分補足，絕不套固定罐頭清單
+        for (const h of sortedAll) {
           if (picked.length >= 9) break;
-          addUnique(fb, "收尾", "envoy");
+          addUnique(h.id, "調和收尾", "envoy");
         }
       }
 
@@ -1436,10 +1539,11 @@
 
       const rawScores = picked.map(item => {
         const h = getHerb(item.herbId);
-        const elBonus = 0.85 + (scores[h.element] / totalPts) * 0.9;
+        const affBoost = 0.82 + Math.min(0.65, (herbAffinity[h.id] || 0) * 0.045);
+        const elBonus = 0.88 + (scores[h.element] / totalPts) * 0.7;
         const coolBonus = (h.id === "mint" || h.id === "eucalyptus") ? (0.75 + coolingLevel * 0.14) : 1.0;
         const factor = Math.max(0.3, Math.min(2.6, manualTweaks[item.herbId] || 1.0));
-        return Math.max(0.25, roleMultMap[item.roleTier] * h.potency * elBonus * coolBonus * factor);
+        return Math.max(0.25, roleMultMap[item.roleTier] * h.potency * affBoost * elBonus * coolBonus * factor);
       });
 
       const sumRaw = rawScores.reduce((a, b) => a + b, 0);
@@ -1785,15 +1889,14 @@
         return `
           <div class="card-enter ${bg} rounded-3xl p-5 sm:p-8 shadow-xl border border-[#d6dec6] space-y-6">
             <div class="text-center space-y-1.5">
-              <div class="inline-block px-3.5 py-1 rounded-full bg-white/75 text-[#376a3c] text-xs font-bold tracking-widest">Q${qIndex + 1} / 10 ・ ${q.typeLabel}</div>
               <h2 class="elder-q serif-title text-2xl sm:text-3xl font-bold text-[#1f2e22]">${q.title}</h2>
               <p class="elder-body text-sm text-[#546252]">${q.sub}</p>
             </div>
             <div class="grid grid-cols-2 gap-4 sm:gap-5 max-w-xl mx-auto">
               ${q.opts.map((opt, idx) => {
-                const isSel = sel === opt.el;
+                const isSel = sel === opt.el && (!answerMeta[qIndex] || answerMeta[qIndex].optIdx === idx);
                 return `
-                  <button type="button" data-pick="${opt.el}" class="pick-btn arch-card ${isSel?'selected':''} relative bg-white/90 p-2.5 text-left cursor-pointer border border-[#d5dec4]">
+                  <button type="button" data-pick="${opt.el}" data-pick-img="${opt.img}" data-pick-idx="${idx}" class="pick-btn arch-card ${isSel?'selected':''} relative bg-white/90 p-2.5 text-left cursor-pointer border border-[#d5dec4]">
                     <div class="relative overflow-hidden h-32 sm:h-40 rounded-t-[999px] rounded-b-2xl bg-[#eef2e6]">
                       <img src="${getVisual(opt.img)}" onerror="this.src='./assets/studio/earth.jpg'" alt="${opt.short}" class="w-full h-full object-cover" />
                     </div>
@@ -1817,15 +1920,14 @@
         return `
           <div class="card-enter rounded-3xl overflow-hidden shadow-2xl border border-[#d6dec6] bg-[#faf6ee]">
             <div class="text-center px-5 py-5 bg-[#faf6ee] border-b border-[#e5dcc9]">
-              <div class="text-xs tracking-[0.26em] font-black text-[#376a3c] uppercase">Q${qIndex + 1} / 10 ・ THIS OR THAT</div>
-              <h2 class="elder-q serif-title text-2xl sm:text-3xl font-extrabold text-[#1f2e22] mt-1">${q.title}</h2>
+              <h2 class="elder-q serif-title text-2xl sm:text-3xl font-extrabold text-[#1f2e22]">${q.title}</h2>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2">
               ${q.opts.map((opt, idx) => {
-                const isSel = sel === opt.el;
+                const isSel = sel === opt.el && (!answerMeta[qIndex] || answerMeta[qIndex].optIdx === idx);
                 const bg = idx === 0 ? q.leftBg : q.rightBg;
                 return `
-                  <button type="button" data-pick="${opt.el}" style="background:${bg};"
+                  <button type="button" data-pick="${opt.el}" data-pick-img="${opt.img}" data-pick-idx="${idx}" style="background:${bg};"
                     class="pick-btn split-choice ${isSel?'selected':''} flex flex-col items-center justify-center p-8 sm:py-10 cursor-pointer text-center">
                     <div class="relative">
                       <div class="w-40 h-40 sm:w-44 sm:h-44 rounded-[42%_58%_54%_46%/48%_44%_56%_52%] bg-white/90 shadow-lg p-3 flex items-center justify-center">
@@ -1847,34 +1949,35 @@
       }
 
       if (q.type === "split_tb") {
+        const isSel0 = sel === q.opts[0].el && (!answerMeta[qIndex] || answerMeta[qIndex].optIdx === 0);
+        const isSel1 = sel === q.opts[1].el && (!answerMeta[qIndex] || answerMeta[qIndex].optIdx === 1);
         return `
           <div class="card-enter rounded-3xl overflow-hidden shadow-2xl border border-[#d6dec6] bg-[#faf6ee]">
             <div class="flex flex-col">
-              <button type="button" data-pick="${q.opts[0].el}" style="background:${q.topBg};"
-                class="pick-btn split-choice ${sel===q.opts[0].el?'selected':''} p-7 sm:p-8 flex flex-col sm:flex-row items-center justify-center gap-6 text-white cursor-pointer">
+              <button type="button" data-pick="${q.opts[0].el}" data-pick-img="${q.opts[0].img}" data-pick-idx="0" style="background:${q.topBg};"
+                class="pick-btn split-choice ${isSel0?'selected':''} p-7 sm:p-8 flex flex-col sm:flex-row items-center justify-center gap-6 text-white cursor-pointer">
                 <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full border-4 border-white/85 overflow-hidden shadow-xl shrink-0 bg-white">
                   <img src="${getVisual(q.opts[0].img)}" onerror="this.src='./assets/studio/earth.jpg'" alt="${q.opts[0].short}" class="w-full h-full object-cover" />
                 </div>
                 <div class="text-center sm:text-left">
-                  <span class="text-xs tracking-[0.22em] uppercase text-white/80 font-bold">Q${qIndex + 1} / 10 ・ 選項 A</span>
-                  <div class="elder-q text-2xl sm:text-3xl font-extrabold mt-1">${sel===q.opts[0].el?'✓ ':''}${q.opts[0].short}</div>
+                  <span class="text-xs tracking-[0.22em] uppercase text-white/80 font-bold">選項 A</span>
+                  <div class="elder-q text-2xl sm:text-3xl font-extrabold mt-1">${isSel0?'✓ ':''}${q.opts[0].short}</div>
                   <div class="elder-body text-sm text-white/90 mt-1">${q.opts[0].desc}</div>
                 </div>
               </button>
 
               <div class="py-3 px-4 bg-[#faf6ee] border-y border-[#e5dcc9] text-center">
-                <span class="text-xs font-black tracking-[0.22em] text-[#c93022] uppercase mr-2">THIS OR THAT</span>
                 <span class="text-sm sm:text-base font-extrabold text-[#1f2e22]">${q.title}</span>
               </div>
 
-              <button type="button" data-pick="${q.opts[1].el}" style="background:${q.bottomBg};"
-                class="pick-btn split-choice ${sel===q.opts[1].el?'selected':''} p-7 sm:p-8 flex flex-col sm:flex-row-reverse items-center justify-center gap-6 text-white cursor-pointer">
+              <button type="button" data-pick="${q.opts[1].el}" data-pick-img="${q.opts[1].img}" data-pick-idx="1" style="background:${q.bottomBg};"
+                class="pick-btn split-choice ${isSel1?'selected':''} p-7 sm:p-8 flex flex-col sm:flex-row-reverse items-center justify-center gap-6 text-white cursor-pointer">
                 <div class="w-32 h-32 sm:w-36 sm:h-36 rounded-full border-4 border-white/85 overflow-hidden shadow-xl shrink-0 bg-white">
                   <img src="${getVisual(q.opts[1].img)}" onerror="this.src='./assets/studio/earth.jpg'" alt="${q.opts[1].short}" class="w-full h-full object-cover" />
                 </div>
                 <div class="text-center sm:text-right">
                   <span class="text-xs tracking-[0.22em] uppercase text-white/85 font-bold">選項 B</span>
-                  <div class="elder-q text-2xl sm:text-3xl font-extrabold mt-1">${sel===q.opts[1].el?'✓ ':''}${q.opts[1].short}</div>
+                  <div class="elder-q text-2xl sm:text-3xl font-extrabold mt-1">${isSel1?'✓ ':''}${q.opts[1].short}</div>
                   <div class="elder-body text-sm text-white/95 mt-1">${q.opts[1].desc}</div>
                 </div>
               </button>
@@ -1895,15 +1998,15 @@
         return `
           <div class="card-enter rounded-3xl p-6 sm:p-9 shadow-2xl text-white space-y-6" style="background:${q.bg};">
             <div class="text-center space-y-1">
-              <div class="serif-title italic text-2xl sm:text-3xl font-bold text-[#fbd860] tracking-wider">Tipi-Tipi-Tap ・ 東南西北</div>
-              <h2 class="elder-q text-xl sm:text-2xl font-bold text-white">${q.title}</h2>
+              <div class="serif-title text-xs tracking-[0.26em] text-[#fbd860] font-bold uppercase">東南西北直覺選</div>
+              <h2 class="elder-q serif-title text-xl sm:text-2xl font-bold text-white">${q.title}</h2>
               <p class="text-xs sm:text-sm text-white/80">${q.sub}</p>
             </div>
             <div class="grid grid-cols-2 gap-4 sm:gap-5 max-w-md mx-auto py-2">
               ${q.opts.map((opt, idx) => {
-                const isSel = sel === opt.el;
+                const isSel = sel === opt.el && (!answerMeta[qIndex] || answerMeta[qIndex].optIdx === idx);
                 return `
-                  <button type="button" data-pick="${opt.el}" style="transform: rotate(${rots[idx]});"
+                  <button type="button" data-pick="${opt.el}" data-pick-img="${opt.img}" data-pick-idx="${idx}" style="transform: rotate(${rots[idx]});"
                     class="pick-btn origami-petal ${corners[idx]} ${isSel?'selected':''} p-4 sm:p-5 flex flex-col items-center justify-center text-center cursor-pointer">
                     <div class="elder-opt text-base sm:text-lg font-extrabold text-[#1f2a1d] mb-2">${isSel?'✓ ':''}${opt.short}</div>
                     <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full overflow-hidden border-2 border-white shadow-md bg-white">
@@ -1925,7 +2028,6 @@
         return `
           <div class="card-enter mcq-sage-canvas rounded-3xl p-6 sm:p-9 shadow-xl border border-[#d6dec6] space-y-6">
             <div class="text-center space-y-1.5">
-              <div class="inline-block px-3.5 py-1 rounded-full bg-white/80 text-[#2f6235] text-xs font-bold tracking-widest">Q${qIndex + 1} / 10 ・ ${q.typeLabel}</div>
               <h2 class="elder-q serif-title text-2xl sm:text-3xl font-bold text-[#1f2e22]">${q.title}</h2>
               <p class="elder-body text-sm text-[#546252]">${q.sub}</p>
             </div>
@@ -2024,6 +2126,7 @@
       stage.querySelectorAll(".pick-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           answers[qIdx] = btn.dataset.pick;
+          answerMeta[qIdx] = { el: btn.dataset.pick, img: btn.dataset.pickImg, optIdx: Number(btn.dataset.pickIdx) };
           customHerbs = null;
           manualTweaks = {};
           renderPoster();
@@ -2052,12 +2155,15 @@
           stage.querySelector("#sliderLabel").textContent = cur.label;
           stage.querySelector("#sliderDesc").textContent = cur.desc;
           answers[qIdx] = cur.el;
+          answerMeta[qIdx] = { el: cur.el, img: cur.img, optIdx: v - 1 };
           renderPoster();
         });
         stage.querySelector("#confirmSliderBtn").addEventListener("click", () => {
           const v = sliderValues[qIdx] || 3;
           if (q.isCooling) coolingLevel = v;
-          answers[qIdx] = q.levels[v - 1].el;
+          const cur = q.levels[v - 1];
+          answers[qIdx] = cur.el;
+          answerMeta[qIdx] = { el: cur.el, img: cur.img, optIdx: v - 1 };
           renderPoster();
           if (currentStep < 10) {
             const nextNum = currentStep + 1;
@@ -2222,7 +2328,7 @@
         const rad = (nodeDeg * Math.PI) / 180;
         const lxPct = ((cx + rxLabel * Math.cos(rad)) / 900) * 100;
         const lyPct = ((cy + ryLabel * Math.sin(rad)) / 900) * 100;
-        const isEgg = it.role.includes("🎂") || it.role.includes("🩸") || it.role.includes("🧩");
+        const isEgg = it.role.includes("彩蛋");
 
         nodesHtml += `
           <button type="button" data-focus-herb="${it.herbId}"
@@ -2295,7 +2401,7 @@
       const grid = document.getElementById("herbDetailGrid");
       grid.innerHTML = items.map(it => {
         const isFocused = focusedHerbId === it.herbId;
-        const isEgg = it.role.includes("🎂") || it.role.includes("🩸") || it.role.includes("🧩");
+        const isEgg = it.role.includes("彩蛋");
         const barW = Math.min(100, Math.max(12, it.percent * 3.8));
         return `
           <button type="button" data-focus-herb="${it.herbId}"
@@ -2317,7 +2423,7 @@
                 <span class="inline-block px-2 py-0.5 rounded-full text-[10px] font-bold ${
                   isEgg ? 'bg-[#f4d47c] text-[#4b340a]' : 'bg-[#e5ddc9] text-[#443d30]'
                 }">${it.role}</span>
-                <span class="text-[10px] text-[#7c6a4a] font-medium">點選微調 ⚖️</span>
+                <span class="text-[10px] text-[#7c6a4a] font-medium">點選微調</span>
               </div>
             </div>
           </button>
@@ -2844,6 +2950,7 @@
 
     function restartRandomQuiz(goStep) {
       Object.keys(answers).forEach(k => delete answers[k]);
+      Object.keys(answerMeta).forEach(k => delete answerMeta[k]);
       Object.keys(sliderValues).forEach(k => delete sliderValues[k]);
       QUIZ = drawRandomQuiz();
       customHerbs = null;
