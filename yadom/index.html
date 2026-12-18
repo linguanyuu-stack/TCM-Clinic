@@ -281,7 +281,7 @@
     }
   </style>
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen px-3 pt-2 pb-10 sm:px-6 sm:pt-4">
+<body class="elder-mode bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen px-3 pt-2 pb-10 sm:px-6 sm:pt-4">
   <!-- 輕量不遮擋懸浮換題提示膠囊 -->
   <div id="stepToast" class="no-print fixed top-3 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-4">
     <div class="flex items-center gap-2 px-4 py-2 rounded-full bg-[#1e3d28]/95 text-[#faf7f0] text-xs sm:text-sm font-semibold shadow-xl border border-[#c5a467]/40 backdrop-blur-md whitespace-nowrap">
@@ -298,28 +298,23 @@
         <!-- 左側：精品診所印記與品牌名 -->
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-9 h-9 rounded-full bg-[#1e3d28] text-[#f3e5c3] border border-[#c5a467]/60 flex items-center justify-center serif-title text-sm font-bold shrink-0 shadow-sm">
-            禾
+            宜
           </div>
           <div class="min-w-0">
             <div class="flex items-baseline gap-2">
-              <h1 class="clinic-name serif-title text-base sm:text-lg font-bold tracking-wider text-[#1e2d22] truncate">青禾中醫診所</h1>
+              <h1 class="clinic-name serif-title text-base sm:text-lg font-bold tracking-wider text-[#1e2d22] truncate">宜康中醫診所</h1>
               <span class="hidden sm:inline text-[10px] tracking-[0.22em] text-[#8a7a5c] font-semibold uppercase">Apothecary</span>
             </div>
             <p class="text-[11px] text-[#736857] leading-tight truncate">五行草本聞香罐・專屬訂製</p>
           </div>
         </div>
 
-        <!-- 右側：極簡觸感工具鈕（無 emoji 雜訊） -->
+        <!-- 右側：極簡觸感工具鈕 -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button id="resetAllBtn" type="button" title="清空資料並回到起點重新測驗"
             class="util-btn-restart inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-bold cursor-pointer">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-            <span class="hidden xs:inline sm:inline">重新測驗</span>
-          </button>
-          <button id="elderToggle" type="button" title="切換長輩大字模式"
-            class="util-btn inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
-            <span class="serif-title font-bold text-[13px] leading-none">Aa</span>
-            <span class="hidden sm:inline">大字</span>
+            <span>重新測驗</span>
           </button>
           <button id="clinicDrawerToggle" type="button" title="診所名稱與列印設定"
             class="util-btn inline-flex items-center gap-1 px-2.5 sm:px-3 py-1.5 rounded-full text-xs font-semibold cursor-pointer">
@@ -335,7 +330,7 @@
           <div class="flex flex-wrap items-center gap-3 flex-1 min-w-[240px]">
             <label class="flex items-center gap-2 text-xs">
               <span class="text-[#665e50] font-semibold whitespace-nowrap">診所名稱：</span>
-              <input id="clinicInput" type="text" value="青禾中醫診所"
+              <input id="clinicInput" type="text" value="宜康中醫診所"
                 class="w-36 px-3 py-1.5 rounded-xl bg-white border border-[#d6c9b0] text-[#1e2d22] text-xs font-semibold focus:outline-none focus:border-[#244e2b]" />
             </label>
             <label class="flex items-center gap-2 text-xs flex-1 min-w-[210px]">
@@ -390,7 +385,7 @@
       <div class="relative overflow-x-clip">
         <!-- 僅於第 10 題揭曉花環或整組換題時使用的柔光儀式過場 -->
         <div id="transitionOverlay" class="hidden absolute inset-0 z-30 rounded-3xl bg-[#faf6ee]/95 backdrop-blur-md border border-[#d6c8ad] flex flex-col items-center justify-center text-center p-8 transition-opacity duration-300">
-          <div class="w-16 h-16 rounded-full bg-[#1e3d28] text-[#f3e5c3] border-2 border-[#c5a467] flex items-center justify-center serif-title text-2xl font-bold leaf-pulse mb-4 shadow-lg">禾</div>
+          <div class="w-16 h-16 rounded-full bg-[#1e3d28] text-[#f3e5c3] border-2 border-[#c5a467] flex items-center justify-center serif-title text-2xl font-bold leaf-pulse mb-4 shadow-lg">宜</div>
           <div id="transitionTitle" class="serif-title text-lg sm:text-xl font-extrabold text-[#1e3d28] tracking-wider">正在為您編織專屬本草花環…</div>
           <div id="transitionSub" class="text-xs sm:text-sm text-[#7c6a4a] mt-1.5 font-medium">依十題直覺與體質彩蛋精算九味配比</div>
         </div>
@@ -418,7 +413,7 @@
         <!-- 頂部編輯風大標題 -->
         <div class="relative z-10 text-center space-y-1.5 pb-4">
           <div class="text-xs tracking-[0.28em] text-[#7c6a4a] font-bold uppercase">
-            <span class="clinic-name">青禾中醫診所</span> ・ BESPOKE BOTANICAL APOTHECARY WREATH
+            <span class="clinic-name">宜康中醫診所</span> ・ BESPOKE BOTANICAL APOTHECARY WREATH
           </div>
           <h2 id="posterTitle" class="serif-title text-3xl sm:text-4xl font-extrabold tracking-wider text-[#1e3d28]">
             土行・醒脾化濕方
@@ -429,7 +424,7 @@
           <div class="flex items-center justify-center gap-2 pt-1">
             <span class="w-14 h-px bg-[#b8a585]"></span>
             <span class="text-[#3d7244] text-xs">✦</span>
-            <span id="posterCode" class="font-mono text-xs text-[#6a5d47] tracking-widest">NO. QH-2612-O09</span>
+            <span id="posterCode" class="font-mono text-xs text-[#6a5d47] tracking-widest">NO. YK-2612-O09</span>
             <span class="text-[#3d7244] text-xs">✦</span>
             <span class="w-14 h-px bg-[#b8a585]"></span>
           </div>
@@ -444,41 +439,47 @@
         </div>
 
         <!-- ==================== 精品本草藝術花環（動態比例內環 ＋ 金線桂葉雕花 ＋ 權重圓章） ==================== -->
-        <div id="orbitalViewWrap" class="relative z-10 my-2 space-y-6">
+        <div id="orbitalViewWrap" class="relative z-10 my-2 space-y-5">
           <!-- 桌面＆平板版：900×900 精品本草藝術花環 -->
           <div class="hidden md:block mx-auto relative" style="width: 100%; max-width: 820px; aspect-ratio: 1 / 1;">
-            <svg id="orbitalSvg" class="absolute inset-0 w-full h-full" viewBox="0 0 900 900" aria-label="專屬本草藝術花環比例圖"></svg>
+            <svg id="orbitalSvg" class="absolute inset-0 z-10 w-full h-full" viewBox="0 0 900 900" aria-label="專屬本草藝術花環比例圖"></svg>
             <!-- 中央精品聞香罐圓章 -->
-            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[25%] h-[25%] rounded-full overflow-hidden border-[5px] border-[#faf6ee] ring-2 ring-[#c5a86f]/80 shadow-2xl bg-[#2f5a36] pointer-events-none">
+            <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-10 w-[25%] h-[25%] rounded-full overflow-hidden border-[5px] border-[#faf6ee] ring-2 ring-[#c5a86f]/80 shadow-2xl bg-[#2f5a36] pointer-events-none">
               <img src="./assets/studio/centerpiece.jpg" alt="專屬草本聞香瓶" class="w-full h-full object-cover scale-125" />
               <div class="absolute inset-x-3 bottom-3 rounded-xl bg-[#faf6ee]/95 backdrop-blur-sm py-1.5 px-2 text-center shadow-md border border-[#d6c5a3]">
-                <div class="clinic-name serif-title text-[11px] font-bold text-[#1e3d28] tracking-wider leading-tight">青禾中醫診所</div>
+                <div class="clinic-name serif-title text-[11px] font-bold text-[#1e3d28] tracking-wider leading-tight">宜康中醫診所</div>
                 <div class="text-[9.5px] text-[#7c1d2b] font-bold tracking-[0.18em] mt-0.5">10.0g 訂製香方</div>
               </div>
             </div>
-            <div id="orbitalNodesWrap" class="absolute inset-0 pointer-events-none"></div>
+            <div id="orbitalNodesWrap" class="absolute inset-0 z-20 pointer-events-none"></div>
           </div>
 
           <!-- 手機版：精巧動態比例本草花環主視覺 -->
           <div class="md:hidden flex flex-col items-center">
             <div class="relative w-64 h-64">
-              <svg id="mobileWreathSvg" class="absolute inset-0 w-full h-full" viewBox="0 0 280 280" aria-label="本草比例花環"></svg>
-              <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-32 h-32 rounded-full overflow-hidden border-4 border-[#faf6ee] ring-2 ring-[#c5a86f]/80 shadow-xl bg-[#2f5a36] pointer-events-none">
+              <svg id="mobileWreathSvg" class="absolute inset-0 z-10 w-full h-full" viewBox="0 0 280 280" aria-label="本草比例花環"></svg>
+              <div class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-20 w-32 h-32 rounded-full overflow-hidden border-4 border-[#faf6ee] ring-2 ring-[#c5a86f]/80 shadow-xl bg-[#2f5a36] pointer-events-none">
                 <img src="./assets/studio/centerpiece.jpg" alt="專屬草本聞香瓶" class="w-full h-full object-cover scale-125" />
                 <div class="absolute inset-x-1.5 bottom-1.5 rounded-lg bg-[#faf6ee]/95 py-0.5 px-1 text-center border border-[#d6c5a3]">
-                  <div class="clinic-name text-[9px] font-bold text-[#1e3d28] truncate">青禾中醫診所</div>
+                  <div class="clinic-name text-[9px] font-bold text-[#1e3d28] truncate">宜康中醫診所</div>
                   <div class="text-[8px] text-[#7c1d2b] font-bold tracking-wider">10.0g 香方</div>
                 </div>
               </div>
             </div>
-            <p class="text-[11px] text-[#6b5e49] mt-1 text-center">內圈色弧長度 ＝ 各味藥材真實克數佔比，點選下方藥材即可即時微調</p>
+            <p class="text-[11px] text-[#6b5e49] mt-1 text-center">內圈色弧長度 ＝ 各味藥材真實克數佔比，點選色弧或下方明細卡即可微調</p>
           </div>
 
-          <!-- 視覺圖例說明（桌面版） -->
-          <div class="hidden md:flex items-center justify-center gap-4 text-xs text-[#6b5e49] font-medium -mt-2">
-            <span>✦ 內圈色弧長度與圓章大小 ＝ 該味藥材真實克數佔比</span>
-            <span class="text-[#c5b597]">|</span>
-            <span>點擊任一花環圓章、色弧或下方明細卡即可現場微調</span>
+          <!-- 緊貼花環正下方的現場動態增減克數控制條（點花環立即看到，零落差！） -->
+          <div class="no-print relative z-20 rounded-2xl bg-[#faf6ee]/95 border border-[#d3c5aa] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+            <div class="text-xs sm:text-sm text-[#2c382f]">
+              <span class="text-[#7c1d2b] font-bold">現場微調：</span>
+              <span id="focusedHerbInfo">點選花環上任一藥材圓章、色弧或下方明細卡，即可即時增減份量（總重 10.0g 同步重算）</span>
+            </div>
+            <div id="focusedHerbControls" class="hidden flex items-center gap-2 shrink-0">
+              <button id="minusWeightBtn" type="button" class="w-9 h-9 rounded-full bg-[#e5dcc9] hover:bg-[#d7ccb5] text-[#232b24] font-bold text-lg cursor-pointer">−</button>
+              <span id="focusedWeightDisplay" class="font-mono text-sm font-bold text-[#7c1d2b] min-w-[4.8rem] text-center">1.8 g</span>
+              <button id="plusWeightBtn" type="button" class="w-9 h-9 rounded-full bg-[#7c1d2b] hover:opacity-90 text-white font-bold text-lg cursor-pointer">+</button>
+            </div>
           </div>
 
           <!-- ==================== 專屬香氣層次（前調・中調・後調） ==================== -->
@@ -494,19 +495,6 @@
               <span class="text-[11px] sm:text-xs text-[#7c6a4a] font-medium">總重精準配比 10.0 g（點擊微調）</span>
             </div>
             <div id="herbDetailGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-          </div>
-        </div>
-
-        <!-- 現場動態增減克數控制條 -->
-        <div class="no-print relative z-10 mt-4 rounded-2xl bg-[#faf6ee]/95 border border-[#d3c5aa] px-4 py-3 flex flex-wrap items-center justify-between gap-3 shadow-sm">
-          <div class="text-xs sm:text-sm text-[#2c382f]">
-            <span class="text-[#7c1d2b] font-bold">現場微調：</span>
-            <span id="focusedHerbInfo">點選花環上任一藥材圓章或下方藥材明細卡，即可即時增減份量（花環色弧與百分比同步重算！）</span>
-          </div>
-          <div id="focusedHerbControls" class="hidden flex items-center gap-2">
-            <button id="minusWeightBtn" type="button" class="w-8 h-8 rounded-full bg-[#e5dcc9] hover:bg-[#d7ccb5] text-[#232b24] font-bold text-base cursor-pointer">−</button>
-            <span id="focusedWeightDisplay" class="font-mono text-sm font-bold text-[#7c1d2b] min-w-[4.8rem] text-center">1.8 g</span>
-            <button id="plusWeightBtn" type="button" class="w-8 h-8 rounded-full bg-[#7c1d2b] hover:opacity-90 text-white font-bold text-base cursor-pointer">+</button>
           </div>
         </div>
 
@@ -551,7 +539,7 @@
             BREATHE WELL ・ LIVE WELL ・ BESPOKE TCM APOTHECARY
           </div>
           <div class="text-xs text-[#5d5444]">
-            <span class="clinic-name font-bold text-[#244e2b]">青禾中醫診所</span> ｜ 密封熟成 24–48 小時後開啟，距鼻孔 0.5–1 公分輕嗅 1–2 下（生活香氛，非藥品）
+            <span class="clinic-name font-bold text-[#244e2b]">宜康中醫診所</span> ｜ 密封熟成 24–48 小時後開啟，距鼻孔 0.5–1 公分輕嗅 1–2 下（生活香氛，非藥品）
           </div>
         </div>
       </div>
@@ -585,7 +573,7 @@
           <div class="text-sm font-semibold text-[var(--foreground)]">瓶身／外盒圓形防水貼紙（直徑 3.8 cm）</div>
           <div class="w-48 h-48 rounded-full linen-poster border-4 border-[#244e2b] shadow-xl flex flex-col items-center justify-center text-center p-4 relative">
             <div class="absolute inset-2 rounded-full border border-[#b89a64] pointer-events-none"></div>
-            <div class="clinic-name text-xs text-[#244e2b] tracking-[0.2em] font-bold">青禾中醫診所</div>
+            <div class="clinic-name text-xs text-[#244e2b] tracking-[0.2em] font-bold">宜康中醫診所</div>
             <div id="lidTitle" class="serif-title text-xl font-extrabold tracking-widest mt-1.5 text-[#7c1d2b]">醒脾化濕</div>
             <div id="lidSub" class="text-xs text-[#4f483b] mt-1">專屬 9 味草本聞香罐</div>
             <div class="w-12 h-px bg-[#b89a64] my-2.5"></div>
@@ -596,12 +584,12 @@
 
         <div class="mcq-cream-canvas border border-[#d6c9b0] rounded-2xl p-5 space-y-3 text-xs sm:text-sm max-w-md mx-auto w-full shadow-lg">
           <div class="flex items-center justify-between border-b border-[#c9b793] pb-2">
-            <span class="font-bold text-[#244e2b]"><span class="clinic-name">青禾中醫診所</span>｜五行芳香手作體驗品</span>
+            <span class="font-bold text-[#244e2b]"><span class="clinic-name">宜康中醫診所</span>｜五行芳香手作體驗品</span>
             <span class="font-mono text-xs px-2 py-0.5 rounded bg-[#e8dfc9] text-[#4b4335]">非藥品</span>
           </div>
           <div class="grid grid-cols-2 gap-y-1 text-xs text-[#26352d]">
             <div><strong>香型：</strong><span id="lblTitle">土行・醒脾化濕方</span></div>
-            <div><strong>編號：</strong><span id="lblCode" class="font-mono">QH-2612-O09</span></div>
+            <div><strong>編號：</strong><span id="lblCode" class="font-mono">YK-2612-O09</span></div>
             <div><strong>製作日：</strong>2026/12/17</div>
             <div><strong>建議使用期：</strong>3–6 個月</div>
           </div>
@@ -621,7 +609,7 @@
             <div id="labelQrBox" class="w-[82px] h-[82px] rounded-xl bg-white p-1.5 border border-[#d6c9b0] shadow-sm flex items-center justify-center shrink-0"></div>
             <div class="min-w-0 flex-1 space-y-0.5">
               <div class="serif-title text-xs font-extrabold text-[#1e3d28]">香氣變淡了？掃碼回診所續香</div>
-              <div class="text-[11px] text-[#5d5444] leading-snug">加入 <span class="clinic-name font-bold text-[#244e2b]">青禾中醫診所</span> 官方 LINE，憑方籤編號預約補香或體質調理諮詢。</div>
+              <div class="text-[11px] text-[#5d5444] leading-snug">加入 <span class="clinic-name font-bold text-[#244e2b]">宜康中醫診所</span> 官方 LINE，憑方籤編號預約補香或體質調理諮詢。</div>
               <div id="labelQrUrlText" class="text-[10px] font-mono text-[#8a7a5c] truncate pt-0.5"></div>
             </div>
           </div>
@@ -2358,17 +2346,8 @@
         `;
       });
 
-      const svgEl = document.getElementById("orbitalSvg");
-      svgEl.innerHTML = svgParts;
-      svgEl.querySelectorAll("[data-focus-herb]").forEach(el => {
-        el.addEventListener("click", () => { focusedHerbId = el.dataset.focusHerb; renderPoster(); });
-      });
-
-      const wrap = document.getElementById("orbitalNodesWrap");
-      wrap.innerHTML = nodesHtml;
-      wrap.querySelectorAll("[data-focus-herb]").forEach(b => {
-        b.addEventListener("click", () => { focusedHerbId = b.dataset.focusHerb; renderPoster(); });
-      });
+      document.getElementById("orbitalSvg").innerHTML = svgParts;
+      document.getElementById("orbitalNodesWrap").innerHTML = nodesHtml;
 
       // 手機版精巧動態比例花環（280×280）
       const mCx = 140, mCy = 140, mRArc = 86, mROuter = 112;
@@ -2385,15 +2364,20 @@
         const isFocused = focusedHerbId === it.herbId;
         mSvg += `
           <path d="${describeArc(mCx, mCy, mRArc, seg.startDeg, seg.endDeg)}" fill="none"
-            stroke="${it.accentColor}" stroke-width="${isFocused ? '13' : '9.5'}" stroke-linecap="round"
+            stroke="${it.accentColor}" stroke-width="${isFocused ? '14' : '10.5'}" stroke-linecap="round"
             opacity="${isFocused ? '1' : '0.88'}" class="wreath-arc" data-focus-herb="${it.herbId}" />
         `;
       });
-      const mSvgEl = document.getElementById("mobileWreathSvg");
-      mSvgEl.innerHTML = mSvg;
-      mSvgEl.querySelectorAll("[data-focus-herb]").forEach(el => {
-        el.addEventListener("click", () => { focusedHerbId = el.dataset.focusHerb; renderPoster(); });
-      });
+      document.getElementById("mobileWreathSvg").innerHTML = mSvg;
+    }
+
+    // 統一處理花環圓章／色弧／外標籤／明細卡點擊（事件委派，快速連點也 100% 靈敏！）
+    function focusHerbById(hid) {
+      if (!hid) return;
+      focusedHerbId = hid;
+      renderPoster();
+      const h = getHerb(hid);
+      if (h) showStepToast(`已選取：${h.name}（可按下方 ＋ / − 微調份量）`);
     }
 
     // 下方完整 9 味藥材明細卡片區（桌機與手機皆永久顯示，與花環雙向聯動）
@@ -2406,11 +2390,11 @@
         return `
           <button type="button" data-focus-herb="${it.herbId}"
             class="herb-detail-card ${isFocused ? 'focused' : ''} relative overflow-hidden flex items-center gap-3 p-3.5 rounded-2xl bg-[#faf6ee]/95 border border-[#d8cbb0] text-left cursor-pointer">
-            <span class="absolute left-0 top-0 bottom-0 w-1.5" style="background:${isFocused ? '#7c1d2b' : it.accentColor};"></span>
-            <div class="w-14 h-14 rounded-xl overflow-hidden border-2 border-white shadow shrink-0 ml-1">
+            <span class="absolute left-0 top-0 bottom-0 w-1.5 pointer-events-none" style="background:${isFocused ? '#7c1d2b' : it.accentColor};"></span>
+            <div class="w-14 h-14 rounded-xl overflow-hidden border-2 border-white shadow shrink-0 ml-1 pointer-events-none">
               <img src="${it.macroImg}" onerror="this.src='./assets/studio/earth.jpg'" alt="${it.name}" class="w-full h-full object-cover" />
             </div>
-            <div class="min-w-0 flex-1">
+            <div class="min-w-0 flex-1 pointer-events-none">
               <div class="flex items-center justify-between gap-1">
                 <span class="serif-title text-sm sm:text-base font-extrabold text-[#1e2d22] truncate">${it.name}</span>
                 <span class="font-mono text-sm font-black text-[#7c1d2b] shrink-0">${it.gramsStr}g <span class="text-xs text-[#3b6642]">(${it.percent}%)</span></span>
@@ -2429,9 +2413,6 @@
           </button>
         `;
       }).join("");
-      grid.querySelectorAll("[data-focus-herb]").forEach(b => {
-        b.addEventListener("click", () => { focusedHerbId = b.dataset.focusHerb; renderPoster(); });
-      });
     }
 
     // ==================== 專屬香氣層次（前調・中調・後調） ====================
@@ -2555,10 +2536,10 @@
         const { primaryEl, items, baseText } = computeDynamicRecipe();
         const primary = ELEMENTS[primaryEl];
         const birthInfo = BIRTH_ACCENT[profile.birth];
-        const clinic = document.getElementById("clinicInput").value.trim() || "青禾中醫診所";
+        const clinic = document.getElementById("clinicInput").value.trim() || "宜康中醫診所";
         const guest = profile.guest || "貴賓";
         const mainTitle = profile.gentle ? "溫和版・純花草無樟腦香方" : primary.label;
-        const codeStr = `NO. QH-2612-${profile.blood === "unknown" ? "X" : profile.blood}0${items.length}`;
+        const codeStr = `NO. YK-2612-${profile.blood === "unknown" ? "X" : profile.blood}0${items.length}`;
         const traitsStr = `${birthInfo.label} ・ ${profile.blood === "unknown" ? "未填血型" : profile.blood + "型"} ・ ${profile.mbti === "skip" ? "經典純粹版" : profile.mbti}`;
 
         const W = 1080, H = 1920;
@@ -2819,7 +2800,7 @@
       const bloodInfo = BLOOD_ACCENT[profile.blood];
 
       const mainTitle = profile.gentle ? "溫和版・純花草無樟腦香方" : primary.label;
-      const codeStr = `QH-2612-${profile.blood === "unknown" ? "X" : profile.blood}0${items.length}`;
+      const codeStr = `YK-2612-${profile.blood === "unknown" ? "X" : profile.blood}0${items.length}`;
 
       document.getElementById("posterTitle").textContent = mainTitle;
       document.getElementById("posterCode").textContent = `NO. ${codeStr}`;
@@ -3016,13 +2997,17 @@
     document.getElementById("toggleCustomizeBtn").addEventListener("click", () => document.getElementById("customPickerPanel").classList.toggle("hidden"));
     document.getElementById("resetAutoBtn").addEventListener("click", () => { customHerbs = null; manualTweaks = {}; focusedHerbId = null; renderPoster(); });
     document.getElementById("rerollQuizBtn").addEventListener("click", () => advanceWithTransition("正在為您重抽全新 10 題…", () => { restartRandomQuiz(1); showStepToast("已換上全新 10 題 · 第 1 / 10 題"); }));
+    ["orbitalNodesWrap", "orbitalSvg", "mobileWreathSvg", "herbDetailGrid"].forEach(id => {
+      const container = document.getElementById(id);
+      if (!container) return;
+      container.addEventListener("click", e => {
+        const target = e.target.closest("[data-focus-herb]");
+        if (target) focusHerbById(target.dataset.focusHerb);
+      });
+    });
+
     document.getElementById("resetAllBtn").addEventListener("click", resetToOrigin);
     document.getElementById("backToMcqBtn").addEventListener("click", resetToOrigin);
-    document.getElementById("elderToggle").addEventListener("click", () => {
-      const isElder = document.body.classList.toggle("elder-mode");
-      document.getElementById("elderToggle").classList.toggle("active-pill", isElder);
-      showStepToast(isElder ? "已切換為長輩大字模式" : "已切回標準舒適字體");
-    });
 
     currentStep = 0;
     renderStage();
