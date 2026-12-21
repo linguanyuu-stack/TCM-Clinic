@@ -1,0 +1,646 @@
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name="robots" content="noindex,nofollow,noarchive"><meta name=viewport content="width=device-width,initial-scale=1"><title>宜康中醫診所｜沿著小路</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#fcf7e9;color:#174736;height:1150vh;font:16px Georgia,serif}main{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center}header,footer{display:flex;align-items:center;justify-content:space-between;padding:0 5vw;flex:1;max-height:18vh}b{letter-spacing:.12em;font-size:clamp(16px,1.6vw,28px)}small{letter-spacing:.18em;font:12px Georgia}section{position:relative;width:min(100%,131vh);aspect-ratio:16/9;margin:auto auto;flex:none}article,img{position:absolute;inset:0;width:100%;height:100%}article{overflow:hidden}aside{position:absolute;top:31%;left:8%;font-size:1.4em;letter-spacing:.09em}section{font-size:min(1vw,1.31vh)}h1{font-size:2.5em;line-height:1.45;font-weight:500;margin:.38em 0}article:first-child aside{color:#fff9da}article:nth-child(5) aside{top:9%;text-align:center;left:0;width:100%}button{color:inherit;border:1px solid #17473660;background:none;border-radius:50px;padding:10px 16px;cursor:pointer}button:hover{background:#174736;color:ivory}nav{display:flex}nav button{border:none;padding:14px 3px}nav button:before{content:'';display:block;height:3px;width:4vw;background:#94a58d}nav button.active:before{background:#c97234}#caption{min-width:11em}#mobile{display:none}
+@media(max-aspect-ratio:1/1){aside,small{display:none}#mobile{display:block;padding:6vw 6vw 0;font-size:15px;min-height:180px}h1{font-size:29px}footer{flex-wrap:wrap;gap:6px;font-size:13px}nav{order:3;width:100%}nav button{flex:1}nav button:before{width:100%}button{padding:9px 12px}section{margin:3vh auto}header,footer{max-height:110px}}
+ 
+.world,.world svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+@keyframes breeze{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(5deg)}}
+@keyframes rise{0%{opacity:0;transform:translate(0,0)}30%{opacity:.75}100%{opacity:0;transform:translate(13px,-77px)}}
+@keyframes tail{0%,44%,100%{transform:rotate(0)}57%{transform:rotate(28deg)}68%{transform:rotate(11deg)}78%{transform:rotate(24deg)}}
+@keyframes rail{from{transform:translateX(-830px)}to{transform:translateX(340px)}}
+@keyframes petal{0%{opacity:0;transform:translate(0,0) rotate(0)}15%,75%{opacity:.86}45%{transform:translate(66px,90px) rotate(170deg)}100%{opacity:0;transform:translate(85px,220px) rotate(330deg)}}
+@keyframes flight{0%{opacity:0;transform:translate(-90px,25px)}20%,72%{opacity:.85}100%{opacity:0;transform:translate(190px,-65px)}}
+.world svg *{transform-origin:0 0}
+.world .moving{animation-play-state:paused!important}
+article.live .world .moving{animation-play-state:running!important}
+@media(prefers-reduced-motion:reduce){.world .moving:not(.train),.live .wag,.live .ribbon{animation:none!important}}
+@media(max-width:510px){header button{font-size:11px;padding:8px 6px}header b{font-size:14px;letter-spacing:0}}article:nth-child(5) aside{left:8%;top:31%;width:auto;text-align:left}
+article:nth-child(2) aside,article:nth-child(3) aside{display:block;top:10%;left:10%;width:80%;text-align:center}
+article:nth-child(3) aside{left:6%;width:66%;top:18%}
+.duo,.week{display:flex;justify-content:center;gap:2em;margin:1.6em auto}
+.doc{width:39%;padding:0;border:0;border-radius:50% 50% 1em 1em;background:linear-gradient(transparent,#fffae2cc);font:inherit;overflow:hidden;color:#143d30}
+.doc:hover{background:#fff9e576;color:#143d30}
+.doc img{display:block;position:static;width:100%;height:18em;object-fit:contain;object-position:center bottom;transition:transform .45s;transform-origin:bottom}
+.doc:hover img,.doc:focus img{transform:scale(1.09)}
+.doc strong{display:block;font-size:1.45em;background:#fff9e5;padding:.55em 0;position:relative}
+.week{gap:.55em}.week div{border:1px solid #be905a;border-radius:.55em;padding:.75em .48em;background:repeating-linear-gradient(3deg,#fff1cf22 0 3px,#bf854a14 4px 5px),#ffdfaa;box-shadow:0 .25em #aa713d;color:#573816;line-height:2.5}
+.week strong{display:block;border-bottom:1px solid #b88e55}
+dialog{width:min(92vw,480px);border:0;background:#fff9e9;color:#184332;border-radius:20px;padding:28px;line-height:1.75}dialog::backdrop{background:#09291fb0}a{color:inherit}
+#climate{position:relative;font:14px sans-serif}#climate select{color:inherit;background:transparent;border:0;font:inherit}
+header{padding:0 3vw;gap:6px;flex-wrap:wrap}header button{padding:8px 11px}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+article aside{z-index:2}#mobile{font-size:14px}
+@media(max-width:950px){header small{display:none}header button,#climate{font-size:12px;padding:5px}}
+@media(max-aspect-ratio:1/1){article:nth-child(n) aside{display:none}#mobile:has(.duo),#mobile:has(.week){font-size:clamp(10px,2.9vw,15px);padding:0 3vw;text-align:center}#mobile .doc img{height:min(14vh,27vw)}#mobile .doc strong{font-size:1.12em}#mobile .week{gap:.28em}#mobile .week div{padding:.2em .32em;line-height:2.1}#mobile .duo,#mobile .week{margin:.7em auto}header{max-height:14svh;align-content:center}section{margin:1vh auto}footer{max-height:12svh}#mobile{min-height:0;padding-top:1vh}#mobile h1{margin:.2em 0;font-size:24px}main{overflow-y:auto;justify-content:safe center}#climate{order:4;width:100%;text-align:center}}
+@media(max-width:620px){header{justify-content:center}header b{width:100%;text-align:center}header button{padding:5px 7px}#mobile .week{letter-spacing:0}#mobile .week div{white-space:nowrap}} .mark{width:1.65em;vertical-align:middle;margin-right:.4em}
+header b{font:700 clamp(19px,2.15vw,38px) sans-serif;letter-spacing:.045em;color:#153b78}
+header small{display:none}
+.hero{color:#fff9df;text-shadow:0 2px 9px #073e31}
+.hero small{font-size:1.1em;letter-spacing:.3em}
+.hero h1{font-size:4.1em;letter-spacing:.035em;font-weight:700;margin:.05em 0}
+.hero p{font-size:1.45em}
+article:nth-child(2) aside{display:block;left:3%;top:6%;width:94%;opacity:1}
+.team{font:1.1em/1.5 sans-serif;color:#163f39;letter-spacing:0}
+.team h2{font:600 1.8em serif;letter-spacing:.17em;margin:0 0 .7em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1.5em}
+.bio{display:grid;grid-template-columns:41% 59%;align-items:end;background:linear-gradient(#fffdf1a6,#fff9e9ee);border-radius:6em 6em 1em 1em;text-align:left;padding:1.3em .4em 0;overflow:hidden}
+.bio>div{align-self:start;position:relative;padding-bottom:.85em}
+.bio img{position:static;width:100%;height:18em;object-fit:contain;object-position:bottom;transform-origin:bottom;transition:transform .4s}
+.bio:hover img{transform:scale(1.08)}
+.bio h3{font:700 1.7em serif;margin:.15em 0;color:#103e6a}
+.bio em{font:normal .49em sans-serif}
+.bio b{display:block;font-size:.9em;color:#90411f;margin:.65em 0 .18em}
+.bio button{margin-top:.7em;font-size:.91em;padding:.36em 1em}
+.hills{background:#fff4d9}
+.tom{transform:translateX(-58px)}.snow{transform:translateX(58px)}
+.hills .roof,.hills .pool{opacity:0}
+[data-sky=rain] .roof,[data-sky=sun] .pool{opacity:1}
+[data-sky=rain] .tom,[data-sky=cold] .tom{transform:translateX(-30px)}
+[data-sky=rain] .snow,[data-sky=cold] .snow{transform:translateX(30px)}
+[data-sky=cold] .pair{transform:scale(1.1,.88)}
+[data-sky=sun] .pair{transform:scale(1.2,.68)}
+[data-sky=wind] .pair{transform:skewX(-14deg) scaleY(.82)}
+.hills g{transition:transform 1s,opacity .6s}
+@keyframes nap{50%{transform:translateY(-2px)}}
+.live .hills .pair>g>g>path:first-child{animation:nap 3s infinite}
+@media(max-aspect-ratio:1/1){
+.hero{color:#164337;text-shadow:none}.hero small{display:block;font-size:12px}.hero h1{font-size:9vw}.hero p{font-size:1.1em}
+body[data-page="1"] #mobile{display:none}
+section{font-size:1vw;transition:height .38s;height:56.25vw}
+body[data-page="1"] section{height:min(68svh,138vw)}
+article:nth-child(2) aside{top:3%;left:2%;width:96%}
+.team{font-size:min(3.05vw,1.49svh);line-height:1.37}
+.team h2{font-size:1.55em}
+.two{gap:.6em}.bio{display:block;text-align:center;padding:.5em .3em 0;border-radius:6em 6em 1em 1em}
+.bio img{height:min(34vw,17svh);display:block}.bio h3{font-size:1.48em}
+.bio b{margin:.45em 0 0}
+body[data-page="1"] article:not(:nth-child(2)) .world img{object-fit:cover}
+header b{font-size:19px}
+}
+@media(max-aspect-ratio:1/1){#mobile .hero h1{font-size:9.6vw}}[data-sky=rain] .hills circle,[data-sky=night] .hills circle{opacity:0} .hills .wrap{display:none}[data-sky=cold] .hills .wrap{display:block}article:nth-child(2) .world{background:#fff0cd}
+.panorama{position:absolute;inset:0}.panorama .hills{background:transparent}
+.ribbon{opacity:0} [data-sky=wind] .ribbon{opacity:1}
+.live .ribbon{transform-origin:1020px 780px;animation:breeze 1.3s ease-in-out infinite}
+.team .bio{border-radius:2em;background:linear-gradient(110deg,#fffcf1a6,#fffaf082)}
+footer a{font:11px sans-serif;text-decoration:none}
+@media(max-aspect-ratio:1/1){
+.panorama{inset:auto 0 0;height:auto;aspect-ratio:1672/941;mask-image:linear-gradient(transparent,#000 50%)}
+footer a{font-size:10px;order:4;width:100%;text-align:center}
+footer{gap:0;max-height:14svh}
+}
+article:nth-child(3) aside{display:block;top:15%;left:3%;width:73%;font:600 1.68em/1.4 sans-serif;letter-spacing:0;color:#4d2c17}
+aside h2{margin:0;font:700 1.65em serif;letter-spacing:.15em}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:.48em;margin:1em auto}
+.week div{font-size:1.12em;line-height:2.08;padding:.5em 0}
+.week small{display:block;font:600 .72em Georgia;letter-spacing:.07em;margin:.25em 0 .7em}
+.week strong{line-height:1.2}.week span{display:block;white-space:nowrap}
+.n0{color:#103f7c}.n1{color:#992e19}.n2{color:#6d5b45}
+.hours{display:flex;justify-content:space-around;font-size:.97em}
+.nt{font-size:.8em;margin-top:.6em}
+@media(max-aspect-ratio:1/1){
+ body[data-page="2"] #mobile{display:none}
+ body[data-page="2"] section{height:min(66svh,118vw)}
+ article:nth-child(3) aside{top:16%;left:2%;width:96%;font-size:min(3.25vw,1.85svh)}
+ article:nth-child(3) .world img{object-fit:cover;object-position:27% center}
+ article:nth-child(3) .world svg{display:none}
+ .week{gap:.24em;margin:1.35em 0}.week div{font-size:1em;line-height:2.7}
+ .hours{font-size:.91em;gap:.2em}.hours span{max-width:8em}.nt{font-size:.86em}
+}
+@keyframes relax{0%,100%{transform:rotate(0)}50%{transform:rotate(33deg)}}
+@keyframes flick{0%,80%,100%{transform:rotate(6deg)}90%{transform:rotate(48deg)}}
+@keyframes gustTail{from{transform:rotate(-9deg)}to{transform:rotate(21deg)}}
+[data-sky=sun] .live .wag{animation:relax 3.8s infinite ease-in-out}
+[data-sky=rain] .live .wag{animation:flick 2.3s infinite ease-in-out}
+[data-sky=wind] .live .wag{animation:gustTail .8s alternate infinite ease-in-out}
+[data-sky=cold] .wag{display:none}
+article:nth-child(n+5) aside{top:24%;font-size:1.55em;letter-spacing:.045em;color:#113c33}
+article:nth-child(n+5) aside h1{font-size:2em}
+.actions{display:flex;gap:.7em;margin-top:1.55em}
+.actions button,.route{display:inline-block;font:600 1em/1.5 serif;letter-spacing:.04em;text-decoration:none;padding:.6em 1.05em;background:#fff8e3;color:#174736;border:1px solid #886a4160;border-radius:2em;box-shadow:0 .18em .3em #54321c25}
+.route,.actions :is(button,a):hover{background:#174736;color:#fff9e8}
+.phone{display:inline-block;font:bold 1.3em Georgia;margin-top:.5em;text-underline-offset:.18em}
+article:nth-child(5) aside{top:18%;left:7%}
+article:nth-child(5) .actions,body[data-page="4"] #mobile .actions{display:grid;grid-template-columns:repeat(2,1fr);gap:1em}
+article:nth-child(5) .actions button,body[data-page="4"] #mobile .actions button{background:repeating-linear-gradient(2deg,#ffedc3aa 0 2px,#fff0cc55 3px 4px),#edbe76;color:#54311a;border:1px solid #aa773d;box-shadow:0 .2em #a2672e;border-radius:.42em;transition:transform .2s}
+article:nth-child(5) .actions button:hover{transform:translateY(-.2em)}
+dialog h2{margin:.2em 0 .6em}dialog p{line-height:1.9}dialog li{padding:.65em 0;border-bottom:1px solid #c8b996}
+html:has(dialog[open]){overflow:hidden}
+@media(max-aspect-ratio:1/1){#mobile .actions{font-size:clamp(13px,3.6vw,16px);margin-top:1em}#mobile .actions button{padding:.6em}#mobile{line-height:1.6}body[data-page="4"] #mobile h1{font-size:21px}header button{padding:5px 6px}}
+.actions button svg{vertical-align:middle;width:1.6em;height:1.6em;margin-right:.5em}
+#garden,#reader{width:100%;height:100%;max-width:none;max-height:none;border-radius:0;margin:0;padding:0;overscroll-behavior:contain}
+#garden{--ink:#184739;--paper:#fffae9;color:var(--ink);background:var(--paper);overflow:auto}
+#garden.soup{--ink:#713619;--paper:#fff2d9}
+#garden[open]{animation:unfold .68s ease-out}
+#garden.soup[open]{animation:lift .62s ease-out}
+@keyframes unfold{from{clip-path:circle(0 at 25% 58%)}to{clip-path:circle(140% at 25% 58%)}}
+@keyframes lift{from{clip-path:ellipse(80% 0% at 50% 100%)}to{clip-path:ellipse(140% 150% at 50% 100%)}}
+#garden .bar,#reader .bar{position:sticky;top:0;z-index:4;background:var(--paper,#16372d);display:flex;align-items:center;justify-content:space-between;padding:12px 5vw;gap:6px}
+#garden button,#reader button{font:inherit;color:inherit;padding:7px 14px;border:1px solid currentColor}
+#garden button:hover{color:white;background:var(--ink)}
+.land{position:relative;isolation:isolate;padding:30px 7vw 68px;background:#f6db8c;overflow:hidden}
+.soup .land{background:#f7b27c}
+.land>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.land h2{font-size:clamp(32px,4.1vw,64px);line-height:1.3;font-weight:600;letter-spacing:.12em;margin:0}
+.land p{margin:10px 0;max-width:54%;line-height:1.65}
+#deck{margin:0 auto;max-width:1260px;padding:1.7em 5vw 5em}
+#deck .choices{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;font-size:14px}
+#deck button[aria-pressed=true]{background:var(--ink);color:white}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.soup #grid{grid-template-columns:repeat(3,1fr)}
+#garden #grid button{border:none;padding:0;background:none;color:var(--ink);text-align:left;min-width:0;border-radius:6px}
+#grid img,#reader img{position:static;display:block;width:100%;height:auto}
+#grid img{aspect-ratio:2/3;object-fit:contain;background:#f3ead4;box-shadow:0 5px 14px #502e151f;border-radius:5px;transition:transform .3s}
+#grid button:hover img{transform:translateY(-5px)}
+#grid strong{display:block;font-size:clamp(15px,1.35vw,22px);margin-top:10px}
+#grid span{font:14px sans-serif}
+#reader{background:#16372d;color:white;overflow:auto}
+#reader img{margin:auto;width:auto;max-width:98%;max-height:calc(100dvh - 90px);cursor:zoom-in}
+#reader img.big{width:var(--zoom);max-width:none;max-height:none;cursor:zoom-out}
+#reader .bar{left:0;font-size:14px}
+#atlas svg{display:block;width:100%;height:auto}
+#atlas a{font-size:14px;display:block;padding:6px 0}
+@media(max-width:760px){#grid,.soup #grid{grid-template-columns:1fr 1fr;gap:24px 13px}#garden .bar{font-size:13px}.land{padding:24px 5vw 46px}.land p{font-size:14px}#reader button{padding:7px 9px;white-space:nowrap}#garden .choices button{padding:5px 10px}}
+@media(prefers-reduced-motion:reduce){#garden[open],#garden.soup[open]{animation:none}}
+#garden .land{background:center/cover no-repeat url(./art15126.webp);height:clamp(220px,32vw,520px);padding:0 6vw;display:flex;flex-direction:column;justify-content:center}
+#garden.soup .land{background-image:url(./art439631.webp)}
+.land p{max-width:36%;font-size:clamp(14px,1.35vw,21px)}
+#packs{display:none}
+.soup #packs{display:block;padding:0 0 2.3em;margin-bottom:2.3em;border-bottom:1px solid #ae815983}
+#deck h2{font:600 clamp(22px,2vw,33px) serif;letter-spacing:.1em}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:2vw;text-align:center}
+#garden .trio button.cover{padding:0;border:0;background:none}
+.cover img{position:static;width:100%;height:clamp(125px,21vw,300px);object-fit:contain;filter:drop-shadow(0 6px 6px #66331d22);transition:transform .3s}
+.cover:hover img{transform:translateY(-5px)}
+#garden .trio .pick{display:block;margin:12px auto 0;font-size:15px}
+.trio h3{margin:6px 0 0;font-size:clamp(14px,1.65vw,22px)}
+.localNow{margin-top:1.3em;display:inline-block;border-bottom:1px solid currentColor;letter-spacing:.04em;padding-bottom:.4em;font:500 1.02em sans-serif}
+.localNow:empty{display:none}
+@media(max-width:650px){#garden .land{height:44vw;min-height:174px;background-position:54% center;padding:0 4vw}.land h2{font-size:24px}.land p{font-size:12px;max-width:42%;margin-top:4px}#garden .trio .pick{padding:5px 9px;font-size:13px}.trio h3{font-size:13px}.localNow{font-size:13px;margin-top:6px}}
+header{display:grid;grid-template-columns:auto 1fr auto;gap:clamp(18px,3vw,50px);padding:0 4vw}
+header b{white-space:nowrap;letter-spacing:.07em;font-size:clamp(19px,2vw,31px)}
+header b .mark{width:1.5em}
+#climate{justify-self:start;color:#426453;font-size:13px}
+.links{display:flex;align-items:center;gap:clamp(20px,3vw,52px)}
+.links button{font:600 clamp(15px,1.32vw,21px) 'Noto Serif TC','Songti TC',serif;letter-spacing:.09em;display:flex;align-items:center;gap:.5em;border:0;border-radius:0;background:none;color:#1c443a;padding:12px 0;position:relative;white-space:nowrap}
+.links svg{width:1.32em;stroke:currentColor;fill:none;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.links button:after{content:'';position:absolute;bottom:3px;left:0;width:100%;height:4px;background:#cc6037;border-radius:70% 25% 60% 25%;transform:scaleX(0);transition:transform .27s;transform-origin:left}
+.links button:is(:hover,[aria-current=page]){color:#9f4525}
+.links button:is(:hover,[aria-current=page]):after{transform:scaleX(1)}
+@media(max-width:900px){header{grid-template-columns:auto auto;justify-content:space-between;gap:0;max-height:120px}#climate{order:0;width:auto;justify-self:end;font-size:12px;padding:0}.links{grid-column:1/-1;justify-content:space-evenly;width:100%}header b{font-size:18px;width:auto}#forecast{display:none}.links button{font-size:14px;letter-spacing:.03em;gap:.28em}.links{gap:4px}header{min-height:83px}}
+@media(max-height:520px) and (orientation:landscape){header{display:flex;min-height:48px;flex-wrap:nowrap}.links{width:auto;gap:16px}#climate{display:none}.links button{font-size:12px}header b{font-size:14px}}
+article:nth-child(3) aside{top:15%;left:4%;width:72%;font:500 1.65em serif}
+.roster{background:#fffaeaf5;color:#193f35;padding:1.15em 1.5em .9em;box-shadow:0 .45em 1.4em #66462424;outline:1px solid #bc925e88;outline-offset:-.4em}
+.roster h2{font-size:1.55em;letter-spacing:.19em;margin:0 auto .55em}
+.roster h2:before,.roster h2:after{content:"";display:inline-block;width:1.4em;vertical-align:middle;height:1px;background:#b68a53;margin:0 .65em}
+.roster table{table-layout:fixed;width:100%;border-collapse:collapse;border-block:1px solid #b5986f}
+.roster th,.roster td{padding:.55em 0;white-space:nowrap;line-height:1.45;font-weight:600;border-bottom:1px solid #c8bca580}
+.roster th:first-child{width:18%;background:#e6ebda}
+.roster thead{background:#e6ebda}
+.roster th small,.roster time{display:block;font:normal .8em/1.35 Georgia,serif;letter-spacing:.04em}
+.roster time{font:500 .83em/1.45 sans-serif;letter-spacing:0}
+.roster .n2{font-weight:400;color:#746957}
+.roster .note{font-size:.82em;margin-top:.7em;letter-spacing:.1em}
+article:nth-child(5) aside{top:19%;left:6%;width:41%;background:#fff9e9ed;padding:1.6em 1.9em;box-sizing:border-box;outline:1px solid #ac8d5e77;outline-offset:-.38em}
+article:nth-child(5) aside h1{font-size:1.68em}
+article:nth-child(5) .actions,body[data-page="4"] #mobile .actions{gap:0 1.2em;margin-top:.9em;border-top:1px solid #aa8a59}
+article:nth-child(5) .actions button,body[data-page="4"] #mobile .actions button{border:none;border-bottom:1px solid #9c885a70;background:none;box-shadow:none;border-radius:0;text-align:left;color:#173f32;font:bold 1.02em/1.5 serif;letter-spacing:.08em;padding:.86em .1em;white-space:nowrap}
+article:nth-child(5) .actions svg,#mobile button[onclick^="readTopic"] svg{stroke:#975325;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none;width:1.28em;height:1.28em}
+article:nth-child(5) .actions button:hover,body[data-page="4"] #mobile .actions button:hover{color:#9d4525;transform:translateX(3px)}
+@media(max-aspect-ratio:1/1){
+article:nth-child(3) aside{width:97%;left:1.5%;top:16%;font-size:min(3.3vw,2.1svh)}
+.roster{padding:1.15em .48em}
+.roster th,.roster td{padding:.9em 0}
+.roster time{font-size:.76em}
+.roster th:first-child{width:19%}
+body[data-page="4"] #mobile{flex:none;padding:1vh 6vw 1.6vh}
+body[data-page="4"] #mobile .actions{font-size:clamp(14px,2.2svh,18px);margin-top:.5em}
+body[data-page="4"] #mobile .actions button{padding:.62em 0}
+body[data-page="4"] section{height:min(56.25vw,calc(100svh - 39svh - 185px));min-height:85px;flex-shrink:1;aspect-ratio:auto;transition:none}
+body[data-page="4"] section .world img{object-fit:cover;object-position:50% 57%}
+body[data-page="4"] footer{flex:none;min-height:82px}
+}
+@media(max-width:450px){.roster td{writing-mode:horizontal-tb}.roster time{white-space:normal;max-width:3.6em;margin:auto;overflow-wrap:anywhere}.roster th:first-child{width:15%}.roster td{font-size:.96em}.roster time{font-size:.91em}}
+@media(max-aspect-ratio:1/1){.roster tbody th,.roster tbody td{padding:.5em 0}.roster time{white-space:normal;max-width:3.65em;margin:auto;font-size:.89em}.roster th:first-child{width:15%}.roster th,.roster td{line-height:1.22}.roster time{line-height:1.25}.roster .note{letter-spacing:0}} .homeLink{text-decoration:none;display:inline-flex;align-items:center}
+.homeLink:hover .mark{transform:rotate(-8deg)}
+.mark{transition:transform .3s}
+article:nth-child(3) aside{left:4%;top:21%;width:71%}
+.roster{background:none;outline:none;box-shadow:none;padding:0;color:#3c2d14;text-shadow:0 1px 3px #ffecad}
+.roster h2{position:absolute;left:105.5%;top:13%;width:24%;font-size:1.33em;letter-spacing:.08em;color:#5f3217}
+.roster h2:after,.roster h2:before{display:none}
+.roster table,.roster th,.roster td,.roster thead,.roster th:first-child{background:transparent;border:0}
+.roster th,.roster td{padding:.82em 0;font-weight:700}
+.roster thead th{font-size:1.09em;letter-spacing:.09em}
+.roster tr{background:linear-gradient(90deg,transparent,#82542377 8%,#82542377 92%,transparent) bottom/100% 1px no-repeat}
+.roster tbody th{color:#55320e}
+.roster .n0{color:#103c65}.roster .n1{color:#862717}.roster .n2{color:#605139;font-weight:500}
+.roster .note{text-align:left;margin:1.15em 0 0 2%}
+article:nth-child(3) .world:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 52% 55% at 34% 49%,#fff3c7b0 10%,#ffe6a14d 70%,transparent)}
+article:nth-child(5) aside{background:none;outline:none;padding:0;width:40%;top:22%;color:#fffceb;letter-spacing:.18em;text-shadow:0 1px 6px #243e20}
+article:nth-child(5) .world:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 71% 90% at 8% 48%,#0e372ecf,#203e2c85 50%,transparent 86%)}
+article:nth-child(5) aside h1{font-weight:500;letter-spacing:.065em;font-size:2.08em;margin:.5em 0 .85em}
+article:nth-child(5) aside .actions{gap:0 2.4em;border:none}
+article:nth-child(5) aside .actions button{color:#fffae4;text-shadow:inherit;border-bottom:1px solid #feeec573;font-size:1.15em;font-weight:500;padding:.97em 0;transition:transform .32s,color .32s}
+article:nth-child(5) aside .actions button svg{stroke:#ffdb85;margin-right:.72em}
+article:nth-child(5) aside .actions button:hover{color:#ffe094;transform:translateX(.45em)}
+@media(max-aspect-ratio:1/1){
+article:nth-child(3) aside{left:1%;width:98%;top:15%}
+.roster h2{position:static;width:auto;margin-bottom:.25em}
+.roster th,.roster td{padding:.49em 0}
+.roster .note{text-align:center}
+article:nth-child(3) .world:after{background:linear-gradient(transparent 10%,#fff2bcaa 27%,#ffe9ae9e 65%,transparent 90%)}
+body[data-page="4"] #mobile{display:none}
+body[data-page="4"] section{height:min(68svh,138vw);flex:none}
+article:nth-child(5) aside{display:block;left:6%;width:88%;font-size:min(3.65vw,1.85svh);top:9%}
+article:nth-child(5) aside h1{font-size:1.7em}
+article:nth-child(5) aside .actions button{font-size:1.1em;padding:.78em 0}
+article:nth-child(5) .world:after{background:linear-gradient(#123926bc 0%,#1b3928a6 49%,transparent 84%)}
+article:nth-child(5) .world img{object-fit:cover;object-position:67% 70%}
+}
+#garden{--paper:#faf6e8}
+#garden.soup{--paper:#fcf3e3}
+#garden .bar{padding:12px 6vw;box-shadow:0 1px #88663821}
+#garden .bar button,#garden .trio .pick,#choices button{border:none;border-radius:0;padding:8px 0;background:none;color:var(--ink);font:500 1em serif;letter-spacing:.07em}
+#garden .bar button:hover,#garden .pick:hover,#choices button:hover{color:#aa532a}
+#garden .bar .homeLink{font-weight:700;letter-spacing:.08em}
+#garden .land{height:clamp(260px,31vw,500px)}
+#garden .land h2{letter-spacing:.16em}
+#garden .land p{line-height:2;letter-spacing:.03em}
+#deck{padding-top:2.8em;max-width:1340px}
+#deck h2{display:flex;align-items:center;gap:1em;margin:0 0 1.25em;letter-spacing:.12em;font-weight:500}
+#deck h2:after{content:'';height:1px;background:#a98f5c65;flex:1}
+#deck h2:before{content:'壹';font-size:.6em;color:#a64521;border:1px solid;padding:.12em .3em;letter-spacing:0;transform:rotate(-5deg);border-radius:3px}
+.soup #deck #heading:before{content:'貳'}
+#deck .trio .pick{border-bottom:1px solid #aa693c;margin-top:0;font-size:15px}
+#packs{border:0}
+#grid{gap:2.5em 2vw}
+#grid img{border-radius:2px;box-shadow:0 8px 18px #53340e1a;transition:transform .4s}
+#garden.tea #grid img{border-radius:48% 48% 4px 4px / 0 0 4px 4px}
+#grid strong,.trio h3{font:600 clamp(16px,1.45vw,23px) serif;letter-spacing:.05em;margin-top:1em}
+#grid span{font-size:13px;letter-spacing:.1em;color:#835531}
+#choices{gap:1.5em}
+#deck #choices button[aria-pressed=true]{color:#9d401a;background:none;border-bottom:2px solid}
+#reader .bar button{border:none;padding:5px}
+#reader .bar b{font-size:1.1em}
+@media(max-width:650px){
+#garden .land{height:49vw;min-height:178px}
+#garden .land p{line-height:1.6;max-width:43%}
+#deck{padding-top:1.6em}
+#choices{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#choices:empty{display:none}
+.trio h3{font-size:13px;letter-spacing:0}
+#deck .trio .pick{font-size:13px}
+#grid{gap:1.6em 4vw}
+#grid strong{margin-top:.6em}
+}
+#garden::backdrop{background:transparent}#garden .land:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:5%;background:var(--paper);clip-path:polygon(0 45%,17% 85%,41% 40%,68% 77%,87% 35%,100% 70%,100% 100%,0 100%)} html{scrollbar-width:none}
+::-webkit-scrollbar{width:0}
+main{height:100vh;height:100dvh;display:grid;grid-template-rows:clamp(62px,10vh,96px) minmax(0,1fr) clamp(54px,9vh,86px);overflow:hidden;align-items:stretch;justify-content:stretch;grid-template-columns:minmax(0,1fr)}
+main header,main footer{width:100%;min-height:0;max-height:none;padding-inline:3vw}
+header{gap:1.5vw}header b{font-size:clamp(17px,1.8vw,30px)}
+.links{gap:2vw}.links button{font-size:clamp(14px,1.2vw,22px)}
+body[data-page] main section{width:100%;height:100%;max-height:none;margin:0;aspect-ratio:auto;min-height:0;transition:none;font-size:min(1vw,1.68dvh);isolation:isolate;overflow:hidden}
+body[data-page] main #mobile{display:none}
+article .world>svg{display:block}
+#fx{z-index:1}
+section>svg{z-index:3}
+article aside{z-index:2}
+article:nth-child(3) .roster h2{top:0}
+article:nth-child(3) aside{top:21%}
+article:nth-child(4) aside{top:26%;width:44%;font-size:1.58em;color:#203d2a;letter-spacing:.06em}
+article:nth-child(4) h1{font-size:2.1em;line-height:1.45}
+.story{line-height:1.85;max-width:23em;margin:0}
+article:nth-child(7) .world{overflow:hidden}
+@media(min-aspect-ratio:2/1){
+article:nth-child(2) aside{width:min(90%,178dvh);left:50%;transform:translateX(-50%)}
+article:nth-child(3) .roster h2{font-size:1.55em}
+}
+@media(max-width:1100px){header #forecast{display:none}}
+@media(max-width:900px) and (min-aspect-ratio:1001/1000){
+main{grid-template-rows:56px minmax(0,1fr) 48px}
+header{display:flex;flex-wrap:nowrap;justify-content:space-between}header #climate{display:none}
+.links{width:auto;gap:1.6vw}.links button{font-size:1.65vw;padding:8px 0}.links svg{display:none}
+header b{font-size:2vw}footer{font-size:12px}footer a{font-size:10px}
+}
+@media(max-aspect-ratio:1/1){
+main{grid-template-rows:clamp(82px,12svh,115px) minmax(0,1fr) clamp(66px,10svh,88px)}
+main header{display:grid;grid-template-columns:auto auto;align-content:center;gap:0;padding-top:4px}
+header #climate{display:block}header b{font-size:clamp(17px,3.7vw,24px)}
+header .links{display:flex;width:100%;gap:0;justify-content:space-between}
+.links button{padding:9px 0;font-size:clamp(12px,3.4vw,17px);letter-spacing:0;gap:.25em;min-height:37px}
+.links svg{width:1.05em}
+main footer{display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr 20px;align-content:center;gap:0;padding-inline:4vw;font-size:13px}
+footer #caption{min-width:0}main footer a{width:auto;text-align:right;order:4}main footer nav{order:3;width:90%}
+footer nav button{padding:8px 2px}footer div button{padding:6px 12px}
+body[data-page] main section{font-size:min(1vw,1dvh)}
+article:nth-child(2) aside{top:4%}
+.team{font-size:min(3.05vw,1.56dvh)}
+.bio img{height:min(35vw,18dvh)}
+article:nth-child(2) .panorama{height:min(56vw,42dvh)}
+article:nth-child(3) aside{top:15%;font-size:min(3.34vw,2.12dvh)}
+article:nth-child(3) .world img{object-fit:cover;object-position:38% 50%}
+article:nth-child(3) .roster h2{position:static}
+article:nth-child(5) aside{top:9%;font-size:min(3.8vw,2.1dvh)}
+article:is(:nth-child(1),:nth-child(4),:nth-child(6),:nth-child(7)) aside{display:block;top:7%;left:7%;width:88%;font-size:clamp(14px,min(3.8vw,2.1dvh),21px);line-height:1.55}
+article:is(:nth-child(4),:nth-child(6),:nth-child(7)) aside h1{font-size:1.82em;line-height:1.25;margin:.32em 0}
+article .hero{color:#fff9df;text-shadow:none}
+.hero h1{font-size:2.25em}.hero p{font-size:1.15em;margin:.55em 0}
+article .actions{margin-top:.75em}
+article:nth-child(7) .phone{margin-top:.22em}
+article:nth-child(7) h1 br{display:none}
+article:nth-child(4) .story{max-width:95%;line-height:1.65}
+article:nth-child(1){background:#10442d}
+article:nth-child(4){background:#fada44}
+article:nth-child(6){background:#f39a68}
+article:nth-child(7){background:#ffda1d}
+article:is(:nth-child(1),:nth-child(4),:nth-child(6),:nth-child(7)) .world{top:auto;bottom:0;left:auto;right:0;width:max(100%,min(155vw,100dvh));height:auto;aspect-ratio:1672/941;max-height:66%;mask-image:linear-gradient(transparent,black 19%);-webkit-mask-image:linear-gradient(transparent,black 19%)}
+article:nth-child(4) .world{right:-14%}
+article:nth-child(7) .world{mask-image:none;-webkit-mask-image:none;max-height:52%}
+article:nth-child(7) .world:after{content:'';position:absolute;inset:0;background:linear-gradient(#ffda1d,transparent 5%);pointer-events:none}
+article:nth-child(1) .world{max-height:62%}
+article:nth-child(6) .world{max-height:58%}
+}
+@media(max-width:540px){.links svg{display:none}.links button{font-size:clamp(12px,3.5vw,16px)}}
+@media(max-height:530px) and (orientation:landscape){main{grid-template-rows:44px minmax(0,1fr) 36px}main footer{display:flex;flex-wrap:nowrap}main footer nav{order:0;width:30%}main footer a{display:none}main footer button{padding:4px 10px}}
+body[data-page] main footer{height:100%;margin:0;min-height:0;box-sizing:border-box}
+</style>
+<main><header><a class="homeLink" href="./" aria-label="宜康中醫診所首頁" onclick="event.preventDefault();homePage()"><b><svg class="mark" viewBox="0 0 92 90" aria-hidden="true"><path  fill="#003aaa" d="M1 39Q1 31 9 31H31V9Q31 1 39 1H54Q62 1 62 9V24Q62 32 54 32H40Q32 32 32 40V54Q32 62 24 62H9Q1 62 1 54Z"/><path transform="rotate(180 46 45)" fill="#fa643d" d="M1 39Q1 31 9 31H31V9Q31 1 39 1H54Q62 1 62 9V24Q62 32 54 32H40Q32 32 32 40V54Q32 62 24 62H9Q1 62 1 54Z"/></svg>宜康中醫診所　<small>YIKANG</small></b></a><div id="climate"><select id="sky" aria-label="內壢天氣模式"><option value="auto">內壢</option><option value="sun">晴天</option><option value="wind">大風</option><option value="rain">雨天</option><option value="cold">寒天</option><option value="normal">原畫</option></select> <span id="forecast"></span> </div><div class="links" role="navigation" aria-label="就診資訊"><button data-i="1" onclick="go(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3v6a5 5 0 0 0 10 0V3M3 4h4m6 0h4m-7 10v3a5 5 0 0 0 10 0v-4m0 0a2 2 0 1 0 0-4 2 2 0 1 0 0 4"/></svg>醫師團隊</button><button data-i="2" onclick="go(2)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2M7 3v4m10-4v4M3 10h18M7 14h2m3 0h1m3 0h1M7 17h2m3 0h1"/></svg>門診時間</button><button data-i="4" onclick="go(4)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q6 2 2 5V20Q7 17 12 21Q17 17 22 20V5Q18 2 12 6V21"/></svg>醫師專欄</button><button data-i="5" onclick="go(5)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21L16 9M8 17C1 6 15 6 21 2Q22 21 8 17Z"/></svg>本草日常</button><button data-i="6" onclick="go(6)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13M9 9a3 3 0 1 0 6 0 3 3 0 1 0-6 0"/></svg>交通位置</button></div></header><div id=mobile></div><section><article><div class="world"><img alt="宜康中醫診所" src="./art875025.webp"><svg aria-hidden="true" viewBox="0 0 1672 941" preserveAspectRatio="none"><g transform="translate(-20 66) rotate(19)"><g transform="translate(0 0)"><g class="moving" style="animation:breeze 5.8s 0s infinite ease-in-out"><path fill="#145833" d="M0 0Q90 -62 231 57Q92 123 0 0"/><path fill="none" stroke="#aabb55" stroke-width="2" d="M0 0Q80 45 218 55M72 30l48 -15M120 43l50 28"/></g></g></g><g transform="translate(1450 -10) rotate(33)"><g transform="translate(0 0)"><g class="moving" style="animation:breeze 5.8s 0s infinite ease-in-out"><path fill="#145833" d="M0 0Q90 -62 231 57Q92 123 0 0"/><path fill="none" stroke="#aabb55" stroke-width="2" d="M0 0Q80 45 218 55M72 30l48 -15M120 43l50 28"/></g></g></g><g transform="translate(1630 -16) rotate(68)"><g transform="translate(0 0)"><g class="moving" style="animation:breeze 5.8s 0s infinite ease-in-out"><path fill="#145833" d="M0 0Q90 -62 231 57Q92 123 0 0"/><path fill="none" stroke="#aabb55" stroke-width="2" d="M0 0Q80 45 218 55M72 30l48 -15M120 43l50 28"/></g></g></g></svg></div><aside><div class="hero"><small>桃園・內壢</small><h1>宜康中醫診所</h1><div>Yikang Chinese Medicine Clinic</div><p>讓身心，回到自己的節奏。</p><div class="localNow" aria-live="polite"></div></div></aside></article><article><div class="world"><div class="panorama"><img alt="本草田園與露臺上的 YoYo 和 Dodo" src="./art1378625.png"><svg class="hills" viewBox="0 0 1672 941" preserveAspectRatio="none" aria-hidden="true">
+<g class="roof"><path d="M962 839V729H1180V839" fill="none" stroke="#88562d" stroke-width="10"/><path fill="#245544" d="M920 733Q961 728 982 689H1163Q1181 720 1225 733Z"/><path stroke="#d29b52" stroke-width="7" d="M930 734H1214"/><path stroke="#66856a" stroke-width="3" d="M997 695l-26 30m50-30l-18 30m40-30l-10 30m38-30v30m27-30l10 30m13-30l17 30m6-30l25 30"/></g>
+<g transform="translate(1015 838)"><g class="wag"><path stroke="#e8861b" stroke-linecap="round" fill="none" stroke-width="10" d="M4 0Q-26 7 -39 -7Q-46 -16 -40 -22"/><path stroke="#ac581f" stroke-width="7" d="M-11 -3v8M-28 -5l-3 7"/></g></g><g class="wrap"><path fill="#b95133" d="M1014 786Q1072 774 1131 786L1150 842Q1075 856 994 843Z"/><path stroke="#ffdd8c" stroke-width="5" fill="none" d="M1012 796Q1072 785 1134 796M1001 832Q1074 843 1143 831"/></g>
+<ellipse class="pool" cx="1077" cy="841" rx="153" ry="27" fill="#ffdc673b"/>
+<g class="ribbon" fill="none" stroke="#a44b2b" stroke-width="8"><path d="M1019 780Q1042 789 1067 780Q1110 751 1164 775"/></g>
+</svg></div></div><aside><div class="team"><h2>宜康醫師團隊</h2><div class="two"><div class="bio"><img src="./art4297484.png" alt="林冠宇醫師"><div><h3>林冠宇 <em>院長</em></h3><b>學歷</b><div>中國醫藥大學中醫學系</div><b>經歷</b><div>裕康中醫診所　主治醫師<br>中國醫藥大學　醫師<br>部立桃園醫院　中醫師</div><button onclick="profile(0)">看專長 ↗</button></div></div><div class="bio"><img src="./art4592163.png" alt="林彥辰醫師"><div><h3>林彥辰 <em>主治醫師</em></h3><b>學歷</b><div>中國醫藥大學中醫學系 學士<br>雙主修醫學系 學士</div><b>經歷</b><div>臺北市立聯合醫院忠孝院區<br>中醫部<br>中國醫藥大學附設醫院 西醫部</div><button onclick="profile(1)">看專長 ↗</button></div></div></div></div></aside></article><article><div class="world"><img alt="門診資訊" src="./art4867083.webp"><svg aria-hidden="true" viewBox="0 0 1672 941" preserveAspectRatio="none"><g transform="translate(1270 538)"><g class="moving" style="animation:petal 6.0s -0.0s infinite ease-in-out"><path fill="#fff4c8" d="M0 0Q-4 -10 9 -8Q12 0 0 0"/></g></g><g transform="translate(1311 555)"><g class="moving" style="animation:petal 6.7s -2.4s infinite ease-in-out"><path fill="#fff4c8" d="M0 0Q-4 -10 9 -8Q12 0 0 0"/></g></g><g transform="translate(1352 538)"><g class="moving" style="animation:petal 7.4s -4.8s infinite ease-in-out"><path fill="#fff4c8" d="M0 0Q-4 -10 9 -8Q12 0 0 0"/></g></g><g transform="translate(1393 555)"><g class="moving" style="animation:petal 8.1s -7.199999999999999s infinite ease-in-out"><path fill="#fff4c8" d="M0 0Q-4 -10 9 -8Q12 0 0 0"/></g></g><g transform="translate(1434 538)"><g class="moving" style="animation:petal 8.8s -9.6s infinite ease-in-out"><path fill="#fff4c8" d="M0 0Q-4 -10 9 -8Q12 0 0 0"/></g></g></svg></div><aside><div class="roster"><h2>門診時間</h2><table aria-label="每週門診時間"><thead><tr><th scope="col">時段</th><th scope="col">週一<small>Mon</small></th><th scope="col">週二<small>Tue</small></th><th scope="col">週三<small>Wed</small></th><th scope="col">週四<small>Thu</small></th><th scope="col">週五<small>Fri</small></th><th scope="col">週六<small>Sat</small></th><th scope="col">週日<small>Sun</small></th></tr></thead><tbody><tr><th scope="row">早診<time>08:00–<wbr>12:00</time></th><td class="n0">林冠宇</td><td class="n1">林彥辰</td><td class="n0">林冠宇</td><td class="n0">林冠宇</td><td class="n1">林彥辰</td><td class="n1">林彥辰</td><td class="n2">休診</td></tr><tr><th scope="row">午診<time>14:00–<wbr>18:00</time></th><td class="n0">林冠宇</td><td class="n1">林彥辰</td><td class="n0">林冠宇</td><td class="n1">林彥辰</td><td class="n0">林冠宇</td><td class="n1">林彥辰</td><td class="n2">休診</td></tr><tr><th scope="row">晚診<time>18:30–<wbr>21:30</time></th><td class="n0">林冠宇</td><td class="n1">林彥辰</td><td class="n0">林冠宇</td><td class="n1">林彥辰</td><td class="n0">林冠宇</td><td class="n2">休診</td><td class="n2">休診</td></tr></tbody></table><div class="note">臨時異動請以診所公告為準</div></div></aside></article><article><div class="world"><img alt="中草藥故事・黃金田園" src="./art5218221.webp"><svg aria-hidden="true" viewBox="0 0 1672 941" preserveAspectRatio="none"><g transform="translate(932 339)"><g class="moving" style="animation:petal 6.0s -0.0s infinite ease-in-out"><path fill="#fff4c8" d="M0 0Q-4 -10 9 -8Q12 0 0 0"/></g></g><g transform="translate(973 356)"><g class="moving" style="animation:petal 6.7s -2.4s infinite ease-in-out"><path fill="#fff4c8" d="M0 0Q-4 -10 9 -8Q12 0 0 0"/></g></g><g transform="translate(1014 339)"><g class="moving" style="animation:petal 7.4s -4.8s infinite ease-in-out"><path fill="#fff4c8" d="M0 0Q-4 -10 9 -8Q12 0 0 0"/></g></g><g transform="translate(1055 356)"><g class="moving" style="animation:petal 8.1s -7.199999999999999s infinite ease-in-out"><path fill="#fff4c8" d="M0 0Q-4 -10 9 -8Q12 0 0 0"/></g></g><g transform="translate(1096 339)"><g class="moving" style="animation:petal 8.8s -9.6s infinite ease-in-out"><path fill="#fff4c8" d="M0 0Q-4 -10 9 -8Q12 0 0 0"/></g></g></svg></div><aside>中草藥故事<h1>一味藥，<br>一段故事。</h1><p class="story">從田間到藥櫃，沿著每一味藥材的來路，認識它的用途，也學著從色澤、紋理與氣味辨別真偽。</p></aside></article><article><div class="world"><img alt="醫師專欄" src="./art5772540.webp"><svg aria-hidden="true" viewBox="0 0 1672 941" preserveAspectRatio="none"><g transform="translate(986 145)"><g class="moving" style="animation:flight 12s -2s infinite ease-in-out"><path stroke="#264531" fill="none" stroke-width="3" d="M0 0q9 -3 15 6q4 -10 16 -12M-41 26q8 -3 13 5q5 -8 13 -9"/></g></g></svg></div><aside>醫師專欄<h1>從日常的疑問出發</h1><div class="actions"><button onclick="readTopic(0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 22V10Q2 9 3 2Q12 2 11 10M11 16Q13 5 22 6Q21 16 11 16"/></svg>內科調理</button><button onclick="readTopic(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L19 5M14 4L20 10M17 1L23 7M3 14Q6 10 10 9M10 21Q15 18 15 14"/></svg>針灸傷科</button><button onclick="readTopic(2)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3V21M4 6H20M6 6L2 15Q6 20 10 15L6 6M18 6L14 15Q18 20 22 15L18 6M8 21H16"/></svg>體重管理</button><button onclick="readTopic(3)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20Q3 11 12 3Q21 11 12 20M12 20Q2 20 2 9L7 11M12 20Q22 20 22 9L17 11"/></svg>婦科調理</button><button onclick="readTopic(4)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 4Q11 14 19 14Q11 14 10 23Q9 14 1 14Q9 14 10 4M19 1V9M15 5H23"/></svg>美顏針灸</button><button onclick="readTopic(5)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11H21Q19 21 12 21T3 11M14 11L20 3Q23 1 22 5L18 11M7 8L4 5M10 7V3"/></svg>特色醫療</button></div></aside></article><article><div class="world"><img alt="本草日常" src="./art6436217.webp"><svg aria-hidden="true" viewBox="0 0 1672 941" preserveAspectRatio="none"><g transform="translate(1354 746)"><g class="moving" style="animation:rise 3.4s -0.0s infinite ease-in-out"><path stroke="#fff5dc" stroke-width="4" stroke-linecap="round" fill="none" d="M0 -4C-22 -30 24 -35 0 -68"/></g></g><g transform="translate(1365 746)"><g class="moving" style="animation:rise 3.6999999999999997s -1.1s infinite ease-in-out"><path stroke="#fff5dc" stroke-width="4" stroke-linecap="round" fill="none" d="M0 -4C-22 -30 24 -35 0 -68"/></g></g><g transform="translate(1376 746)"><g class="moving" style="animation:rise 4.0s -2.2s infinite ease-in-out"><path stroke="#fff5dc" stroke-width="4" stroke-linecap="round" fill="none" d="M0 -4C-22 -30 24 -35 0 -68"/></g></g></svg></div><aside>本草日常<h1>一杯茶的時間</h1>從藥櫃到餐桌，認識身邊的本草。<div class="actions"><button onclick="shelf(0)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10H19Q19 21 11 21Q3 21 3 10M19 11Q26 10 22 15L18 16M8 7Q5 5 8 2M14 7Q11 5 14 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></svg> 本草茶飲</button><button onclick="shelf(1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11H20V18Q20 21 17 21H7Q4 21 4 18ZM1 13H4M20 13H23M3 9Q12 5 21 9M10 6H14M8 4L7 2M16 4L15 2" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></svg> 日常藥膳</button></div></aside></article><article><div class="world"><img alt="交通聯絡" src="./art6849239.webp"><svg aria-hidden="true" viewBox="0 0 1672 941" preserveAspectRatio="none"><path fill="#9da637" d="M1341 84L1341 54Q1440 27 1511 46T1602 39V84Z"/><path fill="#647933" d="M1340 82H1603V88H1340Z"/><path stroke="#43552a" stroke-width="3" d="M952 87H1672"/><clipPath id="railway"><path d="M803 50H1672V87H1198Q1145 68 1090 82L1065 87H952Z"/></clipPath><g clip-path="url(#railway)"><g transform="translate(1345 57)"><g class="moving train" style="animation:rail 20s -5s infinite linear"><path fill="#fff0ba" d="M0 22L8 0H124V26H0Z"/><path fill="#d58126" d="M1 17H124V22H0Z"/><path fill="#263f30" d="M10 5H19V15H6Z M14 26h27v4H14ZM90 26h27v4H90Z"/><rect x="22" y="6" width="9" height="9" rx="1" fill="#415532"/><rect x="33" y="6" width="9" height="9" rx="1" fill="#415532"/><rect x="44" y="6" width="9" height="9" rx="1" fill="#415532"/><rect x="55" y="6" width="9" height="9" rx="1" fill="#415532"/><rect x="66" y="6" width="9" height="9" rx="1" fill="#415532"/><rect x="77" y="6" width="9" height="9" rx="1" fill="#415532"/><rect x="88" y="6" width="9" height="9" rx="1" fill="#415532"/><rect x="99" y="6" width="9" height="9" rx="1" fill="#415532"/><rect x="110" y="6" width="9" height="9" rx="1" fill="#415532"/><g transform="translate(252 0) scale(-1 1)"><path fill="#fff0ba" d="M0 22L8 0H124V26H0Z"/><path fill="#d58126" d="M1 17H124V22H0Z"/><path fill="#263f30" d="M10 5H19V15H6Z M14 26h27v4H14ZM90 26h27v4H90Z"/><rect x="22" y="6" width="9" height="9" rx="1" fill="#415532"/><rect x="33" y="6" width="9" height="9" rx="1" fill="#415532"/><rect x="44" y="6" width="9" height="9" rx="1" fill="#415532"/><rect x="55" y="6" width="9" height="9" rx="1" fill="#415532"/><rect x="66" y="6" width="9" height="9" rx="1" fill="#415532"/><rect x="77" y="6" width="9" height="9" rx="1" fill="#415532"/><rect x="88" y="6" width="9" height="9" rx="1" fill="#415532"/><rect x="99" y="6" width="9" height="9" rx="1" fill="#415532"/><rect x="110" y="6" width="9" height="9" rx="1" fill="#415532"/></g></g></g></g></svg></div><aside>交通聯絡<h1>沿著小路，<br>我們到家了。</h1>桃園市中壢區忠孝里忠孝路164號<br><a href="tel:+88634615129" class="phone">03 461 5129</a><div class="actions"><button onclick="localMap()">看周邊地圖</button><a class="route" href="https://www.google.com/maps/dir/?api=1&amp;destination=桃園市中壢區忠孝路164號宜康中醫診所" target="_blank" rel="noopener">開啟導航 ↗</a></div></aside></article><canvas id="fx" width="1600" height="900"></canvas></section><footer><span id=caption></span><nav></nav><div><button id=prev aria-label=上一幕>←</button> <button id=next aria-label=下一幕>→</button></div><a href="https://open-meteo.com/" target="_blank" rel="noopener">氣象資料 · Open-Meteo</a></footer></main><dialog id="garden" aria-labelledby="gardenTitle"><div class="bar"><button onclick="leaveGarden(false)">← 回到一杯茶的時間</button><a class="homeLink" href="./" onclick="event.preventDefault();leaveGarden(true)">宜康中醫診所</a></div><div class="land"><h2 id="gardenTitle"></h2><p id="intro"></p></div><div id="deck"><div id="packs"><h2>藥膳包一覽</h2><div class="trio"></div></div><h2 id="heading"></h2><div class="choices" id="choices"></div><div id="grid"></div></div></dialog><dialog id="reader" aria-labelledby="posterName"><div class="bar"><button onclick="dismissView(reader)">返回</button><b id="posterName"></b><button onclick="document.getElementById('print').click()">縮放</button><button onclick="openPoster(at+1,readingPacks)">下一張</button></div><img id="print" onclick="this.classList.toggle('big')"></dialog><dialog id="info"></dialog>
+<script>
+const art=[...document.querySelectorAll('article')],names='秘境本草 醫師庭園 門診時光 中草藥故事 調養之路 本草日常 回到宜康'.split(' '),reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+let current=-1
+const unit=()=> (document.documentElement.scrollHeight-innerHeight)/10.5
+
+function position(){let n=scrollY/unit();return n<2?n/2:1+(n-2)/1.7}
+function distance(n){return unit()*(n<1?2*n:2+(n-1)*1.7)}
+function go(i){if(i===1||i===2||i===4||i===5||i===6){scrollTo(0,distance(i));draw();return}scrollTo({top:distance(Math.max(0,Math.min(6,i))),behavior:reduce?'instant':'smooth'})}
+const dots=names.map((n,i)=>{let b=document.createElement('button');b.title=n;b.setAttribute('aria-label',n);b.onclick=()=>go(i);document.querySelector('nav').append(b);return b})
+const stage=art[0].parentNode
+const foliage=document.createElementNS('http://www.w3.org/2000/svg','svg')
+foliage.setAttribute('viewBox','0 0 1600 900')
+foliage.style.cssText='position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden'
+foliage.style.display='none';stage.append(foliage)
+let veins=''
+for(let q=40;q<310;q+=32)for(let side of [-1,1])veins+='<path d="M'+q+' 0 q 42 '+side*8+' 88 '+side*110+'"/>'
+foliage.innerHTML='<defs><g id="blade"><path d="M0 0Q138 -199 394 0Q155 179 0 0"/><g fill="none" stroke="#d9df75" stroke-opacity=".55" stroke-width="1.5"><path d="M0 0H393"/><g clip-path="url(#edge)">'+veins+'</g></g></g><clipPath id="edge"><path d="M0 0Q138 -199 394 0Q155 179 0 0"/></clipPath></defs>'
+const leaves=[[880,-15,63,1.6],[1280,-40,109,1.1],[1640,270,162,1.2],[1630,810,213,1.35],[320,930,-33,1.6],[-15,470,-23,1.8],[180,-50,32,2]]
+foliage.innerHTML+=leaves.map((_,j)=>'<use href="#blade" fill="'+['#095638','#668931','#296634'][j%3]+'"/>').join('')
+const blades=[...foliage.querySelectorAll('use')]
+function ease(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v)}
+function tunnel(x){
+ if(reduce)return
+ const u=ease((x-.09)/.79),v=ease((x-.18)/.66)
+ const first=art[0].firstElementChild,field=art[1].firstElementChild
+ first.style.transformOrigin='86% 52%'
+ first.style.transform='scale('+(1+.62*u)+')'
+ field.style.transformOrigin='66% 48%'
+ field.style.transform='scale('+(1+.22*(1-u))+')'
+ const cx=86-36*v,cy=52-2*v,r=v*(.37+.63*v)
+ let ring=[]
+ for(let j=0;j<96;j++){
+ let t=j*Math.PI/48,w=r*(1+.072*Math.sin(3*t+.7)+.032*Math.sin(7*t))
+ ring.push((cx+86*w*Math.cos(t))+'% '+(cy+115*w*Math.sin(t))+'%')
+ }
+ art[1].style.clipPath=v>=1?'none':'polygon('+ring.join(',')+')'
+ art[1].style.visibility=x>=2||!v?'hidden':'visible'
+ art[0].querySelector('aside').style.opacity=1-ease((x-.07)/.24)
+ art[1].querySelector('aside').style.opacity=ease((x-.68)/.25)*(1-ease((x-1.18)/.32))
+ foliage.style.display=u>0&&u<1?'block':'none'
+ leaves.forEach(([a,b,d,s],j)=>{
+ let f=Math.pow(Math.sin(Math.PI*u),1.4+j%3*.6)
+ blades[j].setAttribute('transform','translate('+a+' '+b+') rotate('+(d+(u-.5)*48)+') scale('+s*f+')')
+ })
+ mobile.style.opacity=1-ease((x-.15)/.27)+ease((x-.58)/.28)
+}
+
+function landscape(x){
+ if(reduce)return
+ const origins=['','50% 38%','69% 52%','65% 48%','86% 16%','65% 51%','77% 44%']
+ for(let i=2;i<7;i++){
+  let a=art[i],p=ease((x-i+.86)/.72)
+  a.style.visibility=p>0&&x<i+1?'visible':'hidden'
+  a.style.clipPath='none'
+  if(p>0&&p<1){
+   
+   const pts=[]
+   if(i===2){
+    // two panels part at the centre
+    a.style.clipPath='inset(0 '+50*(1-p)+'%)'
+   }else if(i===3){
+    for(let h=0;h<=100;h++){
+     const y=100-140*p+20+Math.sin(h*.068+p*4)*18
+     pts.push(h+'% '+y+'%')
+    }
+    a.style.clipPath='polygon(0 100%,'+pts.join(',')+',100% 100%)'
+   }else if(i===4){
+    for(let h=0;h<12;h++){
+     const y=100*Math.max(0,Math.min(1,1-p*1.66+h*.06))
+     pts.push(h*100/12+'% '+y+'%',(h+1)*100/12+'% '+y+'%')
+    }
+    a.style.clipPath='polygon(0 100%,'+pts.join(',')+',100% 100%)'
+   }else if(i===5){
+    a.style.clipPath='circle('+p*118+'% at 87% 15%)'
+   }else{
+    a.style.clipPath='polygon(0 0,'+(132*p-32)+'% 0,'+132*p+'% 100%,0 100%)'
+   }
+   a.style.opacity=ease(p/.09)
+  }else a.style.opacity=1
+  a.querySelector('aside').style.opacity=ease((x-i+.34)/.24)*(1-ease((x-i-.09)/.24))
+ }
+ if(x>=1){
+  for(let i=1;i<7;i++){
+   let img=art[i].firstElementChild
+   img.style.transformOrigin=origins[i]
+   let d=ease((x-i-.08)/.8),arrive=1-ease((x-i+.85)/.79)
+   img.style.transform='scale('+(1+[0,.11,.16,.055,.06,.11,0][i]*d+.065*arrive)+')'
+  }
+  mobile.style.opacity=1-ease((Math.abs(x-Math.round(x))-.1)/.25)
+ }
+}
+
+let ambient=true
+
+
+
+document.addEventListener('visibilitychange',draw)
+function draw(){
+let x=Math.max(0,Math.min(6,position())),k=Math.round(x)
+if(k!==current){current=k;document.querySelectorAll(".links button").forEach(el=>el.setAttribute("aria-current",+el.dataset.i===k?"page":"false"));caption.textContent='0'+(k+1)+' / 07　'+names[k];mobile.innerHTML=k===1||k===2?'':art[k].querySelector('aside').innerHTML;document.body.dataset.page=k;if(k===0)setTimeout(showTemp,0);dots.forEach((b,i)=>b.classList.toggle('active',i===k));prev.disabled=!k;next.textContent=k===6?'回到開頭':'→'}
+art.forEach((a,i)=>{
+let p=reduce?Number(i<=k):Math.max(0,Math.min(1,(x-i+.78)/.56));p=p*p*(3-2*p)
+a.inert=i!==k;a.style.visibility=p===0||x>i+1?'hidden':'visible'
+a.style.clipPath=p===1?'none':i===5?'inset(0 0 '+100*(1-p)+'% 0)':i===2?'polygon(0 100%,100% 100%,100% '+(100-135*p)+'%,0 '+(135-135*p)+'%)':'circle('+p*115+'% at '+['','85% 52%','','88% 19%','75% 44%','','68% 63%'][i]+')'
+a.querySelector('aside').style.opacity=Math.max(0,1-3*Math.max(0,Math.abs(x-i)-.18))
+});tunnel(x);landscape(x);art.forEach((a,i)=>a.classList.toggle("live",ambient&&!document.hidden&&Math.abs(x-i)<.92))}
+prev.onclick=()=>go(current-1);next.onclick=()=>go((current+1)%7)
+onkeydown=e=>{if(reader.open||garden.open||info.open||e.target.tagName==="SELECT")return;if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();go(current+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1))}}
+
+
+let previousUnit=unit()
+onscroll=draw
+onresize=()=>{let nextUnit=unit();if(previousUnit>0&&nextUnit!==previousUnit)scrollTo(0,scrollY*nextUnit/previousUnit);previousUnit=nextUnit;draw()}
+window.addEventListener('pageshow',draw);draw()
+const bios=[
+['林冠宇 院長','中國醫藥大學中醫學系','裕康中醫診所 主治醫師｜中國醫藥大學 醫師｜部立桃園醫院 中醫師','久咳、胃食道逆流、過敏性鼻炎、失眠、肩頸腰背疼痛、體重管理、小針刀'],
+['林彥辰 醫師','中國醫藥大學中醫學系 學士｜雙主修醫學系 學士','臺北市立聯合醫院忠孝院區 中醫部｜中國醫藥大學附設醫院 西醫部','呼吸道與消化道疾病、月經調理、更年期不適、生長發育、過敏性疾病、肌腱關節不適']]
+function profile(i){info.removeAttribute("aria-label");
+ 
+ let [name,ed,work,care]=bios[i]
+ info.innerHTML='<button style="float:right" onclick="info.close()">關閉</button><h2>'+name+'</h2><b>學歷</b><p>'+ed+'</p><b>經歷</b><p>'+work+'</p><b>專長</b><p>'+care+'</p><button onclick="info.close();go(2)">看門診時間 →</button>'
+ info.innerHTML=info.innerHTML.replaceAll('｜','<br>')
+ info.showModal()
+}
+let climate='normal',gust=false,weatherData=null
+function classify(c){
+ if(!c||!['temperature_2m','weather_code','precipitation','wind_speed_10m','wind_gusts_10m','is_day','time'].every(k=>Number.isFinite(c[k]))||Math.abs(Date.now()/1000-c.time)>5400)return null
+ const windy=c.wind_speed_10m>=28||c.wind_gusts_10m>=45
+ return [c.precipitation>0||c.weather_code>=51?'rain':c.temperature_2m<=16?'cold':windy?'wind':!c.is_day?'night':c.weather_code<=1?'sun':'cloud',windy]
+}
+function applySky(){
+ const auto=sky.value==='auto',data=classify(weatherData)
+ climate=auto?data?.[0]||'normal':sky.value
+ gust=auto?!!data?.[1]:climate==='wind'
+ document.body.dataset.sky=climate;const label={sun:'晴',rain:'雨',wind:'風大',cloud:'多雲',night:'夜間',cold:'寒天',normal:'原畫'}[climate]
+ forecast.title=data?'內壢附近氣象模型 · 更新時間為台灣時間':'未取得近期資料，顯示原畫';forecast.textContent=auto?(data?({sun:'☀',wind:'風大',night:'☾',cloud:'☁',rain:'☂',cold:'寒天'}[climate])+' '+Math.round(weatherData.temperature_2m)+'°C '+(gust&&climate==='rain'?'、風大':'')+' '+new Date(weatherData.time*1000).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hour12:false}):'原畫'):'試看・'+label
+}
+function showTemp(){
+ const data=classify(weatherData)
+ document.querySelectorAll('.localNow').forEach(el=>el.textContent=data?'內壢　'+(weatherData.precipitation>0||weatherData.weather_code>=51?'有雨':weatherData.weather_code<2?'晴':'多雲')+'　'+weatherData.temperature_2m.toFixed(1)+' °C　·　'+new Date(weatherData.time*1000).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour:'2-digit',minute:'2-digit',hour12:false}):'')
+}
+async function refresh(){
+ try{
+ let r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=24.976&longitude=121.258&current=temperature_2m,weather_code,precipitation,wind_speed_10m,wind_gusts_10m,is_day&timeformat=unixtime&timezone=Asia%2FTaipei',{signal:AbortSignal.timeout(22000)})
+ if(!r.ok)throw Error();weatherData=(await r.json()).current
+ }catch{weatherData=null}
+ applySky();showTemp()
+}
+sky.onchange=applySky;refresh();setInterval(refresh,900000)
+const ctx=fx.getContext('2d'),tau=Math.PI*2
+let prevTime=0,clock=0
+function paint(now){
+ requestAnimationFrame(paint)
+ if(document.hidden||now-prevTime<32)return
+ if(ambient)clock+=Math.min(now-prevTime,100)/(reduce?2100:1000)
+ prevTime=now
+ let t=clock,x=position(),j=Math.floor(x),v=x-j,w=ctx
+ w.clearRect(0,0,1600,900)
+ if(climate==='sun'){
+ let g=w.createRadialGradient(1220,60,10,1220,60,720)
+ g.addColorStop(0,'#fffac5b0');g.addColorStop(1,'#fff9bc00');w.fillStyle=g;w.fillRect(0,0,1600,900)
+ for(let a=0;a<4;a++){w.save();w.translate(1220,0);w.rotate(.23+a*.27+.04*Math.sin(t*.6));w.fillStyle='#fff9cd16';w.fillRect(0,0,45+a*16,1100);w.restore()}
+ }
+ if(['rain','night','cloud'].includes(climate)){w.fillStyle={rain:'#15384e46',night:'#14235064',cloud:'#47597723'}[climate];w.fillRect(0,0,1600,900)}
+ if(climate==='rain'){
+ w.strokeStyle='#f6fcff8a';w.lineWidth=1.8;w.beginPath()
+ for(let n=0;n<(reduce?65:195);n++){let y=(n*157+t*(540+n%7*48))%980-40,a=((n*293-y*(gust?.56:.13)+2000)%2000)-180;w.moveTo(a,y);w.lineTo(a-(gust?15:3),y+24)}
+ w.stroke()
+ }
+ if(gust){
+ for(let i=0;i<22;i++){w.save();w.translate((i*311+t*(178+i%4*38))%1800-100,90+i*79%725+42*Math.sin(i+t*2));w.rotate(i+t*3);w.fillStyle=i%2?'#698329aa':'#f4de79bc';w.beginPath();w.ellipse(0,0,12,4,0,0,tau);w.fill();w.restore()}
+ }
+ if(reduce||j<1||v<.14||v>.86)return
+ let p=ease((v-.14)/.72),f=Math.sin(Math.PI*p)
+ w.save();w.globalAlpha=f
+ if(j===1){
+ for(let side of [-1,1]){
+ w.save();w.translate(800+side*p*800,0)
+ w.fillStyle='#9f5c33';w.fillRect(-14,0,28,900);w.fillStyle='#f4cf83';w.fillRect(-6,0,4,900)
+ w.beginPath();w.arc(0,470,13,0,tau);w.fill();w.restore()
+ }
+ }else if(j===2){
+ for(let i=0;i<64;i++){
+ w.save();w.translate(i*26,900*(1.2-1.4*p)+162*Math.sin(i*.11+p*4));w.rotate(.45*Math.sin(i+p*4));w.fillStyle=i%2?'#e2a32d':'#fff0a2';w.fillRect(0,-35,3,88)
+ for(let n=0;n<6;n++){w.beginPath();w.ellipse(n%2?5:-5,-40+n*6,5,10,n%2?.52:-.52,0,tau);w.fill()}
+ w.restore()
+ }
+ }else if(j===3){
+ for(let h=0;h<12;h++){
+ let y=900*(1-p*1.66+h*.06)
+ w.fillStyle='#fff4cc';w.fillRect(h*1600/12,y-7,134,14)
+ w.fillStyle='#ba8040';w.fillRect(h*1600/12,y+7,134,6)
+ }
+ }else if(j===4){
+ w.strokeStyle='#fff6c7';w.lineWidth=10;w.beginPath();w.arc(1392,135,1532*p,0,tau);w.stroke()
+ for(let i=0;i<32;i++){w.save();w.translate(1392,135);w.rotate(i*tau/32);w.fillStyle='#ffe7a3';w.fillRect(1532*p+12,0,80,5);w.restore()}
+ }else{
+ w.translate((1.32*p-.32)*1600,0);w.transform(1,0,512/900,1,0,0);w.fillStyle='#174b42';w.fillRect(-16,0,32,900);w.fillStyle='#ffda75';w.fillRect(-5,0,10,900)
+ for(let i=0;i<16;i++)w.fillRect(-26,i*60,52,6)
+ }
+ w.restore()
+
+}
+requestAnimationFrame(paint)
+function panel(title,html){
+ 
+ info.innerHTML='<button style="float:right" onclick="info.close()">關閉</button><h2>'+title+'</h2>'+html
+ info.setAttribute('aria-label',title)
+ info.showModal()
+}
+const topics=['內科調理','針灸傷科','體重管理','婦科調理','美顏針灸','特色醫療']
+const columns=topics.map(()=>[])
+function readTopic(i){
+ const list=columns[i]
+ panel(topics[i],(list.length?list.map(post=>'<details><summary>'+post.title+'</summary><p>'+post.author+'</p>'+post.body+'</details>').join(''):'<p>這個主題的醫師專欄尚未刊登。想了解看診資訊，可以先認識兩位醫師。</p>')+'<button onclick="info.close();go(1)">認識醫師 →</button>')
+}
+const garden=document.getElementById('garden'),reader=document.getElementById('reader'),grid=document.getElementById('grid')
+const labels=['養肝茶','山楂烏梅去濕茶','舒喉茶','甘露元氣茶','山藥排骨四神藥膳','烏骨雞何首烏藥膳','排骨雞肉玉竹沙參藥膳','蔬食何首烏藥膳','豬小腸四神藥膳','豬肚四神藥膳']
+const photos=["./art7187571.png", "./art7270037.png", "./art7360595.png", "./art7442873.png", "./art7531895.webp", "./art8039870.webp", "./art8566461.webp", "./art9070308.webp", "./art9629059.webp", "./art9914778.webp"]
+let selected=[],at=0
+photos.push(...["./art10211282.webp", "./art10614065.webp", "./art10983444.webp"])
+labels.push('四神湯・當歸款','何首烏・天麻款','玉竹沙參湯')
+document.querySelector('.trio').innerHTML=labels.slice(10).map((n,k)=>'<div><button class="cover" onclick="openPoster('+k+',true)"><img alt="放大'+n+'包裝" src="'+photos[k+10]+'"></button><h3>'+n+'</h3><button class="pick" onclick="pickMeal('+(k+1)+')">看煮法 ↓</button></div>').join('')
+function pickMeal(k){filterMeals(k);garden.scrollTo({top:document.getElementById('heading').offsetTop-85,behavior:reduce?'instant':'smooth'})}
+function homePage(){
+ scrollTo({top:0,behavior:'instant'});draw()
+ if(!reduce)stage.animate([{opacity:.45},{opacity:1}],{duration:420})
+}
+async function dismissView(el,home=false){
+ if(el.hasAttribute('data-busy'))return
+ el.setAttribute('data-busy','')
+ if(!reduce){
+ let clip=el===reader?'inset(10% 15% 10% 15% round 26px)':garden.classList.contains('tea')?'circle(0% at 25% 58%)':'ellipse(80% 0% at 50% 100%)'
+ let start=el===reader?'inset(0% 0% 0% 0% round 0px)':garden.classList.contains('tea')?'circle(140% at 25% 58%)':'ellipse(140% 150% at 50% 100%)'
+ const anim=el.animate([{clipPath:start,opacity:1},{clipPath:clip,opacity:el===reader?0:1}],{duration:el===reader?300:660,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'})
+ await anim.finished.catch(()=>{})
+ el.close();anim.cancel()
+ }else el.close()
+ el.removeAttribute('data-busy')
+ if(home)homePage()
+}
+function leaveGarden(home){return dismissView(garden,home)}
+for(const el of [garden,reader])el.addEventListener('cancel',e=>{e.preventDefault();dismissView(el)})
+function shelf(i){
+ document.getElementById('heading').textContent=i?'料理步驟・六種煮法':'四款茶飲'
+ 
+ garden.className=i?'soup':'tea'
+ document.getElementById('gardenTitle').textContent=i?'日常藥膳':'本草茶飲'
+ document.getElementById('intro').textContent=i?'從手上的藥膳包，找到今晚的煮法。':'從四款茶飲裡，挑一杯細看本草。'
+ document.getElementById('choices').innerHTML=i?['全部煮法','四神湯・當歸款','何首烏・天麻款','玉竹沙參湯'].map((x,k)=>'<button onclick="filterMeals('+k+')">'+x+'</button>').join(''):''
+ if(i)filterMeals(0);else tiles([0,1,2,3])
+ garden.showModal();garden.scrollTop=0
+}
+function filterMeals(k){
+ document.querySelectorAll('#choices button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k))
+ tiles([[4,8,9,5,7,6],[4,8,9],[5,7],[6]][k])
+}
+function tiles(list){
+ selected=list
+ grid.innerHTML=list.map((n,k)=>'<button onclick="openPoster('+k+')"><img alt="" src="'+photos[n]+'"><strong>'+labels[n]+'</strong><span>'+(n===7?'校稿版 · ':'')+(n<4?'查看茶飲':'查看煮法')+'</span></button>').join('')
+}
+function windowSelection(){return selected}let readingPacks=false;function openPoster(k,packs=false){readingPacks=packs;const selected=packs?[10,11,12]:windowSelection();
+ at=(k+selected.length)%selected.length
+ let n=selected[at],im=document.getElementById('print')
+ im.src=photos[n];im.alt=labels[n];im.className=''
+ im.style.setProperty('--zoom',n<4?'min(160vw,720px)':'min(240vw,1550px)')
+ document.getElementById('posterName').textContent=labels[n]+(n===7?'（校稿版）':'')
+ if(!reader.open)reader.showModal()
+ reader.scrollTo(0,0)
+}
+function localMap(){
+ panel('宜康周邊地標',`<div id="atlas"><svg viewBox="0 0 360 290" role="img" aria-label="宜康在忠孝路164號，對面是彰化銀行，全聯在152號，小北百貨在元生三街，內壢車站在中華路一段旁"><rect width="360" height="290" rx="16" fill="#ece9c9"/><path stroke="white" stroke-width="23" fill="none" d="M159 0V211M0 211H360M159 38H360M159 161H360M70 0V67"/><g fill="#264b38" text-anchor="middle" font-size="13"><text x="260" y="43">忠孝路168巷</text><text x="260" y="166">成章一街</text><text x="185" y="216">中華路一段</text><text x="159" y="95" writing-mode="tb">忠孝路</text><text x="71" y="63">元生三街</text><rect x="111" y="240" width="138" height="35" rx="17" fill="#174736"/><text x="180" y="263" fill="white" font-size="17">內壢車站</text><circle cx="186" cy="75" r="8" fill="#c94724"/><text x="263" y="81" fill="#a73219" font-weight="bold" font-size="17">宜康中醫 164</text><circle cx="186" cy="126" r="6" fill="#23569a"/><text x="261" y="131">全聯忠孝店 152</text><rect x="8" y="6" width="124" height="40" rx="10" fill="#ffdc7d"/><text x="70" y="22" font-weight="bold">小北百貨</text><text x="70" y="38">忠孝店 182</text><circle cx="132" cy="76" r="6" fill="#21465b"/><text x="74" y="81" font-size="16" font-weight="bold">彰化銀行</text><text x="74" y="100">診所正對面</text><text x="26" y="143">↑ 北</text></g></svg><small>地標示意，未按比例繪製。選擇出發點查看步行路線。</small>`+
+ ['內壢車站','小北百貨｜元生三街182號','全聯｜忠孝路152號'].map((x,j)=>'<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=walking&origin='+encodeURIComponent(['內壢車站','桃園市中壢區元生三街182號','桃園市中壢區忠孝路152號'][j])+'&destination=桃園市中壢區忠孝路164號">'+x+' → 宜康</a>').join('')+'</div>')
+}
+</script></html>
