@@ -1,4 +1,4 @@
-<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name="robots" content="noindex,nofollow,noarchive"><meta name=viewport content="width=device-width,initial-scale=1"><title>宜康中醫診所｜沿著小路</title>
+<!doctype html><html lang=zh-Hant><meta charset=utf-8><meta name="robots" content="noindex,nofollow,noarchive"><meta name=viewport content="width=device-width,initial-scale=1"><title>宜康中醫診所｜沿著小路</title><style>.titles18:has(a+a){gap:0}.titles18 a+a{border-top:none}@media(max-width:850px),(max-height:540px){.titles18:has(a+a) a{padding:.32em 0;line-height:1.36;font-size:clamp(14px,2dvh,17px)}.titles18:has(a+a) small{margin-top:.18em}}@media(orientation:portrait){.titles18:has(a+a){top:52%;transform:none}}</style>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#fcf7e9;color:#174736;height:1150vh;font:16px Georgia,serif}main{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:center}header,footer{display:flex;align-items:center;justify-content:space-between;padding:0 5vw;flex:1;max-height:18vh}b{letter-spacing:.12em;font-size:clamp(16px,1.6vw,28px)}small{letter-spacing:.18em;font:12px Georgia}section{position:relative;width:min(100%,131vh);aspect-ratio:16/9;margin:auto auto;flex:none}article,img{position:absolute;inset:0;width:100%;height:100%}article{overflow:hidden}aside{position:absolute;top:31%;left:8%;font-size:1.4em;letter-spacing:.09em}section{font-size:min(1vw,1.31vh)}h1{font-size:2.5em;line-height:1.45;font-weight:500;margin:.38em 0}article:first-child aside{color:#fff9da}article:nth-child(5) aside{top:9%;text-align:center;left:0;width:100%}button{color:inherit;border:1px solid #17473660;background:none;border-radius:50px;padding:10px 16px;cursor:pointer}button:hover{background:#174736;color:ivory}nav{display:flex}nav button{border:none;padding:14px 3px}nav button:before{content:'';display:block;height:3px;width:4vw;background:#94a58d}nav button.active:before{background:#c97234}#caption{min-width:11em}#mobile{display:none}
 @media(max-aspect-ratio:1/1){aside,small{display:none}#mobile{display:block;padding:6vw 6vw 0;font-size:15px;min-height:180px}h1{font-size:29px}footer{flex-wrap:wrap;gap:6px;font-size:13px}nav{order:3;width:100%}nav button{flex:1}nav button:before{width:100%}button{padding:9px 12px}section{margin:3vh auto}header,footer{max-height:110px}}
@@ -1071,11 +1071,11 @@ function lines18(only=false){
  }
  if(!only){svg.replaceChildren();buds18.filter(el=>!el.hidden).forEach(el=>line(root18,el,false))}
  svg.querySelectorAll('.beat18').forEach(e=>e.remove())
- if(selected18>=0)for(let item of titles18.children)line(buds18[selected18],item,true)
+ if(selected18>=0)for(let item of (vertical?[titles18]:titles18.children))line(buds18[selected18],item,true)
 }
 function pick18(i){
  selected18=i;buds18.forEach((b,j)=>b.setAttribute('aria-expanded',i===j))
- titles18.innerHTML=i<0?'':category20===2?'<a href="./weight.html">減重不是把自己餓小一號：<wbr>中醫診間的「護肌減脂」大白話<small>林冠宇 院長　·　閱讀全文 →</small></a>':i===0?'<a href="./sleep.html">睡不著看中醫，<wbr>真的都只開<wbr><span style="white-space:nowrap">「酸棗仁」嗎？</span><small>林冠宇 院長　·　閱讀全文 →</small></a>':'<p>'+buds18[i].textContent+'專欄尚未刊登文章。</p>'
+ titles18.innerHTML=i<0?'':category20===2?'<a href="./weight.html">減重不是把自己餓小一號：<wbr>中醫診間的「護肌減脂」大白話<small>林冠宇 院長　·　閱讀全文 →</small></a>':i===0?'<a href="./dawn.html">阿公阿嬤凌晨四點就醒來，<wbr>真的是嚴重失眠嗎？<small>林冠宇 院長　·　閱讀全文 →</small></a><a href="./sleep.html">睡不著看中醫，<wbr>真的都只開<wbr><span style="white-space:nowrap">「酸棗仁」嗎？</span><small>林冠宇 院長　·　閱讀全文 →</small></a>':'<p>'+buds18[i].textContent+'專欄尚未刊登文章。</p>'
  lines18(true)
 }
 function branch18(category=0){
