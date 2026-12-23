@@ -570,7 +570,17 @@ const unit=()=> (document.documentElement.scrollHeight-innerHeight)/10.5
 
 function position(){let n=scrollY/unit();return n<2?n/2:1+(n-2)/1.7}
 function distance(n){return unit()*(n<1?2*n:2+(n-1)*1.7)}
-function go(i){if(i===4&&current===4&&art[4].classList.contains("open18"))close18();if(i===1||i===2||i===4||i===5||i===6){scrollTo(0,distance(i));draw();return}scrollTo({top:distance(Math.max(0,Math.min(6,i))),behavior:reduce?'instant':'smooth'})}
+let arrival
+function arrive(){
+ arrival?.cancel()
+ if(!stage.animate)return
+ arrival=stage.animate(reduce?[{opacity:.72},{opacity:1}]:[{opacity:.35,transform:'scale(1.025)',filter:'brightness(1.25)'},{opacity:1,transform:'scale(1)',filter:'brightness(1)'}],{duration:reduce?150:520,easing:'cubic-bezier(.18,.7,.25,1)'})
+}
+function go(i){
+ if(i!==4&&['#insomnia','#weight'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)
+ if(i===4&&current===4&&art[4].classList.contains('open18'))close18()
+ scrollTo({top:distance(Math.max(0,Math.min(6,i))),behavior:'instant'});draw();arrive()
+}
 const dots=names.map((n,i)=>{let b=document.createElement('button');b.title=n;b.setAttribute('aria-label',n);b.onclick=()=>go(i);document.querySelector('nav').append(b);return b})
 const stage=art[0].parentNode
 const foliage=document.createElementNS('http://www.w3.org/2000/svg','svg')
@@ -938,22 +948,18 @@ photos.push(...["./art10211282.webp", "./art10614065.webp", "./art10983444.webp"
 labels.push('四神湯・當歸款','何首烏・天麻款','玉竹沙參湯')
 document.querySelector('.trio').innerHTML=labels.slice(10).map((n,k)=>'<div><button class="cover" onclick="openPoster('+k+',true)"><img alt="放大'+n+'包裝" src="'+photos[k+10]+'"></button><h3>'+n+'</h3><button class="pick" onclick="pickMeal('+(k+1)+')">看煮法 ↓</button></div>').join('')
 function pickMeal(k){filterMeals(k);garden.scrollTo({top:document.getElementById('heading').offsetTop-85,behavior:reduce?'instant':'smooth'})}
-function homePage(){
- scrollTo({top:0,behavior:'instant'});draw()
- if(!reduce)stage.animate([{opacity:.45},{opacity:1}],{duration:420})
-}
+function homePage(){go(0)}
 async function dismissView(el,home=false){
  if(el.hasAttribute('data-busy'))return
  el.setAttribute('data-busy','')
- if(!reduce){
- let clip=el===reader?'inset(10% 15% 10% 15% round 26px)':garden.classList.contains('tea')?'circle(0% at 25% 58%)':'ellipse(80% 0% at 50% 100%)'
- let start=el===reader?'inset(0% 0% 0% 0% round 0px)':garden.classList.contains('tea')?'circle(140% at 25% 58%)':'ellipse(140% 150% at 50% 100%)'
- const anim=el.animate([{clipPath:start,opacity:1},{clipPath:clip,opacity:el===reader?0:1}],{duration:el===reader?300:660,easing:'cubic-bezier(.65,0,.25,1)',fill:'forwards'})
- await anim.finished.catch(()=>{})
- el.close();anim.cancel()
- }else el.close()
- el.removeAttribute('data-busy')
- if(home)homePage()
+ let anim
+ try{
+ anim=el.animate([{opacity:1},{opacity:0,transform:reduce?'none':'translateY(14px)'}],{duration:reduce?120:330,fill:'both'})
+ await Promise.race([anim.finished,new Promise(done=>setTimeout(done,460))])
+ }catch{}finally{
+ anim?.cancel();el.removeAttribute('data-busy');if(el.open)el.close()
+ if(home)homePage();else arrive()
+ }
 }
 function leaveGarden(home){return dismissView(garden,home)}
 for(const el of [garden,reader])el.addEventListener('cancel',e=>{e.preventDefault();dismissView(el)})
@@ -1067,16 +1073,18 @@ function lines18(only=false){
  if(beat)for(let [f,o] of [[.14,0],[.2,-5],[.25,4],[.32,-18],[.39,12],[.46,0]])d+=' L'+xy(x+w*f,y+o)
  d+=' C'+xy(x+w*(beat?.75:.56),y)+' '+xy(x+w*.46,v)+' '+xy(u,v)
  let p=document.createElementNS('http://www.w3.org/2000/svg','path')
- p.setAttribute('d',d);p.setAttribute('pathLength',1);if(beat)p.classList.add('beat18');svg.append(p)
+ p.setAttribute('d',d);if(beat)p.classList.add('beat18');svg.append(p)
+ const len=p.getTotalLength()
+ if(p.animate&&len>0)p.animate(reduce?[{opacity:.18},{opacity:1}]:[{strokeDasharray:len+'px',strokeDashoffset:len+'px'},{strokeDasharray:len+'px',strokeDashoffset:'0px'}],{duration:reduce?290:beat?620:700,delay:reduce||beat?0:210,fill:'backwards',easing:'ease-out'})
  }
  if(!only){svg.replaceChildren();buds18.filter(el=>!el.hidden).forEach(el=>line(root18,el,false))}
  svg.querySelectorAll('.beat18').forEach(e=>e.remove())
- if(selected18>=0)for(let item of (vertical?[titles18]:titles18.children))line(buds18[selected18],item,true)
+ if(selected18>=0)for(let item of (vertical||titles18.scrollHeight>titles18.clientHeight+1?[titles18]:titles18.children))line(buds18[selected18],item,true)
 }
 function pick18(i){
  selected18=i;buds18.forEach((b,j)=>b.setAttribute('aria-expanded',i===j))
- titles18.innerHTML=i<0?'':category20===2?'<a href="./weight.html">減重不是把自己餓小一號：<wbr>中醫診間的「護肌減脂」大白話<small>林冠宇 院長　·　閱讀全文 →</small></a>':i===0?'<a href="./dawn.html">阿公阿嬤凌晨四點就醒來，<wbr>真的是嚴重失眠嗎？<small>林冠宇 院長　·　閱讀全文 →</small></a><a href="./sleep.html">睡不著看中醫，<wbr>真的都只開<wbr><span style="white-space:nowrap">「酸棗仁」嗎？</span><small>林冠宇 院長　·　閱讀全文 →</small></a>':'<p>'+buds18[i].textContent+'專欄尚未刊登文章。</p>'
- lines18(true)
+ titles18.innerHTML=i<0?'':category20===2?'<a href="./weight.html">減重不是把自己餓小一號：<wbr>中醫診間的「護肌減脂」大白話<small>林冠宇 院長　·　閱讀全文 →</small></a>':i===0?'<a href="./heat.html">半夜熱醒、整晚作夢越睡越累？<small>林冠宇 院長　·　閱讀全文 →</small></a><a href="./taper.html">想減安眠藥，為什麼前三天特別睡不著？<small>林冠宇 院長　·　閱讀全文 →</small></a><a href="./dawn.html">阿公阿嬤凌晨四點就醒來，<wbr>真的是嚴重失眠嗎？<small>林冠宇 院長　·　閱讀全文 →</small></a><a href="./sleep.html">睡不著看中醫，<wbr>真的都只開<wbr><span style="white-space:nowrap">「酸棗仁」嗎？</span><small>林冠宇 院長　·　閱讀全文 →</small></a>':'<p>'+buds18[i].textContent+'專欄尚未刊登文章。</p>'
+ titles18.scrollTop=0;lines18(true)
 }
 function branch18(category=0){
  category20=category
@@ -1088,6 +1096,8 @@ function branch18(category=0){
  pick18(-1);lines18();back18.focus({preventScroll:true})
 }
 function close18(){
+ if(location.hash)history.replaceState(null,'',location.pathname+location.search)
+ arrive()
  hill18.classList.remove('open18');hill18.querySelector('aside').inert=false
  if(current===4)hill18.querySelectorAll('.actions button')[category20].focus({preventScroll:true})
 }
@@ -1096,7 +1106,8 @@ root18.onclick=()=>selected18<0?close18():pick18(-1)
 back18.onclick=close18
 new ResizeObserver(()=>lines18()).observe(tree18)
 addEventListener('keydown',e=>{if(e.key==='Escape'&&hill18.classList.contains('open18')){if(selected18<0)close18();else pick18(-1)}})
-if(['#insomnia','#weight'].includes(location.hash)){go(4);branch18(location.hash==='#weight'?2:0);pick18(0);history.replaceState(null,'',location.pathname)}
+function restoreTopic(){if(['#insomnia','#weight'].includes(location.hash)){go(4);branch18(location.hash==='#weight'?2:0);pick18(0);}}
+restoreTopic();addEventListener('hashchange',restoreTopic)
 </script>
 <style>
 #nightpass{position:fixed;inset:0;z-index:1000;background:#17133b;display:grid;place-items:center;pointer-events:none;clip-path:circle(0% at 50% 50%)}
@@ -1112,12 +1123,38 @@ if(['#insomnia','#weight'].includes(location.hash)){go(4);branch18(location.hash
 const curtain=document.getElementById('nightpass')
 titles18.addEventListener('click',e=>{
  const a=e.target.closest('a')
- if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||reduce)return
+ if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
  e.preventDefault()
  if(curtain.classList.contains('run'))return
  curtain.style.backgroundColor=category20===2?'#103d36':'#17133b';curtain.classList.add('run')
- setTimeout(()=>location.assign(a.href),920)
+ history.replaceState(null,'',category20===2?'#weight':'#insomnia')
+ setTimeout(()=>{curtain.style.pointerEvents='none';location.assign(a.href)},reduce?90:520)
+ setTimeout(()=>curtain.classList.remove('run'),1600)
 })
-addEventListener('pageshow',()=>curtain.classList.remove('run'))
+addEventListener('pagehide',()=>curtain.classList.remove('run'))
+addEventListener('pageshow',e=>{curtain.classList.remove('run');if(e.persisted){draw();arrive()}})
+addEventListener('wheel',e=>{if(e.target.closest?.('.titles18'))e.stopPropagation()},{capture:true,passive:true})
 </script>
 <style>@media(max-width:750px),(max-aspect-ratio:1/1){.titles18{top:59%;width:90%;left:5%}.titles18 a{font-size:clamp(15px,2.25dvh,19px);line-height:1.5}}</style></html>
+<style>
+.branch18 svg path{animation:none!important;stroke-dasharray:none;stroke-dashoffset:0}
+.branch18 .titles18:has(a+a){max-height:85%;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;touch-action:pan-y;gap:0;padding-right:6px}
+.branch18 .titles18:has(a+a) a{font-size:clamp(15px,1.18vw,20px);line-height:1.5;padding:.6em 0}
+.branch18 .titles18 small{margin-top:.2em;font-size:13px}
+@media(max-width:750px),(max-aspect-ratio:1/1){
+.branch18 .root18{top:9%}.branch18 .buds18{top:27%}
+.branch18 .titles18:has(a+a){top:39%;max-height:59%;transform:none}
+.branch18 .titles18:has(a+a) a{font-size:15px;line-height:1.34;padding:.44em 0;text-wrap:pretty}
+.branch18 .titles18 small{display:block;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){#nightpass.run{animation:appear18 .12s both;clip-path:none}#nightpass.run path{animation:none;stroke-dashoffset:0}}
+</style><style>
+@media(max-height:470px) and (orientation:landscape) and (max-width:750px){
+.branch18 .root18{top:2%;font-size:16px;padding:0}
+.branch18 .buds18{top:29%}.branch18 .buds18 button{padding:0}
+.branch18 .titles18:has(a+a){top:45%;max-height:54%;width:87%;left:6.5%;background:linear-gradient(90deg,#102e2480,transparent)}
+.branch18 .titles18:has(a+a) a{font-size:14px;padding:.38em 0}
+.branch18 .titles18:has(a+a) small{display:inline;margin-left:1em}
+}
+@media(prefers-reduced-motion:reduce){.open18 .branch18,.open18 .branch18 .buds18 button,.open18 .branch18 .titles18 a{animation:appear18 .22s ease both!important}}
+</style>
