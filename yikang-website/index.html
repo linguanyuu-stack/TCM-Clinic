@@ -1083,7 +1083,7 @@ function lines18(only=false){
 }
 function pick18(i){
  selected18=i;buds18.forEach((b,j)=>b.setAttribute('aria-expanded',i===j))
- titles18.innerHTML=i<0?'':category20===2?'<a href="./weight.html">減重不是把自己餓小一號：<wbr>中醫診間的「護肌減脂」大白話<small>林冠宇 院長　·　閱讀全文 →</small></a>':i===0?'<a href="./heat.html">半夜熱醒、整晚作夢越睡越累？<small>林冠宇 院長　·　閱讀全文 →</small></a><a href="./taper.html">想減安眠藥，為什麼前三天特別睡不著？<small>林冠宇 院長　·　閱讀全文 →</small></a><a href="./dawn.html">阿公阿嬤凌晨四點就醒來，<wbr>真的是嚴重失眠嗎？<small>林冠宇 院長　·　閱讀全文 →</small></a><a href="./sleep.html">睡不著看中醫，<wbr>真的都只開<wbr><span style="white-space:nowrap">「酸棗仁」嗎？</span><small>林冠宇 院長　·　閱讀全文 →</small></a>':'<p>'+buds18[i].textContent+'專欄尚未刊登文章。</p>'
+ titles18.innerHTML=i<0?'':category20===2?'<a href="./food.html">我就是不想練，但又想守住肌肉——中醫診間的「懶人護肌飲食」大白話<small>林冠宇 院長　·　閱讀全文 →</small></a><a href="./weight.html">減重不是把自己餓小一號：<wbr>中醫診間的「護肌減脂」大白話<small>林冠宇 院長　·　閱讀全文 →</small></a>':i===0?'<a href="./flags.html">打鼾、腿像有蟲爬、作夢會打人？<small>林冠宇 院長　·　閱讀全文 →</small></a><a href="./myths.html">褪黑激素、GABA、睡前小酌真的助眠嗎？<small>林冠宇 院長　·　閱讀全文 →</small></a><a href="./heat.html">半夜熱醒、整晚作夢越睡越累？<small>林冠宇 院長　·　閱讀全文 →</small></a><a href="./taper.html">想減安眠藥，為什麼前三天特別睡不著？<small>林冠宇 院長　·　閱讀全文 →</small></a><a href="./dawn.html">阿公阿嬤凌晨四點就醒來，<wbr>真的是嚴重失眠嗎？<small>林冠宇 院長　·　閱讀全文 →</small></a><a href="./sleep.html">睡不著看中醫，<wbr>真的都只開<wbr><span style="white-space:nowrap">「酸棗仁」嗎？</span><small>林冠宇 院長　·　閱讀全文 →</small></a>':'<p>'+buds18[i].textContent+'專欄尚未刊登文章。</p>'
  titles18.scrollTop=0;lines18(true)
 }
 function branch18(category=0){
@@ -1107,7 +1107,7 @@ back18.onclick=close18
 new ResizeObserver(()=>lines18()).observe(tree18)
 addEventListener('keydown',e=>{if(e.key==='Escape'&&hill18.classList.contains('open18')){if(selected18<0)close18();else pick18(-1)}})
 function restoreTopic(){if(['#insomnia','#weight'].includes(location.hash)){go(4);branch18(location.hash==='#weight'?2:0);pick18(0);}}
-restoreTopic();addEventListener('hashchange',restoreTopic)
+addEventListener('DOMContentLoaded',restoreTopic);addEventListener('hashchange',restoreTopic)
 </script>
 <style>
 #nightpass{position:fixed;inset:0;z-index:1000;background:#17133b;display:grid;place-items:center;pointer-events:none;clip-path:circle(0% at 50% 50%)}
@@ -1158,3 +1158,9 @@ addEventListener('wheel',e=>{if(e.target.closest?.('.titles18'))e.stopPropagatio
 }
 @media(prefers-reduced-motion:reduce){.open18 .branch18,.open18 .branch18 .buds18 button,.open18 .branch18 .titles18 a{animation:appear18 .22s ease both!important}}
 </style>
+<style>
+@media(max-aspect-ratio:1/1){.branch18 .titles18:has(a+a) a{padding:.17em 0}.branch18 .titles18:has(a+a){max-height:60%}}
+</style>
+<script>
+document.fonts.ready.then(()=>{if(hill18.classList.contains('open18'))lines18()})
+</script>

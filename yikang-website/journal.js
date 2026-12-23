@@ -1,13 +1,5 @@
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const sections=all('main section'), menu=$('details'), links=all('nav a'), pictures=all('.picture div'), motion=!matchMedia('(prefers-reduced-motion: reduce)').matches
-function fit(){
- pictures.forEach((el,i)=>{
-  const w=el.clientWidth,h=el.clientHeight,u=Math.max(w,h)*1.018
-  const focus=i?.5:document.body.matches('.weight')?.1:document.body.matches('.sleep')?.53:.46
-  el.style.backgroundSize=3*u+'px '+3*u+'px'
-  el.style.backgroundPosition=(-u*(i%3)-(u-w)/2)+'px '+(-u*Math.floor(i/3)-(u-h)*focus)+'px'
- })
-}
 let pending=false,active=-1
 function paint(){
  pending=false
@@ -15,7 +7,7 @@ function paint(){
  sections.forEach((s,i)=>{
   const rect=s.getBoundingClientRect()
   if(rect.top<innerHeight*.42)n=i
-  if(motion&&i&&rect.top<innerHeight&&rect.bottom>0)pictures[i].style.setProperty('--scale',1+.052*(innerHeight-rect.top)/(innerHeight+rect.height))
+  if(motion&&i&&rect.top<innerHeight&&rect.bottom>0)s.querySelector(".picture div")?.style.setProperty('--scale',1+.018*(innerHeight-rect.top)/(innerHeight+rect.height))
  })
  if(n!==active){
   active=n
@@ -26,8 +18,8 @@ function paint(){
 }
 function update(){if(!pending){pending=true;requestAnimationFrame(paint)}}
 addEventListener('scroll',update,{passive:true})
-addEventListener('resize',()=>{fit();update()})
-if(window.ResizeObserver){const ro=new ResizeObserver(()=>{fit();update()});pictures.forEach(p=>ro.observe(p))}
+addEventListener('resize',()=>{update()})
+if(window.ResizeObserver){const ro=new ResizeObserver(()=>{update()});pictures.forEach(p=>ro.observe(p))}
 document.addEventListener('click',e=>{if(!e.target.closest('summary'))menu.open=false})
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.open=false})
 $('#toggle').onclick=e=>e.currentTarget.setAttribute('aria-pressed',!document.body.classList.toggle('off'))
@@ -36,7 +28,7 @@ $('#size').onclick=e=>{
  const y=el?.getBoundingClientRect().top
  e.currentTarget.textContent=document.documentElement.classList.toggle('large')?'字級 −':'字級 ＋'
  if(el&&y<innerHeight)scrollBy({top:el.getBoundingClientRect().top-y,behavior:"instant"})
- fit();update()
+ update()
 }
 if(motion&&window.IntersectionObserver){
  document.body.classList.add('motion')
@@ -45,7 +37,7 @@ if(motion&&window.IntersectionObserver){
   el.classList.add('waiting');observer.observe(el)
  }
 }
-fit();paint()
+paint()
 let leaving
 document.addEventListener('click',e=>{
  const a=e.target.closest('a')
@@ -58,6 +50,6 @@ document.addEventListener('click',e=>{
  v.style.transition='opacity .23s';v.style.opacity=1
  leaving=setTimeout(()=>{if(a.pathname.endsWith('index.html'))location.replace(a.href);else location.assign(a.href);setTimeout(resetJournal,900)},245)
 })
-function resetJournal(){clearTimeout(leaving);leaving=null;$('#veil').style.opacity=0;menu.open=false;fit();update()}
+function resetJournal(){clearTimeout(leaving);leaving=null;$('#veil').style.opacity=0;menu.open=false;update()}
 addEventListener('pagehide',resetJournal)
 addEventListener('pageshow',e=>{if(e.persisted)resetJournal()})
