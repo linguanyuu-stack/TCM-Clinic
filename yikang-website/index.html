@@ -1075,7 +1075,7 @@ function lines18(only=false){
 }
 function pick18(i){
  selected18=i;buds18.forEach((b,j)=>b.setAttribute('aria-expanded',i===j))
- titles18.innerHTML=i<0?'':i===0?'<a href="./sleep.html">睡不著看中醫，<wbr>真的都只開<wbr><span style="white-space:nowrap">「酸棗仁」嗎？</span><small>閱讀全文　→</small></a>':'<p>'+buds18[i].textContent+'專欄尚未刊登文章。</p>'
+ titles18.innerHTML=i<0?'':i===0?'<a href="./sleep.html">睡不著看中醫，<wbr>真的都只開<wbr><span style="white-space:nowrap">「酸棗仁」嗎？</span><small>林冠宇 院長　·　閱讀全文 →</small></a>':'<p>'+buds18[i].textContent+'專欄尚未刊登文章。</p>'
  lines18(true)
 }
 function branch18(){
@@ -1092,5 +1092,27 @@ back18.onclick=close18
 new ResizeObserver(()=>lines18()).observe(tree18)
 addEventListener('keydown',e=>{if(e.key==='Escape'&&hill18.classList.contains('open18')){if(selected18<0)close18();else pick18(-1)}})
 if(location.hash==='#insomnia'){go(4);branch18();pick18(0);history.replaceState(null,'',location.pathname)}
+</script>
+<style>
+#nightpass{position:fixed;inset:0;z-index:1000;background:#17133b;display:grid;place-items:center;pointer-events:none;clip-path:circle(0% at 50% 50%)}
+#nightpass svg{width:min(70vw,540px);height:auto}
+#nightpass path{fill:none;stroke:#f8d381;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+#nightpass.run{animation:openBook .49s cubic-bezier(.55,0,.25,1) both;pointer-events:auto}
+#nightpass.run path{animation:pulseBook .83s .06s ease both}
+@keyframes openBook{to{clip-path:circle(152% at 50% 50%)}}
+@keyframes pulseBook{to{stroke-dashoffset:0}}
+</style>
+<div id="nightpass" aria-hidden="true"><svg viewBox="0 0 500 120"><path pathLength="1" d="M0 62H140l11 -8 9 8h22l10 -22 10 49 15 -72 13 59 11 -14H270Q304 97 339 62Q304 21 270 62Q305 96 339 62L351 51 362 62H500"/></svg></div>
+<script>
+const curtain=document.getElementById('nightpass')
+titles18.addEventListener('click',e=>{
+ const a=e.target.closest('a')
+ if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||reduce)return
+ e.preventDefault()
+ if(curtain.classList.contains('run'))return
+ curtain.classList.add('run')
+ setTimeout(()=>location.assign(a.href),920)
+})
+addEventListener('pageshow',()=>curtain.classList.remove('run'))
 </script>
 </html>
