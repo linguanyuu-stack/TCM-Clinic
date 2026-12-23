@@ -926,7 +926,7 @@ function panel(title,html){
 const topics=['內科調理','針灸傷科','體重管理','婦科調理','美顏針灸','特色醫療']
 const columns=topics.map(()=>[])
 function readTopic(i){
- if(i===0)return branch18()
+ if(i===0||i===2)return branch18(i)
  const list=columns[i]
  panel(topics[i],(list.length?list.map(post=>'<details><summary>'+post.title+'</summary><p>'+post.author+'</p>'+post.body+'</details>').join(''):'<p>這個主題的醫師專欄尚未刊登。想了解看診資訊，可以先認識兩位醫師。</p>')+'<button onclick="info.close();go(1)">認識醫師 →</button>')
 }
@@ -1052,7 +1052,7 @@ tree18.className='branch18'
 tree18.innerHTML='<svg aria-hidden="true"></svg><button class="back18">← 醫師專欄</button><button class="root18">內科調理</button><div class="buds18">'+['失眠','腸胃','上呼吸道'].map(t=>'<button aria-expanded="false">'+t+'</button>').join('')+'</div><div class="titles18" aria-live="polite"></div>'
 hill18.append(tree18)
 const back18=tree18.querySelector('.back18'),root18=tree18.querySelector('.root18'),buds18=[...tree18.querySelectorAll('.buds18 button')],titles18=tree18.lastElementChild
-let selected18=-1
+let category20=0,selected18=-1
 function lines18(only=false){
  if(!tree18.offsetWidth)return
  const svg=tree18.firstElementChild,b=tree18.getBoundingClientRect(),vertical=matchMedia('(max-width:750px),(max-aspect-ratio:1/1)').matches
@@ -1069,29 +1069,34 @@ function lines18(only=false){
  let p=document.createElementNS('http://www.w3.org/2000/svg','path')
  p.setAttribute('d',d);p.setAttribute('pathLength',1);if(beat)p.classList.add('beat18');svg.append(p)
  }
- if(!only){svg.replaceChildren();buds18.forEach(el=>line(root18,el,false))}
+ if(!only){svg.replaceChildren();buds18.filter(el=>!el.hidden).forEach(el=>line(root18,el,false))}
  svg.querySelectorAll('.beat18').forEach(e=>e.remove())
  if(selected18>=0)for(let item of titles18.children)line(buds18[selected18],item,true)
 }
 function pick18(i){
  selected18=i;buds18.forEach((b,j)=>b.setAttribute('aria-expanded',i===j))
- titles18.innerHTML=i<0?'':i===0?'<a href="./sleep.html">睡不著看中醫，<wbr>真的都只開<wbr><span style="white-space:nowrap">「酸棗仁」嗎？</span><small>林冠宇 院長　·　閱讀全文 →</small></a>':'<p>'+buds18[i].textContent+'專欄尚未刊登文章。</p>'
+ titles18.innerHTML=i<0?'':category20===2?'<a href="./weight.html">減重不是把自己餓小一號：<wbr>中醫診間的「護肌減脂」大白話<small>林冠宇 院長　·　閱讀全文 →</small></a>':i===0?'<a href="./sleep.html">睡不著看中醫，<wbr>真的都只開<wbr><span style="white-space:nowrap">「酸棗仁」嗎？</span><small>林冠宇 院長　·　閱讀全文 →</small></a>':'<p>'+buds18[i].textContent+'專欄尚未刊登文章。</p>'
  lines18(true)
 }
-function branch18(){
+function branch18(category=0){
+ category20=category
+ const weight=category===2
+ root18.textContent=weight?'體重管理':'內科調理'
+ buds18.forEach((b,i)=>{b.hidden=weight&&i>0;b.style.display=b.hidden?'none':'';b.textContent=(weight?['減重']:['失眠','腸胃','上呼吸道'])[i]||''})
+ 
  meet.hidden=true;hill18.classList.add('open18');hill18.querySelector('aside').inert=true
  pick18(-1);lines18();back18.focus({preventScroll:true})
 }
 function close18(){
  hill18.classList.remove('open18');hill18.querySelector('aside').inert=false
- if(current===4)hill18.querySelector('.actions button').focus({preventScroll:true})
+ if(current===4)hill18.querySelectorAll('.actions button')[category20].focus({preventScroll:true})
 }
 buds18.forEach((b,i)=>b.onclick=()=>pick18(selected18===i?-1:i))
 root18.onclick=()=>selected18<0?close18():pick18(-1)
 back18.onclick=close18
 new ResizeObserver(()=>lines18()).observe(tree18)
 addEventListener('keydown',e=>{if(e.key==='Escape'&&hill18.classList.contains('open18')){if(selected18<0)close18();else pick18(-1)}})
-if(location.hash==='#insomnia'){go(4);branch18();pick18(0);history.replaceState(null,'',location.pathname)}
+if(['#insomnia','#weight'].includes(location.hash)){go(4);branch18(location.hash==='#weight'?2:0);pick18(0);history.replaceState(null,'',location.pathname)}
 </script>
 <style>
 #nightpass{position:fixed;inset:0;z-index:1000;background:#17133b;display:grid;place-items:center;pointer-events:none;clip-path:circle(0% at 50% 50%)}
@@ -1110,9 +1115,9 @@ titles18.addEventListener('click',e=>{
  if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||reduce)return
  e.preventDefault()
  if(curtain.classList.contains('run'))return
- curtain.classList.add('run')
+ curtain.style.backgroundColor=category20===2?'#103d36':'#17133b';curtain.classList.add('run')
  setTimeout(()=>location.assign(a.href),920)
 })
 addEventListener('pageshow',()=>curtain.classList.remove('run'))
 </script>
-</html>
+<style>@media(max-width:750px),(max-aspect-ratio:1/1){.titles18{top:59%;width:90%;left:5%}.titles18 a{font-size:clamp(15px,2.25dvh,19px);line-height:1.5}}</style></html>
