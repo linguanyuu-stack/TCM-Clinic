@@ -1200,11 +1200,13 @@ document.fonts.ready.then(()=>{if(hill18.classList.contains('open18'))lines18()}
 <div class="choices" role="group" aria-label="門診時段"></div>
 <div class="preview" aria-live="polite"></div>
 <p class="notice">需由櫃檯回覆確認才算預約成功。</p>
-<p>複製後，請在 LINE 選擇「宜康中醫診所」，核對帳號、貼上並送出。請勿傳送身分證字號、病歷或證件照片。</p>
-<button class="send">複製訊息並開啟 LINE 聊天列表</button>
+<p>開啟 LINE 後，請確認是宜康中醫診所，加入好友或點「聊天」，再貼上訊息送出。請勿傳送身分證字號、病歷或證件照片。</p>
+<button class="send">複製訊息並開啟診所 LINE</button>
 <div class="row"><button class="copy24">只複製訊息</button><a href="tel:034615129">電話預約 03-461-5129</a></div>
-<details><summary>第一次使用？加入診所 LINE</summary><p>LINE ID　<strong>0977692900</strong></p><p>在「加入好友」選搜尋 → ID，貼上 ID 並確認是宜康中醫診所。找不到時請改撥市話。</p><div class="row"><button class="id24">複製 ID</button><a target="_blank" rel="noreferrer" href="https://line.me/R/nv/addFriends">開啟 LINE 加入好友</a></div></details>
-<p class="feedback" role="status"></p></div></dialog>
+<p class="feedback" role="status"></p>
+<div class="scan25"><a class="link25" href="https://line.me/ti/p/cxypw7UqCg" target="_blank" rel="noopener noreferrer" aria-label="開啟宜康中醫診所 LINE 加好友連結"><img width="136" height="136" src="./clinic-line.webp" alt="宜康中醫診所 LINE 加好友 QR Code"></a><div><b>手機掃碼加入好友</b><p>掃碼後請參照上方日期、時段和醫師，在手機輸入預約訊息。</p><a class="direct25" href="https://line.me/ti/p/cxypw7UqCg" target="_blank" rel="noopener noreferrer">直接開啟診所 LINE ↗</a></div></div>
+<details><summary>無法開啟？用 LINE ID 搜尋</summary><p>請在 LINE「加入好友」選「搜尋」→「ID」。</p><div class="row"><strong>0977692900</strong><button class="id24">複製 ID</button></div></details>
+</div></dialog>
 <script>
 (()=>{
 const board=document.querySelector('.roster'),rows=[...board.querySelectorAll('tbody tr')],dialog=document.querySelector('#visit24'),find=q=>dialog.querySelector(q),date=find('input'),preview=find('.preview'),feedback=find('.feedback'),send=find('.send'),copy=find('.copy24')
@@ -1261,10 +1263,10 @@ async function write(id,open){
  try{
  await navigator.clipboard.writeText(id?'0977692900':before)
  feedback.textContent=id?'已複製 LINE ID。':'已複製，尚未送出。若未跳轉，請自行打開 LINE 貼上。'
- if(open&&dialog.open)location.href='https://line.me/R/nv/chat'
+ if(open&&dialog.open)location.href=find('.link25').href
  }catch{
  const range=document.createRange();range.selectNodeContents(id?find('details strong'):preview);getSelection().removeAllRanges();getSelection().addRange(range)
- feedback.textContent='請手動複製選取的文字，再開啟 LINE。'
+ feedback.textContent='請手動複製選取的文字，再點「直接開啟診所 LINE」。'
  }
 }
 send.onclick=()=>write(false,true);copy.onclick=()=>write(false,false);find('.id24').onclick=()=>write(true,false)
@@ -1283,3 +1285,13 @@ document.querySelector('#visit24').addEventListener('close',()=>{
 addEventListener('DOMContentLoaded',visitFromLink)
 addEventListener('hashchange',visitFromLink)
 </script>
+
+<style>
+#visit24 .scan25{display:flex;gap:14px;align-items:center;padding:12px 0;border-block:1px solid #d7c7a8}
+#visit24 .link25{display:block;padding:0;border:0;flex:none}
+#visit24 .link25 img{position:static;inset:auto;transform:none;opacity:1;display:block;width:clamp(110px,29vw,140px);height:auto}
+#visit24 .scan25 p{font-size:13px;margin:4px 0}
+#visit24 .direct25{display:inline-block;font-size:14px;padding:4px 0;text-decoration:underline;border:0;background:none}
+#visit24 .feedback:not(:empty){color:#804016;font-weight:bold}
+@media(max-width:400px){#visit24 .scan25{gap:9px}#visit24 .scan25 b{font-size:14px}}
+</style>
