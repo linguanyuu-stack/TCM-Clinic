@@ -1164,3 +1164,122 @@ addEventListener('wheel',e=>{if(e.target.closest?.('.titles18'))e.stopPropagatio
 <script>
 document.fonts.ready.then(()=>{if(hill18.classList.contains('open18'))lines18()})
 </script>
+<style>
+.roster td:not(.n2){position:relative;cursor:pointer}
+.roster td:not(.n2):hover,.roster td:focus-visible{outline:2px solid #805125;outline-offset:-2px;background:#fff8d3ad}
+.roster .note .ask24{font:600 1.08em/1.6 system-ui;color:#fffbe7;background:#214b3c;border:0;border-radius:4px;margin-right:.55em;padding:.22em .72em;letter-spacing:.05em;cursor:pointer}
+#visit24{margin:auto;width:min(94vw,490px);max-height:92vh;max-height:92dvh;padding:0;overflow:auto;overscroll-behavior:contain;border:1px solid #ae9267;border-radius:14px;background:#fffbef;color:#263f37;box-shadow:0 24px 70px #17160655;font:16px/1.6 system-ui;letter-spacing:.02em;text-align:left}
+#visit24[open]{animation:in24 .29s ease-out}
+@keyframes in24{from{opacity:0;transform:translateY(12px)}}
+#visit24::backdrop{background:#171f1cc4}
+#visit24 .mast{background:linear-gradient(90deg,#fff3ce 2%,#fff2cae6 43%,#fff0 80%),var(--view) center 66% /cover;padding:22px 6% 16px;color:#392b18;position:relative}
+#visit24 h2{font:600 26px/1.4 "Songti TC",serif;margin:0;letter-spacing:.12em}
+#visit24 .pad{padding:16px 6% 21px}
+#visit24 :is(button,a,input){font:inherit;letter-spacing:inherit;border:1px solid #b9b393;border-radius:6px;background:#fffdf6;color:#204336;padding:8px 10px;cursor:pointer;text-decoration:none;box-shadow:none}
+#visit24 .x{position:absolute;right:4%;top:14px;padding:0;width:38px;height:38px;font-size:24px}
+#visit24 input{width:100%;min-width:0;box-sizing:border-box;display:block;margin:5px 0 10px}
+#visit24 .choices{display:flex;gap:6px}
+#visit24 .choices button{flex:1;padding:8px 0;min-width:0}
+#visit24 .choices button span{display:block;font-size:clamp(11px,3vw,13px);white-space:nowrap}
+#visit24 .choices [aria-pressed=true]{background:#f1e6c8;border-color:#74572c;box-shadow:inset 0 0 0 1px #74572c}
+#visit24 :disabled{opacity:.55;cursor:default}
+#visit24 .preview{padding:10px 0;border-block:1px solid #d7c7a8;margin:15px 0 10px;user-select:text;-webkit-user-select:text}
+#visit24 p{font-size:14px;margin:8px 0}
+#visit24 .send{display:block;width:100%;background:#1e513f;color:white;border:0;font-weight:600;padding:12px}
+#visit24 .row{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-top:9px;font-size:14px}
+#visit24 details{font-size:14px;margin-top:12px}#visit24 summary{cursor:pointer;color:#6b491f}
+#visit24 .notice{color:#803617;font-weight:600}
+#visit24 [hidden]{display:none}
+@media(max-width:550px){.roster .note .ask24{display:block;margin:4px auto;font-size:14px}}
+@media(prefers-reduced-motion:reduce){#visit24[open]{animation:none}}
+</style>
+<dialog id="visit24" aria-labelledby="heading24">
+<div class="mast"><small>宜康中醫診所　／　門診</small><h2 id="heading24">預約詢問</h2><button class="x" aria-label="關閉">×</button></div>
+<div class="pad">
+<label>看診日期　<small id="roc24"></small><input type="date" required></label>
+<div class="choices" role="group" aria-label="門診時段"></div>
+<div class="preview" aria-live="polite"></div>
+<p class="notice">需由櫃檯回覆確認才算預約成功。</p>
+<p>複製後，請在 LINE 選擇「宜康中醫診所」，核對帳號、貼上並送出。請勿傳送身分證字號、病歷或證件照片。</p>
+<button class="send">複製訊息並開啟 LINE 聊天列表</button>
+<div class="row"><button class="copy24">只複製訊息</button><a href="tel:034615129">電話預約 03-461-5129</a></div>
+<details><summary>第一次使用？加入診所 LINE</summary><p>LINE ID　<strong>0977692900</strong></p><p>在「加入好友」選搜尋 → ID，貼上 ID 並確認是宜康中醫診所。找不到時請改撥市話。</p><div class="row"><button class="id24">複製 ID</button><a target="_blank" rel="noreferrer" href="https://line.me/R/nv/addFriends">開啟 LINE 加入好友</a></div></details>
+<p class="feedback" role="status"></p></div></dialog>
+<script>
+(()=>{
+const board=document.querySelector('.roster'),rows=[...board.querySelectorAll('tbody tr')],dialog=document.querySelector('#visit24'),find=q=>dialog.querySelector(q),date=find('input'),preview=find('.preview'),feedback=find('.feedback'),send=find('.send'),copy=find('.copy24')
+const img=board.closest('article').querySelector('.world img')
+if(img)dialog.style.setProperty('--view','url("'+img.src+'")')
+const labels=rows.map(r=>r.cells[0].firstChild.textContent),ranges=rows.map(r=>r.querySelector('time').textContent)
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())
+const add=(day,n)=>new Date(Date.parse(day+'T00:00:00Z')+86400000*n).toISOString().slice(0,10)
+const weekday=d=>new Date(d+'T00:00:00Z').getUTCDay()||7
+function doctor(d,i){
+ if(!d||d<today())return ''
+ const td=rows[i].cells[weekday(d)]
+ if(td.classList.contains('n2'))return ''
+ if(Date.parse(d+'T'+ranges[i].split('–')[0]+':00+08:00')<=Date.now())return ''
+ return td.textContent.trim()
+}
+let choice=0
+const choices=rows.map((r,i)=>{
+ let b=document.createElement('button');find('.choices').append(b);b.onclick=()=>{choice=i;refresh()};return b
+})
+function refresh(){
+ feedback.textContent=''
+ const d=date.value,valid=d&&date.validity.valid&&d>=today()&&d.length===10
+ const when=valid?'週'+'日一二三四五六'[weekday(d)%7]:''
+ find('#roc24').textContent=valid?'民國 '+(Number(d.slice(0,4))-1911)+' 年　'+when:''
+ const doctors=rows.map((r,i)=>valid?doctor(d,i):'')
+ if(!doctors[choice])choice=doctors.findIndex(Boolean)
+ choices.forEach((b,i)=>{
+ b.disabled=!doctors[i];b.setAttribute('aria-pressed',i===choice)
+ b.innerHTML=labels[i]+'<span>'+ranges[i]+'</span><span>'+(doctors[i]||(!valid?'—':rows[i].cells[weekday(d)].classList.contains('n2')?'休診':'已開始或結束'))+'</span>'
+ })
+ send.disabled=copy.disabled=choice<0
+ preview.textContent=!valid?'請選今天或之後的看診日期。':choice<0?'當天沒有可詢問的診次，請換一天或致電診所。':'您好，我想詢問 '+d.replaceAll('-','/')+'（'+when+'）'+labels[choice]+' '+ranges[choice]+'，'+doctors[choice]+'醫師是否還能預約？謝謝。'
+}
+function openVisit(col,i=0){
+ date.min=today();let d=date.min
+ for(let j=0;j<8;j++,d=add(d,1))if(col?weekday(d)===col&&doctor(d,i):rows.some((_,r)=>doctor(d,r)))break
+ date.value=d;choice=i;find('details').open=false;refresh();dialog.showModal();dialog.scrollTop=0
+}
+date.onchange=refresh;date.oninput=refresh
+rows.forEach((r,i)=>[...r.cells].slice(1).forEach((td,j)=>{
+ if(td.classList.contains('n2'))return
+ td.tabIndex=0;td.setAttribute('role','button');td.setAttribute('aria-label','詢問週'+'一二三四五六日'[j]+labels[i]+td.textContent+'醫師')
+ td.onclick=()=>openVisit(j+1,i)
+ td.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();td.click()}}
+}))
+const ask=document.createElement('button');ask.className='ask24';ask.textContent='LINE 預約詢問';ask.onclick=()=>openVisit();board.querySelector('.note').prepend(ask)
+find('.x').onclick=()=>dialog.close()
+dialog.addEventListener('keydown',e=>e.stopPropagation())
+dialog.addEventListener('close',()=>{date.value='';preview.textContent='';feedback.textContent=''})
+async function write(id,open){
+ const before=preview.textContent
+ if(!id){refresh();if(choice<0||before!==preview.textContent){feedback.textContent='時段已變動，請重新確認。';return}}
+ try{
+ await navigator.clipboard.writeText(id?'0977692900':before)
+ feedback.textContent=id?'已複製 LINE ID。':'已複製，尚未送出。若未跳轉，請自行打開 LINE 貼上。'
+ if(open&&dialog.open)location.href='https://line.me/R/nv/chat'
+ }catch{
+ const range=document.createRange();range.selectNodeContents(id?find('details strong'):preview);getSelection().removeAllRanges();getSelection().addRange(range)
+ feedback.textContent='請手動複製選取的文字，再開啟 LINE。'
+ }
+}
+send.onclick=()=>write(false,true);copy.onclick=()=>write(false,false);find('.id24').onclick=()=>write(true,false)
+})()
+</script>
+<script>
+function visitFromLink(){
+ if(location.hash==='#appointment'){
+  go(2)
+  if(!document.querySelector('#visit24').open)document.querySelector('.ask24').click()
+ }
+}
+document.querySelector('#visit24').addEventListener('close',()=>{
+ if(location.hash==='#appointment')history.replaceState(null,'',location.pathname+location.search)
+})
+addEventListener('DOMContentLoaded',visitFromLink)
+addEventListener('hashchange',visitFromLink)
+</script>
