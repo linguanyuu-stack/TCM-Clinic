@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>咳嗽：生理病理、藥理進展與中西醫實證整合報告</title>
+<style>
+  @page {
+    size: A4;
+    margin: 14mm 14mm 17mm 14mm;
+  }
+  @page :first {
+    margin: 0;
+  }
+  :root {
+    --ink: #18222f;
+    --ink-soft: #435266;
+    --ink-muted: #6b7b8f;
+    --navy: #16324f;
+    --navy-light: #244b73;
+    --surface: #ffffff;
+    --surface-tint: #f6f8fb;
+    --surface-warm: #faf8f4;
+    --border: #dce3ec;
+    --border-strong: #bcc8d8;
+    /* Fixed 4-color data palette */
+    --data-blue: #2a78d6;
+    --data-orange: #eb6834;
+    --data-teal: #1baf7a;
+    --data-gold: #eda100;
+    /* Semantic status colors (never reused as 5th data series) */
+    --ev-a-bg: #e6f5ee; --ev-a-fg: #116644; --ev-a-bd: #8bd3b3;
+    --ev-b-bg: #e8f1fb; --ev-b-fg: #1b4e8c; --ev-b-bd: #9ac0ec;
+    --ev-c-bg: #fef6e4; --ev-c-fg: #8a5a00; --ev-c-bd: #f0cc78;
+    --ev-x-bg: #f3effa; --ev-x-fg: #58358a; --ev-x-bd: #c7b4e4;
+    --ev-u-bg: #fdeeed; --ev-u-fg: #9c2b23; --ev-u-bd: #eba8a3;
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    color: var(--ink);
+    background: var(--surface);
+    font-family: "Noto Sans CJK TC", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+    font-size: 9.6pt;
+    line-height: 1.62;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Cover page */
+  .cover {
+    width: 210mm;
+    min-height: 296mm;
+    padding: 24mm 20mm 18mm 20mm;
+    background: linear-gradient(165deg, #0f253d 0%, #16324f 52%, #1d4368 100%);
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    page-break-after: always;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: "";
+    position: absolute;
+    top: -60mm;
+    right: -45mm;
+    width: 155mm;
+    height: 155mm;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.09);
+    background: radial-gradient(circle, rgba(42,120,214,0.18) 0%, rgba(22,50,79,0) 70%);
+  }
+  .cover::after {
+    content: "";
+    position: absolute;
+    bottom: 24mm;
+    right: -25mm;
+    width: 110mm;
+    height: 110mm;
+    border-radius: 50%;
+    border: 1px solid rgba(27,175,122,0.14);
+  }
+  .cover-top { position: relative; z-index: 2; }
+  .cover-kicker {
+    display: inline-block;
+    font-size: 8.5pt;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #9ed2ff;
+    border: 1px solid rgba(158,210,255,0.35);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 14mm;
+  }
+  .cover h1 {
+    font-family: "Noto Serif CJK TC", "Noto Serif TC", Georgia, serif;
+    font-size: 29pt;
+    line-height: 1.24;
+    font-weight: 700;
+    margin: 0 0 6mm 0;
+    letter-spacing: 0.02em;
+  }
+  .cover-sub {
+    font-size: 12.5pt;
+    line-height: 1.55;
+    color: #d6e4f2;
+    max-width: 155mm;
+    margin: 0 0 12mm 0;
+    font-weight: 400;
+  }
+  .cover-rule {
+    width: 56mm;
+    height: 3px;
+    background: linear-gradient(90deg, #1baf7a, #2a78d6);
+    margin: 0 0 10mm 0;
+  }
+  .cover-pillars {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5mm;
+    max-width: 165mm;
+    margin-top: 6mm;
+  }
+  .cover-pillar {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-left: 3px solid #1baf7a;
+    border-radius: 6px;
+    padding: 4mm 4.5mm;
+  }
+  .cover-pillar strong {
+    display: block;
+    font-size: 9.5pt;
+    color: #ffffff;
+    margin-bottom: 1.5mm;
+  }
+  .cover-pillar span {
+    font-size: 8.2pt;
+    color: #c4d6e8;
+    line-height: 1.45;
+  }
+  .cover-footer {
+    position: relative;
+    z-index: 2;
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 6mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 8mm;
+    font-size: 8.2pt;
+    color: #bfd2e5;
+  }
+  .cover-meta div { margin-bottom: 1.2mm; }
+  .cover-integrity {
+    max-width: 92mm;
+    text-align: right;
+    font-size: 7.6pt;
+    color: #9db7d2;
+    line-height: 1.45;
+  }
+
+  /* Page structure */
+  .section-break { page-break-before: always; }
+  .part-banner {
+    background: var(--surface-tint);
+    border-left: 4px solid var(--navy);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-radius: 0 6px 6px 0;
+    padding: 5mm 6mm;
+    margin: 0 0 6mm 0;
+    page-break-after: avoid;
+  }
+  .part-label {
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: var(--data-blue);
+    text-transform: uppercase;
+    margin-bottom: 1.5mm;
+  }
+  .part-banner h2 {
+    font-family: "Noto Serif CJK TC", "Noto Serif TC", serif;
+    font-size: 16pt;
+    color: var(--navy);
+    margin: 0 0 1.5mm 0;
+    line-height: 1.3;
+  }
+  .part-banner p {
+    margin: 0;
+    font-size: 8.8pt;
+    color: var(--ink-soft);
+  }
+
+  h3 {
+    font-size: 11.4pt;
+    color: var(--navy);
+    margin: 6mm 0 2.5mm 0;
+    padding-bottom: 1.2mm;
+    border-bottom: 1.5px solid var(--border);
+    page-break-after: avoid;
+  }
+  h4 {
+    font-size: 10pt;
+    color: var(--navy-light);
+    margin: 4mm 0 1.5mm 0;
+    page-break-after: avoid;
+  }
+  p { margin: 0 0 2.8mm 0; text-align: justify; }
+  ul, ol { margin: 0 0 3mm 0; padding-left: 5.5mm; }
+  li { margin-bottom: 1.2mm; }
+
+  /* Evidence badges */
+  .ev {
+    display: inline-block;
+    font-size: 7.4pt;
+    font-weight: 700;
+    padding: 0.5px 5.5px;
+    border-radius: 3px;
+    border: 1px solid transparent;
+    vertical-align: 0.5px;
+    white-space: nowrap;
+    margin: 0 1px;
+  }
+  .ev-a { background: var(--ev-a-bg); color: var(--ev-a-fg); border-color: var(--ev-a-bd); }
+  .ev-b { background: var(--ev-b-bg); color: var(--ev-b-fg); border-color: var(--ev-b-bd); }
+  .ev-c { background: var(--ev-c-bg); color: var(--ev-c-fg); border-color: var(--ev-c-bd); }
+  .ev-x { background: var(--ev-x-bg); color: var(--ev-x-fg); border-color: var(--ev-x-bd); }
+  .ev-u { background: var(--ev-u-bg); color: var(--ev-u-fg); border-color: var(--ev-u-bd); }
+
+  .cite {
+    font-size: 8pt;
+    color: var(--ink-muted);
+    font-weight: 500;
+  }
+
+  /* Stat row */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3mm;
+    margin: 4mm 0 5mm 0;
+    page-break-inside: avoid;
+  }
+  .stat-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .stat-card {
+    background: var(--surface-tint);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--data-blue);
+    border-radius: 5px;
+    padding: 3.2mm 3.5mm;
+  }
+  .stat-card.orange { border-top-color: var(--data-orange); }
+  .stat-card.teal { border-top-color: var(--data-teal); }
+  .stat-card.gold { border-top-color: var(--data-gold); }
+  .stat-val {
+    font-size: 15pt;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.15;
+    margin-bottom: 1mm;
+  }
+  .stat-lbl {
+    font-size: 7.8pt;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.8mm;
+  }
+  .stat-note {
+    font-size: 7.2pt;
+    color: var(--ink-muted);
+    line-height: 1.35;
+  }
+
+  /* Callout boxes */
+  .callout {
+    border-radius: 5px;
+    padding: 3.5mm 4.5mm;
+    margin: 3.5mm 0 4.5mm 0;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    page-break-inside: avoid;
+  }
+  .callout-title {
+    font-size: 8.8pt;
+    font-weight: 700;
+    margin-bottom: 1.5mm;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .c-pearl { background: #f2f7fc; border-color: #c9ddf2; border-left-color: var(--data-blue); }
+  .c-pearl .callout-title { color: #194f8f; }
+  .c-myth { background: #fff7f3; border-color: #f3cfc0; border-left-color: var(--data-orange); }
+  .c-myth .callout-title { color: #a63d12; }
+  .c-safe { background: #fdf2f2; border-color: #efbcbc; border-left-color: #c0392b; }
+  .c-safe .callout-title { color: #9c2218; }
+  .c-new { background: #eef9f4; border-color: #b7e4d0; border-left-color: var(--data-teal); }
+  .c-new .callout-title { color: #0f6847; }
+  .c-say {
+    background: var(--surface-warm);
+    border: 1px solid #e3dac8;
+    border-left: 4px solid #8a6d3b;
+    border-radius: 5px;
+    padding: 3.5mm 4.5mm;
+    margin: 4mm 0 5mm 0;
+    page-break-inside: avoid;
+  }
+  .c-say .callout-title {
+    color: #6b5126;
+    font-size: 8.6pt;
+    font-weight: 700;
+    margin-bottom: 1.2mm;
+  }
+  .c-say p {
+    margin: 0;
+    font-size: 9pt;
+    color: #3b3224;
+    line-height: 1.6;
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 3.5mm 0 4.5mm 0;
+    font-size: 8.3pt;
+    line-height: 1.45;
+  }
+  thead { display: table-header-group; }
+  tr { page-break-inside: avoid; }
+  th {
+    background: var(--navy);
+    color: #ffffff;
+    font-weight: 700;
+    text-align: left;
+    padding: 2.3mm 2.8mm;
+    border: 1px solid var(--navy);
+  }
+  td {
+    padding: 2.2mm 2.8mm;
+    border: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #f9fbfd; }
+
+  /* Figures */
+  .figure-box {
+    border: 1px solid var(--border);
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 4mm 4mm 3mm 4mm;
+    margin: 4mm 0 5mm 0;
+    page-break-inside: avoid;
+  }
+  .figure-head {
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 2mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 1mm 4mm;
+  }
+  .figure-sub {
+    font-size: 7.4pt;
+    color: var(--ink-muted);
+    font-weight: 400;
+  }
+  .figure-cap {
+    font-size: 7.6pt;
+    color: var(--ink-soft);
+    margin-top: 2mm;
+    padding-top: 1.8mm;
+    border-top: 1px dashed var(--border);
+    line-height: 1.45;
+  }
+  svg { display: block; width: 100%; height: auto; }
+
+  /* TCM 3-column integration box */
+  .tcm-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3mm;
+    margin: 3.5mm 0 4.5mm 0;
+    page-break-inside: avoid;
+  }
+  .tcm-col {
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 3.2mm;
+    background: #ffffff;
+  }
+  .tcm-col h5 {
+    margin: 0 0 1.8mm 0;
+    font-size: 8.6pt;
+    color: var(--navy);
+    border-bottom: 1.5px solid var(--data-teal);
+    padding-bottom: 1mm;
+  }
+  .tcm-col.warn h5 { border-bottom-color: #c0392b; color: #9c2218; }
+  .tcm-col.mid h5 { border-bottom-color: var(--data-blue); }
+  .tcm-col ul { padding-left: 4.2mm; margin: 0; font-size: 8pt; line-height: 1.48; }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.4mm;
+    margin: 2.5mm 0 2mm 0;
+  }
+  .toc-item {
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--navy);
+    border-radius: 4px;
+    padding: 2.1mm 3mm;
+    background: var(--surface-tint);
+    page-break-inside: avoid;
+  }
+  .toc-item strong { display: block; font-size: 8.5pt; color: var(--navy); margin-bottom: 0.5mm; }
+  .toc-item span { font-size: 7.5pt; color: var(--ink-soft); line-height: 1.38; display: block; }
+
+  .compact-page .part-banner { padding: 3.6mm 5mm; margin-bottom: 4mm; }
+  .compact-page h3 { margin: 3.8mm 0 2mm 0; font-size: 10.6pt; }
+  .compact-page table { margin: 2.2mm 0 3mm 0; font-size: 7.9pt; line-height: 1.38; }
+  .compact-page th, .compact-page td { padding: 1.6mm 2.4mm; }
+  .compact-page p, .compact-page li { font-size: 8.8pt; line-height: 1.48; margin-bottom: 1.5mm; }
+
+  .footnote {
+    font-size: 7.4pt;
+    color: var(--ink-muted);
+    line-height: 1.45;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== COVER PAGE ==================== -->
+<section class="cover">
+  <div class="cover-top">
+    <div class="cover-kicker">宜康中醫診所｜醫師臨床實證更新報告</div>
+    <h1>咳嗽（Cough）<br>全貌實證與中西醫整合報告</h1>
+    <p class="cover-sub">
+      從迷走神經反射弧、咳嗽高敏感症候群（CHS）、跨器官病理鑑別，到 P2X3 拮抗劑最新臨床試驗與中醫辨證雙軌評讀——專為第一線醫師打造的嚴謹臨床教科書與門診溝通底稿。
+    </p>
+    <div class="cover-rule"></div>
+
+    <div class="cover-pillars">
+      <div class="cover-pillar">
+        <strong>PART 1｜生理與神經生物學</strong>
+        <span>咳嗽四階段力學、Aδ 機械感受器 vs C 纖維化學感受器、TRPV1/TRPA1 與 P2X3 訊息路徑。</span>
+      </div>
+      <div class="cover-pillar">
+        <strong>PART 2｜分類、牽連與紅旗警訊</strong>
+        <span>急／亞急／慢性咳嗽鑑別、跨系統併發症（漏尿、暈厥、肋骨骨折）與必須轉診紅旗。</span>
+      </div>
+      <div class="cover-pillar">
+        <strong>PART 3–4｜為何難好與現代治療</strong>
+        <span>破解「愈咳愈難好」惡性循環、OTC 與 PPI 迷思、Gefapixant／Camlipixant 與行為療法實證。</span>
+      </div>
+      <div class="cover-pillar">
+        <strong>PART 5–6｜中醫雙軌評讀與附錄</strong>
+        <span>「五臟皆咳」對接現代神經醫學、蘇黃止咳／止嗽散／針灸實證分級、安全邊界與待調閱清單。</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-footer">
+    <div class="cover-meta">
+      <div><strong>報告性質：</strong>醫師臨床實證參考版（附每節門診白話溝通框，可作未來民眾衛教底稿）</div>
+      <div><strong>檢索與編修日期：</strong>2026 年 12 月 24 日｜<strong>核心文獻窗：</strong>2012–2026 年（含國際指引與最新 RCT）</div>
+      <div><strong>資料庫來源：</strong>PubMed (NCBI E-utilities)、PMC Open Access Subset、Europe PMC</div>
+    </div>
+    <div class="cover-integrity">
+      <strong>引用誠信與合規聲明：</strong>本報告所有數據均追溯至已查核之 PMID／DOI／NCT 登錄號，嚴格區分「OA 全文核實」與「僅摘要核實（標註待調閱）」。<strong>本報告全程未使用 Sci-Hub 或任何繞過付費牆之管道。</strong>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== GUIDE & EVIDENCE LEGEND ==================== -->
+<section class="compact-page">
+  <div class="part-banner">
+    <div class="part-label">READER'S GUIDE｜導讀與證據分級系統</div>
+    <h2>如何閱讀本報告與判讀證據等級</h2>
+    <p>本報告採「臨床實證＋白話轉譯」雙層架構；中醫章節採「理論傳承＋現代實證＋整合邊界」三層架構，避免將機轉推測與人體實證混為一談。</p>
+  </div>
+
+  <p>
+    「咳嗽」是基層門診與胸腔科最常見的主訴之一，卻也是醫病雙方最常感到挫折的症狀。過去十年間，國際呼吸醫學界對咳嗽的認識發生了典範轉移：從早期單純尋找「解剖部位病灶（鼻涕倒流、氣喘、胃酸逆流）」，轉向將慢性咳嗽視為一種<strong>以迷走神經感覺高敏感為核心的神經病理狀態——咳嗽高敏感症候群（Cough Hypersensitivity Syndrome, CHS）</strong> <span class="ev ev-a">ev-a</span> <span class="cite">ERS 2020 PMID 31515408; Nature Reviews 2022 PMID 35773287</span>。這正好與《黃帝內經・素問・咳論》兩千年前提出「五臟六腑皆令人咳，非獨肺也」的跨系統視角產生高度對話。
+  </p>
+
+  <h3>證據等級標章說明（Evidence Grading Legend）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:14%;">標章</th>
+        <th style="width:22%;">證據層級</th>
+        <th style="width:42%;">判讀標準與對應文獻類型</th>
+        <th style="width:22%;">門診陳述語氣</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="ev ev-a">ev-a</span></td>
+        <td><strong>人體高品質臨床實證</strong></td>
+        <td>國際臨床指引（ERS/CHEST/BTS）、多中心隨機對照試驗（RCT）或低至中度偏差風險之系統性回顧／統合分析。</td>
+        <td>「臨床試驗／指引證實…」</td>
+      </tr>
+      <tr>
+        <td><span class="ev ev-b">ev-b</span></td>
+        <td><strong>動物或細胞機轉證據</strong></td>
+        <td>動物模型（如小鼠感染後咳嗽模型）、離體神經電生理、網路藥理學或細胞訊息路徑實驗。</td>
+        <td>「機轉上推測…（尚待人體確認）」</td>
+      </tr>
+      <tr>
+        <td><span class="ev ev-c">ev-c</span></td>
+        <td><strong>觀察性／真實世界／名家經驗</strong></td>
+        <td>單臂無對照臨床試驗（Phase IV real-world）、橫斷面調查、流病調查、中醫經典與名老中醫專著／醫案。</td>
+        <td>「真實世界觀察／傳統經驗顯示…」</td>
+      </tr>
+      <tr>
+        <td><span class="ev ev-x">ev-x</span></td>
+        <td><strong>假說或未證實推論</strong></td>
+        <td>專家假說、未經對照驗證之臨床觀察、或正反證據嚴重衝突之項目。</td>
+        <td>「目前仍屬假說，證據不足…」</td>
+      </tr>
+      <tr>
+        <td><span class="ev ev-u">ev-u</span></td>
+        <td><strong>僅摘要／原文未全文核實</strong></td>
+        <td>付費牆文獻目前僅取得 PubMed 摘要可驗證數字（未閱讀全文細項或附錄），已列入附錄《待調閱清單》。</td>
+        <td>「依摘要報告…（待全文核實）」</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="footnote">
+    <strong>中醫雙標籤原則：</strong>中醫章節同時標示<code>證據等級｜來源性質</code>（例如 <span class="ev ev-c">ev-c｜單臂真實世界</span>、<span class="ev ev-b">ev-b｜動物機轉</span>、<span class="ev ev-c">ev-c｜古典專著</span>），既不因名家聲望而高估證據等級，亦不因缺乏雙盲 RCT 而抹煞千年辨證脈絡。
+  </p>
+
+  <h3>全報告章節導覽</h3>
+  <div class="toc-grid">
+    <div class="toc-item">
+      <strong>PART 1｜咳嗽的生理與神經生物學</strong>
+      <span>四階段機械力學、Aδ 與 C 纖維雙通路、TRP/P2X3 受體與 Arnold 迷走耳神經反射。</span>
+    </div>
+    <div class="toc-item">
+      <strong>PART 2｜分類、流行病學與全身牽連</strong>
+      <span>急／亞急／慢性分期、四大病因、跨系統併發症（漏尿、暈厥、骨折）與轉診紅旗。</span>
+    </div>
+    <div class="toc-item">
+      <strong>PART 3｜為什麼咳嗽這麼難好？</strong>
+      <span>CHS 周邊與中樞敏化、愈咳愈傷的惡性循環、四大門診常見迷思（OTC、PPI、抗生素）。</span>
+    </div>
+    <div class="toc-item">
+      <strong>PART 4｜現代西醫藥理與治療版圖</strong>
+      <span>病因導向療法、Gefapixant／Camlipixant 最新數據、神經調節劑、語言治療與蜂蜜實證。</span>
+    </div>
+    <div class="toc-item">
+      <strong>PART 5｜中醫傳承與雙軌實證整合</strong>
+      <span>《內經》五臟皆咳至清代止嗽散；蘇黃止咳、止嗽散、針灸實證評讀與用藥安全邊界。</span>
+    </div>
+    <div class="toc-item">
+      <strong>PART 6｜附錄與待調閱文獻清單</strong>
+      <span>門診速查決策表、PubMed/PMC 檢索查核紀錄、以及建議補齊全文之付費牆清單。</span>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== PART 1 ==================== -->
+<section class="section-break">
+  <div class="part-banner">
+    <div class="part-label">PART 1｜PHYSIOLOGY &amp; NEUROBIOLOGY</div>
+    <h2>咳嗽的生理力學與神經生物學：身體如何「決定」咳這一下？</h2>
+    <p>咳嗽原本是演化上極精密的氣道防衛反射；理解它的神經線路，就能看懂為何「沒有痰、X 光也正常」的人仍會咳到失聲。</p>
+  </div>
+
+  <h3>1.1 咳嗽的機械四階段（Mechanical Phases of Cough）</h3>
+  <p>
+    一次有效的生理性咳嗽（目的在清除異物與過多黏液）需在不到 1 秒內精準協調吸氣肌、喉部聲門與呼氣肌，依序完成四個階段 <span class="ev ev-a">ev-a</span> <span class="cite">Nature Reviews 2022 PMID 35773287 (OA全文)</span>：
+  </p>
+  <ol>
+    <li><strong>吸氣期（Inspiratory phase）：</strong>聲門大開、橫膈與外肋間肌收縮，快速吸入高於平靜潮氣量的空氣，拉長呼氣肌以儲備最大收縮力。</li>
+    <li><strong>壓縮期（Compressive phase）：</strong>聲門緊閉約 0.2 秒，同時腹肌與內肋間肌劇烈收縮，使胸內壓與腹內壓瞬間飆升（這也是劇咳誘發漏尿、暈厥、疝氣與肋骨骨折的力學根源）。</li>
+    <li><strong>呼氣排空期（Expulsive phase）：</strong>聲門驟然開啟，高壓氣流以極高流速衝出氣道，產生剪應力（shear force）將黏液與異物剝離氣管壁排出，同時伴隨特徵性咳嗽聲。</li>
+    <li><strong>放鬆期（Relaxation phase）：</strong>呼吸肌放鬆、胸內壓回降，氣道恢復平靜通氣。</li>
+  </ol>
+
+  <h3>1.2 迷走神經雙通路：Aδ 機械感受器 vs C 纖維化學感受器</h3>
+  <p>
+    支配氣道咳嗽反射的感覺神經幾乎全源自<strong>第十對腦神經——迷走神經（Vagus nerve）</strong>，但解剖與功能上分為兩套截然不同的「警報系統」，分別起源於不同神經節 <span class="ev ev-a">ev-a</span> <span class="cite">Nature Reviews 2022 PMID 35773287; Singh et al. 2020 PMID 33145095</span>：
+  </p>
+  <ul>
+    <li><strong>結狀神經節來源的 Aδ 纖維（Nodose Aδ mechanoreceptors）：</strong>具髓鞘、傳導極快，主要分布於喉部、氣管與大支氣管黏膜下。對<strong>機械碰觸（異物、濃痰）與強酸（pH 驟降）</strong>極度敏感，對辣椒素（capsaicin）不敏感。即使在全身麻醉下仍可觸發，屬於「救命型防嗆反射」。</li>
+    <li><strong>頸靜脈神經節來源的 C 纖維（Jugular C-fiber nociceptors）：</strong>無髓鞘、傳導較慢，廣泛分布於整個呼吸道與食道周邊。細胞膜上高度表現 <strong>TRPV1</strong>（感應熱、酸、辣椒素）、<strong>TRPA1</strong>（感應冷空氣、香菸煙霧、漂白水／刺激性氣味、氧化壓力）以及 <strong>P2X3 嘌呤受體</strong>（感應氣道上皮受損釋放的細胞外 ATP）<span class="ev ev-a">ev-a</span> <span class="cite">Naqvi, Mazzone &amp; Shiloh 2023 PMID 36170660; Thirumalai 2026 PMID 42319606</span>。C 纖維過度活化正是<strong>慢性乾咳、喉嚨癢、聞到冷風或香水就咳</strong>的核心元兇。</li>
+  </ul>
+
+  <div class="figure-box">
+    <div class="figure-head">
+      <span>圖 1｜咳嗽反射弧、迷走神經雙通路與藥物／中醫作用節點</span>
+      <span class="figure-sub">概念示意，非比例／非診斷影像｜依據 PMID 35773287, 33145095, 42319606</span>
+    </div>
+    <svg viewBox="0 0 760 285" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="咳嗽反射弧與雙通路機轉圖">
+      <defs>
+        <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#2a78d6"/>
+        </marker>
+        <marker id="arr-o" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#eb6834"/>
+        </marker>
+        <marker id="arr-t" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1baf7a"/>
+        </marker>
+        <marker id="arr-n" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#16324f"/>
+        </marker>
+      </defs>
+
+      <!-- Column backgrounds -->
+      <rect x="8" y="8" width="188" height="268" rx="6" fill="#f6f8fb" stroke="#dce3ec"/>
+      <text x="102" y="26" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16324f">1. 周邊刺激與感覺受體</text>
+
+      <rect x="212" y="8" width="176" height="268" rx="6" fill="#f6f8fb" stroke="#dce3ec"/>
+      <text x="300" y="26" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16324f">2. 迷走神經傳入雙通路</text>
+
+      <rect x="404" y="8" width="176" height="268" rx="6" fill="#f6f8fb" stroke="#dce3ec"/>
+      <text x="492" y="26" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16324f">3. 腦幹整合與大腦皮質</text>
+
+      <rect x="596" y="8" width="156" height="268" rx="6" fill="#f6f8fb" stroke="#dce3ec"/>
+      <text x="674" y="26" text-anchor="middle" font-size="10.5" font-weight="700" fill="#16324f">4. 傳出運動與臨床症狀</text>
+
+      <!-- Path A: A-delta -->
+      <rect x="18" y="42" width="168" height="72" rx="5" fill="#ffffff" stroke="#2a78d6" stroke-width="1.5"/>
+      <text x="26" y="59" font-size="9.5" font-weight="700" fill="#1b4e8c">物理／急性保護刺激</text>
+      <text x="26" y="75" font-size="8.6" fill="#435266">• 異物嗆入、濃稠痰液</text>
+      <text x="26" y="89" font-size="8.6" fill="#435266">• 胃酸驟降（低 pH）</text>
+      <text x="26" y="103" font-size="8.6" fill="#435266">• 喉／大支氣管機械牽張</text>
+
+      <rect x="224" y="48" width="152" height="60" rx="5" fill="#e8f1fb" stroke="#2a78d6" stroke-width="1.5"/>
+      <text x="300" y="66" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1b4e8c">Aδ 機械感受神經</text>
+      <text x="300" y="81" text-anchor="middle" font-size="8.3" fill="#435266">結狀神經節 (Nodose)</text>
+      <text x="300" y="95" text-anchor="middle" font-size="8.2" fill="#1b4e8c">有髓鞘・快傳導・救命反射</text>
+
+      <!-- Path B: C-fiber -->
+      <rect x="18" y="132" width="168" height="92" rx="5" fill="#ffffff" stroke="#eb6834" stroke-width="1.5"/>
+      <text x="26" y="149" font-size="9.5" font-weight="700" fill="#a63d12">發炎／化學／微小刺激</text>
+      <text x="26" y="165" font-size="8.6" fill="#435266">• 細胞外 ATP → <tspan font-weight="700" fill="#a63d12">P2X3 受體</tspan></text>
+      <text x="26" y="179" font-size="8.6" fill="#435266">• 冷風／菸味 → <tspan font-weight="700" fill="#a63d12">TRPA1 受體</tspan></text>
+      <text x="26" y="193" font-size="8.6" fill="#435266">• 熱／酸／發炎 → <tspan font-weight="700" fill="#a63d12">TRPV1 受體</tspan></text>
+      <text x="26" y="207" font-size="8.4" fill="#6b7b8f">（病原體與細胞激素直接敏化）</text>
+
+      <rect x="224" y="142" width="152" height="72" rx="5" fill="#fff3ed" stroke="#eb6834" stroke-width="1.5"/>
+      <text x="300" y="160" text-anchor="middle" font-size="9.5" font-weight="700" fill="#a63d12">C 纖維化學傷害感受器</text>
+      <text x="300" y="175" text-anchor="middle" font-size="8.3" fill="#435266">頸靜脈神經節 (Jugular)</text>
+      <text x="300" y="189" text-anchor="middle" font-size="8.2" fill="#a63d12">無髓鞘・慢性乾咳與喉癢核心</text>
+      <text x="300" y="203" text-anchor="middle" font-size="7.8" fill="#6b7b8f">釋放 SP / CGRP 神經胜肽</text>
+
+      <!-- Central processing -->
+      <rect x="416" y="46" width="152" height="66" rx="5" fill="#ffffff" stroke="#16324f" stroke-width="1.5"/>
+      <text x="492" y="64" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16324f">延腦孤束核 (NTS)／Pa5</text>
+      <text x="492" y="79" text-anchor="middle" font-size="8.3" fill="#435266">整合周邊輸入與突觸放大</text>
+      <text x="492" y="93" text-anchor="middle" font-size="8.2" fill="#9c2b23">中樞敏化：微弱訊號被放大</text>
+      <text x="492" y="105" text-anchor="middle" font-size="7.8" fill="#6b7b8f">（類似神經病變性疼痛）</text>
+
+      <rect x="416" y="134" width="152" height="68" rx="5" fill="#eef9f4" stroke="#1baf7a" stroke-width="1.5"/>
+      <text x="492" y="152" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f6847">大腦皮質「咳嗽衝動」網絡</text>
+      <text x="492" y="167" text-anchor="middle" font-size="8.2" fill="#435266">島葉、前扣帶迴、體感覺皮質</text>
+      <text x="492" y="181" text-anchor="middle" font-size="8.2" fill="#0f6847">下行抑制通路（可主動壓抑）</text>
+      <text x="492" y="194" text-anchor="middle" font-size="7.8" fill="#6b7b8f">← 行為／語言治療 (SLT) 靶點</text>
+
+      <!-- Efferent output -->
+      <rect x="606" y="52" width="136" height="86" rx="5" fill="#ffffff" stroke="#16324f" stroke-width="1.5"/>
+      <text x="674" y="70" text-anchor="middle" font-size="9.5" font-weight="700" fill="#16324f">運動傳出執行</text>
+      <text x="614" y="86" font-size="8.3" fill="#435266">• 喉返神經 → 聲門開闔</text>
+      <text x="614" y="100" font-size="8.3" fill="#435266">• 膈神經 → 橫膈收縮</text>
+      <text x="614" y="114" font-size="8.3" fill="#435266">• 脊髓神經 → 腹／肋間肌</text>
+      <text x="614" y="128" font-size="8.2" font-weight="700" fill="#16324f">→ 爆發性高壓氣流</text>
+
+      <!-- Intervention bar at bottom -->
+      <rect x="18" y="234" width="724" height="34" rx="5" fill="#fef6e4" stroke="#eda100" stroke-width="1.2"/>
+      <text x="28" y="249" font-size="8.4" font-weight="700" fill="#8a5a00">關鍵藥物與治療介入點：</text>
+      <text x="155" y="249" font-size="8.2" fill="#435266">① <tspan font-weight="700" fill="#a63d12">P2X3 拮抗劑</tspan>（Gefapixant / Camlipixant）阻斷周邊 ATP 訊號</text>
+      <text x="488" y="249" font-size="8.2" fill="#435266">② <tspan font-weight="700" fill="#16324f">神經調節劑</tspan>（Gabapentin / 低劑量 Morphine）降中樞興奮</text>
+      <text x="28" y="262" font-size="8.2" fill="#435266">③ <tspan font-weight="700" fill="#0f6847">中藥機轉假說 (ev-b)</tspan>：止嗽散小鼠模型下調 TRPA1/TRPV1 與 SP/CGRP　④ <tspan font-weight="700" fill="#0f6847">語言行為治療 (PSALTI)</tspan>：強化皮質下行抑制</text>
+
+      <!-- Arrows -->
+      <line x1="186" y1="78" x2="220" y2="78" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#arr-b)"/>
+      <line x1="186" y1="178" x2="220" y2="178" stroke="#eb6834" stroke-width="1.8" marker-end="url(#arr-o)"/>
+      <line x1="376" y1="78" x2="412" y2="78" stroke="#2a78d6" stroke-width="1.8" marker-end="url(#arr-b)"/>
+      <path d="M 376 172 C 396 172, 396 92, 412 92" fill="none" stroke="#eb6834" stroke-width="1.8" marker-end="url(#arr-o)"/>
+      <line x1="492" y1="112" x2="492" y2="130" stroke="#16324f" stroke-width="1.6" marker-end="url(#arr-n)"/>
+      <line x1="506" y1="134" x2="506" y2="116" stroke="#1baf7a" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arr-t)"/>
+      <line x1="568" y1="80" x2="602" y2="80" stroke="#16324f" stroke-width="1.8" marker-end="url(#arr-n)"/>
+    </svg>
+    <div class="figure-cap">
+      <strong>圖說：</strong>Aδ 纖維負責急性異物清除，P2X3 拮抗劑不阻斷此通路因此保留正常防嗆保護；慢性難治性咳嗽主要源自 C 纖維過度表現 TRPV1/TRPA1/P2X3 及延腦（NTS／Pa5）突觸中樞敏化，使原本無害的冷空氣、說話或氣味即觸發劇烈「咳嗽衝動（urge-to-cough）」。
+    </div>
+  </div>
+
+  <div class="callout c-pearl">
+    <div class="callout-title">臨床要點｜門診床邊就能測出的迷走神經高敏感：Arnold 耳神經反射</div>
+    <p style="margin:0;">
+      迷走神經有一支耳分支（Arnold's nerve）支配外耳道。一項納入 500 人的臨床研究以棉棒輕觸外耳道發現：<strong>25.5% 的慢性咳嗽成人</strong>會立刻誘發咳嗽（女性高達 <strong>31.6%</strong>，男性 12.5%，90.2% 為單側），是健康成人（僅 <strong>2%</strong>）的 <strong>12 倍以上</strong>；但在慢性咳嗽兒童僅 3% <span class="ev ev-c">ev-c</span> <span class="ev ev-u">僅摘要</span> <span class="cite">Dicpinigaitis et al., Chest 2018 PMID 29197546</span>。這直接證實成人慢性咳嗽的迷走神經高敏感多為<strong>後天獲得性神經可塑性改變</strong>（如病毒感染後誘發）。
+    </p>
+  </div>
+
+  <div class="c-say">
+    <div class="callout-title">💬 門診白話框（可直接對病人說明）</div>
+    <p>「咳嗽就像氣管裡的煙霧偵測器。原本是為了把痰、灰塵或嗆到的水噴出來保護肺部；但感冒或發炎過後，這組神經警報器常會『過度敏感』，就像煙霧偵測器調太靈敏，連吹點冷氣、講幾句話、聞到油煙味就大響特響。所以有時候肺裡其實沒有痰、X 光也乾淨，還是會覺得喉嚨一直癢、忍不住想咳。」</p>
+  </div>
+</section>
+
+<!-- ==================== PART 2 ==================== -->
+<section class="section-break">
+  <div class="part-banner">
+    <div class="part-label">PART 2｜CLASSIFICATION, ETIOLOGY &amp; MULTISYSTEM IMPACT</div>
+    <h2>咳嗽的分類、病因光譜與全身牽連</h2>
+    <p>時間軸（3 週與 8 週）是第一線分流的核心；而「咳嗽會牽連到什麼？」不僅指胸腔外病因，更包含劇咳對全身七大系統造成的嚴重併發症。</p>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <div class="stat-val">6.22%</div>
+      <div class="stat-lbl">中國成人慢性咳嗽盛行率</div>
+      <div class="stat-note">15 項研究 N=141,114；北方 8.70% 顯著高於南方 4.38%（PMID 35151307 OA）</div>
+    </div>
+    <div class="stat-card orange">
+      <div class="stat-val">5.0%</div>
+      <div class="stat-lbl">美國成人慢性咳嗽盛行率</div>
+      <div class="stat-note">NHWS N=74,977；顯著增加焦慮憂鬱、失眠與急診住院（PMID 34333189）</div>
+    </div>
+    <div class="stat-card teal">
+      <div class="stat-val">~65%</div>
+      <div class="stat-lbl">慢性咳嗽女性合併應力性漏尿</div>
+      <div class="stat-note">門診中約 2/3 患者為女性，其中約 65% 受咳後漏尿困擾（PMID 35773287 OA）</div>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-val">11.2–11.6年</div>
+      <div class="stat-lbl">難治性咳嗽平均病程</div>
+      <div class="stat-note">COUGH-1/2 (N=2,044) 納入試驗患者平均已咳逾 11 年（PMID 35248186）</div>
+    </div>
+  </div>
+
+  <h3>2.1 依病程分期的病因分流（CHEST 2018 / ERS 2020 / BTS 2023）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:16%;">分期與時間窗</th>
+        <th style="width:34%;">最常見病因</th>
+        <th style="width:34%;">臨床特徵與第一線策略</th>
+        <th style="width:16%;">實證來源</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>急性咳嗽</strong><br>&lt; 3 週</td>
+        <td>病毒性上呼吸道感染（普通感冒、流感、COVID-19）、急性支氣管炎；少數為肺炎、肺栓塞、心衰竭惡化。</td>
+        <td>先排除肺炎／低血氧／心肺急症；大多數病毒性咳嗽具自限性，避免濫用抗生素。</td>
+        <td><span class="ev ev-a">ev-a</span> <span class="cite">CHEST 2018 PMID 29080708</span></td>
+      </tr>
+      <tr>
+        <td><strong>亞急性咳嗽</strong><br>3–8 週</td>
+        <td><strong>感染後咳嗽（PIC，佔 40–50%）</strong>、百日咳（Pertussis）、原有氣喘／COPD 惡化、上氣道咳嗽症候群（UACS）。</td>
+        <td>PIC 多源自氣道上皮受損與暫時性神經高敏感；若咳逾 8 週則轉入慢性咳嗽流程。</td>
+        <td><span class="ev ev-a">ev-a</span> <span class="cite">PMID 29080708; 36405059</span></td>
+      </tr>
+      <tr>
+        <td><strong>慢性咳嗽</strong><br>&gt; 8 週（兒童 &gt; 4 週）</td>
+        <td><strong>四大主因（中國資料佔 75.2–87.6%）：</strong><br>1. 咳嗽變異型氣喘（CVA）<br>2. 上氣道咳嗽症候群（UACS／鼻涕倒流）<br>3. 非氣喘性嗜酸性球支氣管炎（NAEB）<br>4. 胃食道逆流相關咳嗽（GERC）<br>另含：ACEi 降壓藥、異位性咳嗽（AC）、支氣管擴張、ILD、難治性／不明原因慢性咳嗽（RCC/UCC）。</td>
+        <td>務必安排<strong>胸部 X 光 + 肺功能（含支氣管擴張試驗）</strong>、清查藥物史（ACEi）、檢視抽菸史，再依「可治療特質（Treatable Traits）」逐一驗證。</td>
+        <td><span class="ev ev-a">ev-a</span> <span class="cite">ERS 2020 PMID 31515408; Lai 2020 PMID 31912413</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="figure-box">
+    <div class="figure-head">
+      <span>圖 2｜慢性咳嗽區域盛行率與四大核心病因佔比</span>
+      <span class="figure-sub">左：族群盛行率（%）；右：跨系統受累比例｜來源：PMID 35151307 (OA), 34333189, 29197546, 35773287 (OA)</span>
+    </div>
+    <svg viewBox="0 0 760 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="慢性咳嗽盛行率與臨床特徵條狀圖">
+      <!-- Left panel: Prevalence -->
+      <text x="16" y="20" font-size="9.5" font-weight="700" fill="#16324f">A. 社區慢性咳嗽盛行率比較（%）</text>
+      <line x1="150" y1="30" x2="150" y2="172" stroke="#bcc8d8" stroke-width="1"/>
+      <line x1="150" y1="172" x2="360" y2="172" stroke="#bcc8d8" stroke-width="1"/>
+      <!-- grid -->
+      <line x1="255" y1="30" x2="255" y2="172" stroke="#eef2f6" stroke-dasharray="2,2"/>
+      <line x1="360" y1="30" x2="360" y2="172" stroke="#eef2f6" stroke-dasharray="2,2"/>
+      <text x="150" y="185" text-anchor="middle" font-size="7.8" fill="#6b7b8f">0%</text>
+      <text x="255" y="185" text-anchor="middle" font-size="7.8" fill="#6b7b8f">5%</text>
+      <text x="360" y="185" text-anchor="middle" font-size="7.8" fill="#6b7b8f">10%</text>
+
+      <!-- Bars: scale 21px per 1% -->
+      <text x="144" y="49" text-anchor="end" font-size="8.4" fill="#18222f">中國北方成人</text>
+      <rect x="150" y="38" width="182.7" height="15" rx="2" fill="#eb6834"/>
+      <text x="337" y="49" font-size="8.4" font-weight="700" fill="#a63d12">8.70%</text>
+
+      <text x="144" y="75" text-anchor="end" font-size="8.4" fill="#18222f">中國社區兒童</text>
+      <rect x="150" y="64" width="161.1" height="15" rx="2" fill="#eda100"/>
+      <text x="315" y="75" font-size="8.4" font-weight="700" fill="#8a5a00">7.67%</text>
+
+      <text x="144" y="101" text-anchor="end" font-size="8.4" fill="#18222f">中國成人整體</text>
+      <rect x="150" y="90" width="130.6" height="15" rx="2" fill="#2a78d6"/>
+      <text x="285" y="101" font-size="8.4" font-weight="700" fill="#1b4e8c">6.22%</text>
+
+      <text x="144" y="127" text-anchor="end" font-size="8.4" fill="#18222f">美國成人 (NHWS)</text>
+      <rect x="150" y="116" width="105" height="15" rx="2" fill="#1baf7a"/>
+      <text x="259" y="127" font-size="8.4" font-weight="700" fill="#0f6847">5.00%</text>
+
+      <text x="144" y="153" text-anchor="end" font-size="8.4" fill="#18222f">中國南方成人</text>
+      <rect x="150" y="142" width="92.0" height="15" rx="2" fill="#2a78d6" opacity="0.65"/>
+      <text x="246" y="153" font-size="8.4" font-weight="700" fill="#1b4e8c">4.38%</text>
+
+      <!-- Divider -->
+      <line x1="392" y1="12" x2="392" y2="190" stroke="#dce3ec" stroke-dasharray="3,3"/>
+
+      <!-- Right panel: Key clinical proportions -->
+      <text x="410" y="20" font-size="9.5" font-weight="700" fill="#16324f">B. 慢性咳嗽關鍵臨床特徵比例（%）</text>
+      <line x1="555" y1="30" x2="555" y2="172" stroke="#bcc8d8" stroke-width="1"/>
+      <line x1="555" y1="172" x2="735" y2="172" stroke="#bcc8d8" stroke-width="1"/>
+      <text x="555" y="185" text-anchor="middle" font-size="7.8" fill="#6b7b8f">0%</text>
+      <text x="645" y="185" text-anchor="middle" font-size="7.8" fill="#6b7b8f">50%</text>
+      <text x="735" y="185" text-anchor="middle" font-size="7.8" fill="#6b7b8f">100%</text>
+
+      <!-- scale 1.8px per 1% -->
+      <text x="549" y="49" text-anchor="end" font-size="8.2" fill="#18222f">四大病因佔比(中)</text>
+      <rect x="555" y="38" width="146.5" height="15" rx="2" fill="#2a78d6"/>
+      <text x="705" y="49" font-size="8.1" font-weight="700" fill="#1b4e8c">75–88%</text>
+
+      <text x="549" y="75" text-anchor="end" font-size="8.2" fill="#18222f">COUGH-1/2 女性比</text>
+      <rect x="555" y="64" width="134.3" height="15" rx="2" fill="#1baf7a"/>
+      <text x="693" y="75" font-size="8.1" font-weight="700" fill="#0f6847">74.6%</text>
+
+      <text x="549" y="101" text-anchor="end" font-size="8.2" fill="#18222f">女性合併漏尿比例</text>
+      <rect x="555" y="90" width="117" height="15" rx="2" fill="#eb6834"/>
+      <text x="676" y="101" font-size="8.1" font-weight="700" fill="#a63d12">~65%</text>
+
+      <text x="549" y="127" text-anchor="end" font-size="8.2" fill="#18222f">女性耳反射陽性</text>
+      <rect x="555" y="116" width="56.9" height="15" rx="2" fill="#eda100"/>
+      <text x="616" y="127" font-size="8.1" font-weight="700" fill="#8a5a00">31.6%</text>
+
+      <text x="549" y="153" text-anchor="end" font-size="8.2" fill="#18222f">健康人耳反射陽性</text>
+      <rect x="555" y="142" width="3.6" height="15" rx="2" fill="#94a3b8"/>
+      <text x="564" y="153" font-size="8.1" font-weight="700" fill="#435266">2.0%</text>
+    </svg>
+    <div class="figure-cap">
+      <strong>量級對照說明：</strong>左圖為一般社區族群橫斷面盛行率（分母為社區總人口）；右圖為各專科慢性咳嗽患者群體之內部比例（分母不同，切勿跨圖直接加減）。中國北方盛行率近乎南方兩倍，可能與冬季乾冷空氣及空污暴露有關（PMID 35151307）。
+    </div>
+  </div>
+
+  <h3>2.2 咳嗽會牽連到什麼？（跨器官雙向影響）</h3>
+  <p>
+    咳嗽的「牽連」是雙向的：一方面<strong>胸腔外的器官病變</strong>（鼻竇、咽喉、食道、心臟衰竭肺水腫、甚至 5% 心室心律不整個案與外耳道異物）都可透過迷走神經共通支配誘發咳嗽；另一方面，<strong>長期劇烈咳嗽產生的胸腹高壓</strong>會反過來傷害七大器官系統 <span class="ev ev-a">ev-a</span> <span class="cite">Nature Reviews 2022 PMID 35773287 (OA); Chang et al. 2022 PMID 35000303</span>：
+  </p>
+  <ul>
+    <li><strong>泌尿與骨盆底：</strong>女性慢性咳嗽者約 <strong>65% 合併應力性尿失禁</strong>，是最常被羞於啟齒卻最嚴重打擊生活品質的併發症；嚴重者甚至誘發子宮或直腸脫垂。</li>
+    <li><strong>心血管與神經系統：</strong>咳嗽性暈厥（cough syncope，劇咳使胸內壓驟升阻礙靜脈回流、短暫腦灌流不足，恐致跌倒頭部外傷）、結膜下出血、頭痛。</li>
+    <li><strong>骨骼肌肉與消化系統：</strong>咳嗽誘發肋骨疲勞性骨折（尤見於停經後骨鬆女性）、腹壁或鼠蹊部疝氣、以及反覆胸腹壓差<strong>反向加劇胃食道逆流</strong>（形成「咳 → 逆流 → 更咳」的自我強化迴圈）。</li>
+    <li><strong>咽喉與精神社會：</strong>聲帶水腫與發聲困難（dysphonia）、睡眠中斷、顯著升高的重度焦慮與憂鬱比例、職場生產力下降與社交孤立 <span class="ev ev-c">ev-c</span> <span class="cite">Meltzer et al. 2021 PMID 34333189</span>。</li>
+  </ul>
+
+  <div class="callout c-safe">
+    <div class="callout-title">⚠️ 安全警訊｜門診必須立即轉診／安排影像檢查之紅旗徵象（Red Flags）</div>
+    <p style="margin:0;">
+      凡咳嗽合併下列任一徵象，<strong>不得僅作一般鎮咳或單純中藥調理</strong>，應立即安排胸部 X 光（必要時低劑量胸部 CT）或轉介胸腔／耳鼻喉專科 <span class="ev ev-a">ev-a</span> <span class="cite">ERS 2020 PMID 31515408; BTS 2023 PMID 38088193</span>：<br>
+      ① <strong>咳血</strong>（痰中帶血絲或鮮血）　② <strong>不明原因體重減輕、持續發燒或夜間盜汗</strong>（警覺肺癌、肺結核）　③ <strong>年齡 &gt; 45 歲且有重度吸菸史</strong>（新發咳嗽或咳嗽型態改變）　④ <strong>進行性呼吸困難、靜止喘鳴、單側局部哮鳴音</strong>　⑤ <strong>持續聲音沙啞 &gt; 4 週、吞嚥困難或嘔吐</strong>　⑥ <strong>免疫低下患者或疑似異物吸入（尤見於幼兒與吞嚥障礙長者）</strong>。
+    </p>
+  </div>
+
+  <div class="c-say">
+    <div class="callout-title">💬 門診白話框（可直接對病人說明）</div>
+    <p>「很多人以為咳嗽只是肺的問題，其實鼻子倒流、胃酸往上衝、氣管過敏，甚至某種降血壓藥（ACEi）都會引起久咳。而且久咳不只是『很吵』而已，長期用力咳會讓肚子跟胸腔壓力暴增，造成漏尿、失眠、聲音沙啞，甚至有人咳到肋骨裂開。所以超過三個禮拜還沒好，一定要找出背後真正的原因，有咳血、暴瘦或喘的時候更要先照 X 光確認安全。」</p>
+  </div>
+</section>
+
+<!-- ==================== PART 3 ==================== -->
+<section class="section-break">
+  <div class="part-banner">
+    <div class="part-label">PART 3｜WHY IS COUGH SO HARD TO CURE?</div>
+    <h2>為什麼咳嗽這麼難好？——解析咳嗽高敏感與四大門診迷思</h2>
+    <p>「感冒早好了、痰也沒了，為什麼還是咳不停？」現代神經醫學已將難治性慢性咳嗽重新定義為類似「神經病變性疼痛」的狀態。</p>
+  </div>
+
+  <h3>3.1 核心答案：咳嗽高敏感症候群（Cough Hypersensitivity Syndrome, CHS）</h3>
+  <p>
+    許多醫師在門診都遇過這類病人：氣喘吸藥了、鼻噴劑噴了、胃藥也吃了，卻依然一進冷氣房、一開口講話或聞到香水就劇烈乾咳。ERS 2020 指引與 2022 <em>Nature Reviews Disease Primers</em> 明確指出：這類患者存在<strong>周邊與中樞神經雙重敏化（peripheral &amp; central sensitization）</strong> <span class="ev ev-a">ev-a</span> <span class="cite">PMID 31515408; 35773287 (OA全文)</span>：
+  </p>
+  <ul>
+    <li><strong>像「神經痛」一樣的異常訊號：</strong>神經病變性疼痛患者「輕摸皮膚就劇痛（allodynia）」；CHS 患者則是「吸入微涼空氣、大笑、說話就劇咳（allotussia）」，或對微小刺激反應過度（hypertussia）<span class="ev ev-a">ev-a</span> <span class="cite">Chung et al. 2013 PMID 24429206; 2022 PMID 35773287</span>。</li>
+    <li><strong>感染後的神經重塑：</strong>呼吸道病毒（如 RSV、流感、SARS-CoV-2）與發炎介質（IL-1β、TNF-α、NGF）會剝損氣道表皮、裸露感覺神經末梢，並上調 TRPV1/TRPA1/P2X3 通道表現；即便病毒已清除，神經閾值仍可能長期停留在低檔 <span class="ev ev-a">ev-a</span> <span class="cite">Naqvi et al. 2023 PMID 36170660</span>。</li>
+    <li><strong>性別與年齡差異：</strong>女性的辣椒素咳嗽反射閾值天生較男性低，停經前後（50–60 歲）更是慢性咳嗽高峰期，約佔專科門診的三分之二 <span class="ev ev-a">ev-a</span> <span class="cite">ERS 2020 PMID 31515408 (OA)</span>。</li>
+    <li><strong>「多重病因重疊」與「喉部功能障礙」：</strong>單一患者常同時合併 UACS + CVA 或 GERC，只治其一自然反覆；此外，約高比例 CHS 患者同時合併誘發性喉阻塞（ILO）或喉部高敏感，常被誤診為難治氣喘 <span class="ev ev-c">ev-c</span> <span class="cite">Vertigan et al. 2018 PMID 29729441</span>。</li>
+  </ul>
+
+  <div class="figure-box">
+    <div class="figure-head">
+      <span>圖 3｜「愈咳愈難好」的五步驟自我強化惡性循環</span>
+      <span class="figure-sub">概念示意｜為何單純忍耐或無效鎮咳常使咳嗽遷延數月甚至數年</span>
+    </div>
+    <svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="咳嗽惡性循環機轉圖">
+      <defs>
+        <marker id="arr-cyc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#eb6834"/>
+        </marker>
+        <marker id="arr-brk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+          <path d="M 0 1 L 10 5 L 0 9 z" fill="#1baf7a"/>
+        </marker>
+      </defs>
+
+      <!-- 5 nodes in horizontal loop -->
+      <rect x="14" y="24" width="130" height="72" rx="6" fill="#fff7f3" stroke="#eb6834" stroke-width="1.5"/>
+      <text x="79" y="44" text-anchor="middle" font-size="9.2" font-weight="700" fill="#a63d12">① 初始觸發</text>
+      <text x="79" y="60" text-anchor="middle" font-size="8.1" fill="#435266">病毒感染、過敏發炎</text>
+      <text x="79" y="73" text-anchor="middle" font-size="8.1" fill="#435266">逆流刺激、空污暴露</text>
+      <text x="79" y="87" text-anchor="middle" font-size="7.7" fill="#6b7b8f">→ 啟動頻繁咳嗽</text>
+
+      <rect x="166" y="24" width="130" height="72" rx="6" fill="#fff7f3" stroke="#eb6834" stroke-width="1.5"/>
+      <text x="231" y="44" text-anchor="middle" font-size="9.2" font-weight="700" fill="#a63d12">② 氣道機械微創傷</text>
+      <text x="231" y="60" text-anchor="middle" font-size="8.1" fill="#435266">高速氣流反覆撞擊</text>
+      <text x="231" y="73" text-anchor="middle" font-size="8.1" fill="#435266">聲帶與氣管上皮受損</text>
+      <text x="231" y="87" text-anchor="middle" font-size="7.7" fill="#a63d12">→ 釋放大量細胞外 ATP</text>
+
+      <rect x="318" y="24" width="130" height="72" rx="6" fill="#fff7f3" stroke="#eb6834" stroke-width="1.5"/>
+      <text x="383" y="44" text-anchor="middle" font-size="9.2" font-weight="700" fill="#a63d12">③ 神經源性發炎</text>
+      <text x="383" y="60" text-anchor="middle" font-size="8.1" fill="#435266">ATP 持續激活 P2X3</text>
+      <text x="383" y="73" text-anchor="middle" font-size="8.1" fill="#435266">釋放 SP / CGRP / NGF</text>
+      <text x="383" y="87" text-anchor="middle" font-size="7.7" fill="#6b7b8f">→ 上調 TRPV1/TRPA1</text>
+
+      <rect x="470" y="24" width="130" height="72" rx="6" fill="#fff7f3" stroke="#eb6834" stroke-width="1.5"/>
+      <text x="535" y="44" text-anchor="middle" font-size="9.2" font-weight="700" fill="#a63d12">④ 中樞敏化放大</text>
+      <text x="535" y="60" text-anchor="middle" font-size="8.1" fill="#435266">延腦 NTS 突觸強化</text>
+      <text x="535" y="73" text-anchor="middle" font-size="8.1" fill="#435266">皮質下行抑制力衰退</text>
+      <text x="535" y="87" text-anchor="middle" font-size="7.7" fill="#6b7b8f">→ 咳嗽閾值大幅下降</text>
+
+      <rect x="622" y="24" width="124" height="72" rx="6" fill="#fdeeed" stroke="#c0392b" stroke-width="1.6"/>
+      <text x="684" y="44" text-anchor="middle" font-size="9.2" font-weight="700" fill="#9c2218">⑤ 日常微刺激即咳</text>
+      <text x="684" y="60" text-anchor="middle" font-size="8.1" fill="#435266">冷氣、講話、香水</text>
+      <text x="684" y="73" text-anchor="middle" font-size="8.1" fill="#435266">劇咳又誘發胃逆流</text>
+      <text x="684" y="87" text-anchor="middle" font-size="7.7" fill="#9c2218">→ 回到 ② 持續惡化</text>
+
+      <!-- Forward arrows -->
+      <line x1="144" y1="60" x2="162" y2="60" stroke="#eb6834" stroke-width="1.8" marker-end="url(#arr-cyc)"/>
+      <line x1="296" y1="60" x2="314" y2="60" stroke="#eb6834" stroke-width="1.8" marker-end="url(#arr-cyc)"/>
+      <line x1="448" y1="60" x2="466" y2="60" stroke="#eb6834" stroke-width="1.8" marker-end="url(#arr-cyc)"/>
+      <line x1="600" y1="60" x2="618" y2="60" stroke="#eb6834" stroke-width="1.8" marker-end="url(#arr-cyc)"/>
+
+      <!-- Feedback arrow from 5 back to 2 -->
+      <path d="M 684 96 L 684 126 L 231 126 L 231 100" fill="none" stroke="#eb6834" stroke-width="1.6" stroke-dasharray="4,2" marker-end="url(#arr-cyc)"/>
+      <text x="458" y="121" text-anchor="middle" font-size="8.1" font-weight="700" fill="#a63d12">「咳本身就會製造更多咳」——即便原本的病毒或過敏原已消失，循環仍會自行運轉</text>
+
+      <!-- Break points -->
+      <rect x="14" y="142" width="732" height="36" rx="5" fill="#eef9f4" stroke="#1baf7a" stroke-width="1.2"/>
+      <text x="26" y="158" font-size="8.4" font-weight="700" fill="#0f6847">打斷循環的四大戰略節點：</text>
+      <text x="170" y="158" font-size="8.2" fill="#18222f">在①清除可治療病因（ICS/抗組織胺/停ACEi）｜在②喉部保濕與止咳行為技巧（PSALTI）</text>
+      <text x="26" y="171" font-size="8.2" fill="#18222f">在③阻斷 P2X3／調節神經源性發炎（中藥清潤宣肺、P2X3 拮抗劑）｜在④下調中樞敏化（Gabapentin／低劑量嗎啡／針灸調節）</text>
+    </svg>
+  </div>
+
+  <h3>3.2 破除門診最常見的四大實證迷思</h3>
+
+  <div class="callout c-myth">
+    <div class="callout-title">破迷思 1｜「市售止咳成藥（OTC）對急性感冒咳嗽很有用？」</div>
+    <p style="margin:0;">
+      <strong>實證真相：</strong>Cochrane 系統性回顧納入 <strong>29 項安慰劑對照 RCT（共 4,835 人，含 3,799 位成人與 1,036 位兒童）</strong>結論明確指出：<strong>沒有良好證據支持或反對口服 OTC 止咳藥對急性咳嗽有效</strong>；在兒童中，鎮咳藥、抗組織胺及複方均不優於安慰劑，且含抗組織胺與 Dextromethorphan 之製劑有較高不良反應風險 <span class="ev ev-a">ev-a</span> <span class="ev ev-u">僅摘要</span> <span class="cite">Smith et al., Cochrane 2014 PMID 25420096</span>。
+    </p>
+  </div>
+
+  <div class="callout c-myth">
+    <div class="callout-title">破迷思 2｜「久咳不癒就先開 PPI（質子幫浦抑制劑）當胃食道逆流試試看？」</div>
+    <p style="margin:0;">
+      <strong>實證真相：</strong>CHEST 2016 逆流性咳嗽指引與 ERS 2020 指引均<strong>不建議對「沒有胃酸逆流症狀（火燒心、溢酸）」的慢性咳嗽常規單獨使用 PPI</strong> <span class="ev ev-a">ev-a</span> <span class="cite">Kahrilas et al., Chest 2016 PMID 27614002; ERS 2020 PMID 31515408 (OA)</span>。系統性回顧（9 項 RCT）顯示：有客觀病理性食道酸暴露者使用抑酸劑的治療獲益為 <strong>12.5%–35.8%</strong>，但<strong>無病理性酸暴露者僅 0.0%–8.6%</strong>（幾乎等同安慰劑），反倒可能增加非酸液體／氣體逆流未解與長期 PPI 副作用 <span class="ev ev-a">ev-a</span> <span class="cite">Kahrilas et al., Chest 2013 PMID 23117307</span>。飲食調整、減重與促蠕動劑才是關鍵基石。
+    </p>
+  </div>
+
+  <div class="callout c-myth">
+    <div class="callout-title">破迷思 3｜「沒喘、沒咻咻聲，就不可能是氣喘？」</div>
+    <p style="margin:0;">
+      <strong>實證真相：</strong><strong>咳嗽變異型氣喘（CVA）</strong>與<strong>非氣喘性嗜酸性球支氣管炎（NAEB）</strong>都以「慢性乾咳或夜咳」為唯一或主要表現，完全可以沒有喘鳴！在中國慢性咳嗽病因中兩者佔比極高，若未評估呼氣一氧化氮（FeNO）、誘導痰嗜酸性球或給予 2–4 週吸入型類固醇（ICS）診斷性治療，極易漏診 <span class="ev ev-a">ev-a</span> <span class="cite">ERS 2020 PMID 31515408 (OA); Lai 2020 PMID 31912413</span>。
+    </p>
+  </div>
+
+  <div class="c-say">
+    <div class="callout-title">💬 門診白話框（可直接對病人說明）</div>
+    <p>「咳嗽會拖這麼久，常常是因為『咳本身會磨傷氣管跟喉嚨』，越用力咳、神經越發炎，神經越發炎就越想咳，變成一個惡性循環。市面上的感冒止咳藥水對很多久咳其實效果有限；沒有火燒心就狂吃胃藥也常常沒效。我們要做的不是硬壓症狀，而是先抓出幕後推手，再把過度敏感的氣管神經安撫下來。」</p>
+  </div>
+</section>
+
+<!-- ==================== PART 4 ==================== -->
+<section class="section-break">
+  <div class="part-banner">
+    <div class="part-label">PART 4｜WESTERN PHARMACOLOGY &amp; CURRENT THERAPIES</div>
+    <h2>現代西醫藥理與治療版圖：從傳統對因治療到 P2X3 精準新藥</h2>
+    <p>過去醫師面對難治性慢性咳嗽幾乎束手無策；近五年隨著 P2X3 嘌呤受體拮抗劑與行為抑咳療法的突破，治療格局正快速改寫。</p>
+  </div>
+
+  <h3>4.1 急性咳嗽與病因導向治療（Treatable Traits）</h3>
+  <ul>
+    <li><strong>急性上呼吸道感染咳嗽——蜂蜜的實證勝過常規照護：</strong>一項納入 14 項研究的系統性回顧與統合分析顯示，相較於常規照護，蜂蜜顯著改善綜合症狀分數（MD -3.96, 95% CI -5.42 to -2.51）、<strong>咳嗽頻率（SMD -0.36）與咳嗽嚴重度（SMD -0.44）</strong> <span class="ev ev-a">ev-a</span> <span class="ev ev-u">僅摘要</span> <span class="cite">Abuelgasim et al., BMJ EBM 2021 PMID 32817011</span>。（<strong>安全警訊：1 歲以下嬰兒禁用蜂蜜，防肉毒桿菌中毒。</strong>）</li>
+    <li><strong>CVA / NAEB（嗜酸性發炎特質）：</strong>首選吸入型類固醇（ICS，或 ICS/LABA），ERS 2020 建議試驗療程約 1 個月評估療效；若有效須維持數月以利神經高敏感緩解 <span class="ev ev-a">ev-a</span> <span class="cite">ERS 2020 PMID 31515408 (OA)</span>。</li>
+    <li><strong>UACS（鼻竇炎／過敏性鼻炎）：</strong>鼻用類固醇、第二代抗組織胺（或急性期第一代抗組織胺合併去充血劑）、生理食鹽水洗鼻。</li>
+    <li><strong>ACEi 誘發咳嗽：</strong>佔服藥者一定比例且可能在服藥數月後才出現，唯一根治方式為改換 ARB 類降壓藥，停藥後通常 1–4 週（最長可達 3 個月）緩解。</li>
+  </ul>
+
+  <h3>4.2 難治性／不明原因慢性咳嗽（RCC / UCC）之藥理與非藥物實證</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">治療類別與藥物</th>
+        <th style="width:20%;">藥理機轉</th>
+        <th style="width:32%;">核心人體臨床試驗數據</th>
+        <th style="width:18%;">主要不良反應／限制</th>
+        <th style="width:12%;">證據等級</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Gefapixant</strong><br>（雙效 P2X2/3 拮抗劑）<br>45 mg BID</td>
+        <td>阻斷氣道迷走神經 P2X3 與 P2X2/3 異源受體，抑制 ATP 介導之周邊高敏感。</td>
+        <td><strong>COUGH-1 (N=730) &amp; COUGH-2 (N=1,314)</strong> 第三期 RCT：24h 咳嗽頻率較安慰劑降 <strong>-18.5%</strong>（W12, p=0.041）與 <strong>-14.6%</strong>（W24, p=0.031）；15 mg 無顯著差異。</td>
+        <td><strong>味覺異常</strong>極常見（dysgeusia 16.2–21.1%、ageusia 4.9–6.5%），因阻斷味蕾 P2X2/3 所致；FDA 尚未核准（歐日已核准）。</td>
+        <td><span class="ev ev-a">ev-a</span><br><span class="ev ev-u">僅摘要</span><br><span class="cite">Lancet 2022 PMID 35248186</span></td>
+      </tr>
+      <tr>
+        <td><strong>Camlipixant</strong><br>（高選擇性 P2X3 拮抗劑）<br>50 / 200 mg BID</td>
+        <td>高選擇性抑制同源 P2X3 受體，<strong>避開味蕾 P2X2/3 受體</strong>。</td>
+        <td><strong>SOOTHE Phase 2b (N=310, NCT04678206)</strong>：50 mg BID 降 24h 咳嗽頻率 <strong>-34.4%</strong>（p=0.0033）、200 mg BID 降 <strong>-34.2%</strong>（p=0.0047）；LCQ 與 VAS 均呈改善趨勢。</td>
+        <td>味覺異常大幅降至 <strong>4.8–6.5%</strong>（多為輕中度），無嚴重不良事件；第三期驗證中。</td>
+        <td><span class="ev ev-a">ev-a</span><br><span class="cite">AJRCCM 2025 PMID 40043302 (OA全文)</span></td>
+      </tr>
+      <tr>
+        <td><strong>Gabapentin</strong><br>最高 1,800 mg/日</td>
+        <td>結合中樞電壓閘控鈣離子通道 α2δ 次單元，降低延腦突觸神經傳遞物質釋放。</td>
+        <td>澳洲雙盲 RCT (N=62, 10 週)：LCQ 生活品質分數顯著改善 <strong>+1.80 分</strong>（95% CI 0.56–3.04, p=0.004，<strong>NNT=3.58</strong>）。</td>
+        <td>副作用發生率 <strong>31%</strong>（vs 安慰劑 10%），以頭暈、疲倦、噁心為主；停藥後效果多難持久。</td>
+        <td><span class="ev ev-a">ev-a</span><br><span class="ev ev-u">僅摘要</span><br><span class="cite">Lancet 2012 PMID 22951084</span></td>
+      </tr>
+      <tr>
+        <td><strong>Pregabalin + 語言治療</strong><br>300 mg/日 + SPT</td>
+        <td>中樞 α2δ 調節合併行為抑咳重塑。</td>
+        <td>雙盲 RCT (N=40)：合併療法較單獨 SPT 進一步提升 LCQ <strong>+3.5 分</strong>（95% CI 1.1–5.8）並降低 VAS <strong>-25.1 mm</strong>，停藥後 4 週未惡化。</td>
+        <td>頭暈、嗜睡、體重增加；屬仿單標示外使用（off-label）。</td>
+        <td><span class="ev ev-a">ev-a</span><br><span class="ev ev-u">僅摘要</span><br><span class="cite">Chest 2016 PMID 26447687</span></td>
+      </tr>
+      <tr>
+        <td><strong>低劑量緩釋 Morphine</strong><br>5–10 mg BID</td>
+        <td>作用於腦幹 μ 鴉片受體，直接抑制中樞咳嗽反射產生器。</td>
+        <td>ERS 2020 強烈推薦用於對其他治療無效之嚴重 RCC；起效快（通常 1 週內見效）。</td>
+        <td>便秘、嗜睡、成癮與呼吸抑制顧慮；需嚴格篩選個案並追蹤。</td>
+        <td><span class="ev ev-a">ev-a</span><br><span class="cite">ERS 2020 PMID 31515408 (OA)</span></td>
+      </tr>
+      <tr>
+        <td><strong>物理與語言治療 (PSALTI)</strong><br>4 次一對一訓練</td>
+        <td>喉部保濕衛生、咳嗽抑制技巧（吞嚥／噘嘴呼吸）、腹式呼吸，強化大腦皮質下行抑制。</td>
+        <td>英國多中心 RCT (N=75)：4 週後客觀 24h 咳嗽頻率較對照組降 <strong>-41%</strong>（p=0.030）、LCQ 增 <strong>+1.53 分</strong>（p=0.024），療效維持達 3 個月。</td>
+        <td>幾乎無藥物副作用；主要限制為國內具經驗之語言／呼吸治療師資源較少。</td>
+        <td><span class="ev ev-a">ev-a</span><br><span class="ev ev-u">僅摘要</span><br><span class="cite">Thorax 2017 PMID 27682331</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="figure-box">
+    <div class="figure-head">
+      <span>圖 4｜難治性慢性咳嗽（RCC）代表性療法之客觀咳嗽頻率降幅與味覺副作用對照</span>
+      <span class="figure-sub">均為「相對安慰劑／對照組之 24 小時客觀咳嗽頻率降幅（%）」｜來源：PMID 35248186, 40043302, 42319606, 27682331</span>
+    </div>
+    <svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="難治性慢性咳嗽療法療效與副作用對照圖">
+      <!-- Left: 24h cough frequency reduction -->
+      <text x="16" y="20" font-size="9.3" font-weight="700" fill="#16324f">A. 24 小時客觀咳嗽頻率較對照組降幅（%，愈長愈佳）</text>
+      <line x1="185" y1="30" x2="185" y2="165" stroke="#bcc8d8"/>
+      <line x1="185" y1="165" x2="410" y2="165" stroke="#bcc8d8"/>
+      <text x="185" y="179" text-anchor="middle" font-size="7.8" fill="#6b7b8f">0%</text>
+      <text x="297" y="179" text-anchor="middle" font-size="7.8" fill="#6b7b8f">-25%</text>
+      <text x="410" y="179" text-anchor="middle" font-size="7.8" fill="#6b7b8f">-50%</text>
+
+      <!-- scale 4.5px per 1% -->
+      <text x="179" y="49" text-anchor="end" font-size="8.2" fill="#18222f">PSALTI 行為治療 (N=75)</text>
+      <rect x="185" y="38" width="184.5" height="15" rx="2" fill="#1baf7a"/>
+      <text x="374" y="49" font-size="8.2" font-weight="700" fill="#0f6847">-41.0%</text>
+
+      <text x="179" y="75" text-anchor="end" font-size="8.2" fill="#18222f">雙效 P2X2/3 統合 (MA)</text>
+      <rect x="185" y="64" width="171.5" height="15" rx="2" fill="#eb6834"/>
+      <text x="361" y="75" font-size="8.2" font-weight="700" fill="#a63d12">-38.1%</text>
+
+      <text x="179" y="101" text-anchor="end" font-size="8.2" fill="#18222f">Camlipixant 50mg (Ph2b)</text>
+      <rect x="185" y="90" width="154.8" height="15" rx="2" fill="#2a78d6"/>
+      <text x="344" y="101" font-size="8.2" font-weight="700" fill="#1b4e8c">-34.4%</text>
+
+      <text x="179" y="127" text-anchor="end" font-size="8.2" fill="#18222f">Gefapixant 45mg (COUGH-1)</text>
+      <rect x="185" y="116" width="83.3" height="15" rx="2" fill="#eda100"/>
+      <text x="273" y="127" font-size="8.2" font-weight="700" fill="#8a5a00">-18.5%</text>
+
+      <text x="179" y="153" text-anchor="end" font-size="8.2" fill="#18222f">Gefapixant 45mg (COUGH-2)</text>
+      <rect x="185" y="142" width="65.7" height="15" rx="2" fill="#eda100" opacity="0.78"/>
+      <text x="255" y="153" font-size="8.2" font-weight="700" fill="#8a5a00">-14.6%</text>
+
+      <!-- Divider -->
+      <line x1="435" y1="12" x2="435" y2="185" stroke="#dce3ec" stroke-dasharray="3,3"/>
+
+      <!-- Right: Dysgeusia trade-off -->
+      <text x="450" y="20" font-size="9.3" font-weight="700" fill="#16324f">B. 味覺異常（Dysgeusia）發生率對比</text>
+      <line x1="575" y1="30" x2="575" y2="165" stroke="#bcc8d8"/>
+      <line x1="575" y1="165" x2="735" y2="165" stroke="#bcc8d8"/>
+      <text x="575" y="179" text-anchor="middle" font-size="7.8" fill="#6b7b8f">0%</text>
+      <text x="655" y="179" text-anchor="middle" font-size="7.8" fill="#6b7b8f">30%</text>
+      <text x="735" y="179" text-anchor="middle" font-size="7.8" fill="#6b7b8f">60%</text>
+
+      <!-- scale 2.66px per 1% -->
+      <text x="569" y="55" text-anchor="end" font-size="8.2" fill="#18222f">雙效 P2X2/3 (統合)</text>
+      <rect x="575" y="44" width="136.0" height="17" rx="2" fill="#eb6834"/>
+      <text x="715" y="56" font-size="8.4" font-weight="700" fill="#a63d12">51%</text>
+
+      <text x="569" y="95" text-anchor="end" font-size="8.2" fill="#18222f">選擇性 P2X3 (統合)</text>
+      <rect x="575" y="84" width="21.3" height="17" rx="2" fill="#2a78d6"/>
+      <text x="601" y="96" font-size="8.4" font-weight="700" fill="#1b4e8c">8%</text>
+
+      <text x="569" y="135" text-anchor="end" font-size="8.2" fill="#18222f">Camlipixant (SOOTHE)</text>
+      <rect x="575" y="124" width="17.3" height="17" rx="2" fill="#1baf7a"/>
+      <text x="597" y="136" font-size="8.4" font-weight="700" fill="#0f6847">4.8–6.5%</text>
+    </svg>
+    <div class="figure-cap">
+      <strong>解讀提醒：</strong>各試驗納入基準線咳嗽頻率不同（如 SOOTHE 限定清醒時 ≥25 次/小時且先經安慰劑導入期；COUGH-1/2 安慰劑效應高達約 50%），故本圖呈現跨試驗概覽而非頭對頭直接比較。2026 年 9 項 RCT (N=1,934) 劑量反應統合分析（PMID 42319606）證實：選擇性 P2X3 拮抗劑將味覺異常從 51% 大幅降至 8%（p&lt;0.0001）。
+    </div>
+  </div>
+
+  <div class="callout c-new">
+    <div class="callout-title">新知追蹤｜2025 年上海同濟醫院單中心 RCT：Flupentixol-Melitracen（黛力新）用於難治性慢性咳嗽</div>
+    <p style="margin:0;">
+      2025 年 <em>EClinicalMedicine</em> 發表一項納入 99 位對常規神經調節劑無效之 RCC 患者的雙盲 RCT：口服 Flupentixol 0.5 mg + Melitracen 10 mg BID 兩週，咳嗽緩解率（CSS 降 ≥50%）達 <strong>65.3% vs 安慰劑 32.0%</strong>（p=0.0009），不良事件 51.0% vs 34.0% 且皆為輕微可逆 <span class="ev ev-a">ev-a</span> <span class="ev ev-u">僅摘要</span> <span class="cite">Chen et al., EClinicalMedicine 2025 PMID 40808745</span>。但作者亦誠實指出：此為<strong>單中心試驗且缺乏客觀 24 小時咳嗽監測</strong>，尚需多中心驗證。
+    </p>
+  </div>
+
+  <div class="c-say">
+    <div class="callout-title">💬 門診白話框（可直接對病人說明）</div>
+    <p>「如果是普通感冒剛開始咳，1 歲以上其實喝點溫蜂蜜水就比很多成藥有效又安全。但如果是拖了好幾個月、檢查都正常卻還是狂咳的『難治性慢性咳嗽』，現在醫學界已經有專攻『安撫氣管神經』的新選擇——包括不影響味覺的新一代 P2X3 受體阻斷新藥（正在邁向臨床）、中樞神經調節藥，以及完全不靠吃藥的『止咳呼吸與喉部放鬆訓練』，配合對症治療，大多數人都能慢慢把咳嗽壓下來。」</p>
+  </div>
+</section>
+
+<!-- ==================== PART 5 ==================== -->
+<section class="section-break">
+  <div class="part-banner">
+    <div class="part-label">PART 5｜TCM PERSPECTIVE &amp; DUAL-TRACK EVIDENCE</div>
+    <h2>中醫觀點、古典傳承與現代雙軌實證</h2>
+    <p>依循「三層書寫原則」：先忠實重建中醫經典理論與辨證綱領，再以雙標籤客觀評讀現代中藥與針灸證據，最後明訂中西醫整合與轉診安全邊界。</p>
+  </div>
+
+  <h3>5.1 理論傳承與名家核心思路（Layer 1）</h3>
+  <p>
+    中醫對咳嗽的認識極為系統化，且與現代「跨系統神經反射」的觀念有驚人的結構呼應 <span class="ev ev-c">ev-c｜古典專著</span>：
+  </p>
+  <ul>
+    <li><strong>《黃帝內經・素問・咳論》「五臟六腑皆令人咳，非獨肺也」：</strong>肺為華蓋、主氣司呼吸，任何他臟失調（如「脾虛生痰」上貯於肺、「肝火犯肺」木火刑金、「腎不納氣」水飲上泛、胃氣上逆）最終皆「聚於胃，關於肺」而作咳。對照現代醫學，這正涵蓋了 <strong>GERC（胃氣上逆）、心源性／水飲咳（腎／心陽虛）、情志誘發喉咳（肝氣鬱結）與過敏體質（肺脾氣虛）</strong>。</li>
+    <li><strong>張景岳《景岳全書》「外感 vs 內傷」兩大綱領：</strong>將咳嗽一分為二——「外感之咳，其來在肺，故必由肺以及臟」，治宜辛散宣肺、忌過早斂肺閉門留寇；「內傷之咳，先病在臟，故必由臟以及肺」，治宜調理脾腎肝胃、培土生金或滋陰潤肺。</li>
+    <li><strong>程國彭《醫學心悟》止嗽散（感染後咳嗽的經典思路）：</strong>主張外感後期餘邪未清、肺氣失宣之「風咳」（喉癢即咳、遇風加劇），用藥貴在「溫潤和平、不寒不熱」，以紫菀、百部、桔梗、白前、荊芥、陳皮、甘草輕宣潤肺，避開過於寒涼冰伏或過於溫燥傷陰。</li>
+    <li><strong>張仲景《金匱要略》與溫病學派（葉天士／吳鞠通）：</strong>寒飲伏肺、痰稀白沫者用<strong>小青龍湯</strong>溫肺化飲；虛熱肺痿、乾咳少痰、咽燥氣逆者用<strong>麥門冬湯</strong>滋養肺胃津液；秋燥溫燥傷肺者，吳鞠通以<strong>桑杏湯</strong>、喻嘉言以<strong>清燥救肺湯</strong>清宣潤燥。</li>
+  </ul>
+
+  <h3>5.2 現代中醫藥與針灸臨床研究評讀（Layer 2：雙標籤評核）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:18%;">方藥／療法</th>
+        <th style="width:20%;">中醫辨證與適應族群</th>
+        <th style="width:36%;">現代臨床與機轉研究結果</th>
+        <th style="width:26%;">雙標籤評級與方法學解讀</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>蘇黃止咳膠囊</strong><br><span class="footnote">（麻黃、紫蘇葉、地龍、枇杷葉、紫蘇子、蟬蛻、前胡、牛蒡子、五味子）</span></td>
+        <td>「風邪犯肺、肺氣失宣」之 CVA、感染後咳嗽（PIC）與氣喘相關咳嗽。</td>
+        <td>① <strong>輕中度控制不良氣喘多中心雙盲 RCT（N=132, 合併 ICS/LABA）</strong>：顯著降低咳嗽 VAS、提高緩解率、降血中嗜酸性球與 IgE、改善小氣道功能（整體 ACT 未達顯著，穩定用藥亞組達顯著）<span class="cite">Phytomedicine 2025 PMID 40220421</span>。<br>② <strong>CVA 第四期單臂研究（N=1,033, 40 院）</strong>：14 天消失／基本消失率 67.21%，中位起效 3 天，相關 AE 2.24% <span class="cite">JTCM 2025 PMID 40810227</span>。<br>③ <strong>PIC 第四期單臂研究（N=542）</strong>：14 天緩解率 86.48%，相關 AE 3.32% <span class="cite">J Ethnopharmacol 2027 PMID 42762877</span>。</td>
+        <td>① <span class="ev ev-a">ev-a｜雙盲RCT</span> <span class="ev ev-u">僅摘要</span><br>②③ <span class="ev ev-c">ev-c｜單臂真實世界</span><br><span class="footnote">須注意：單臂研究無安慰劑組，且 PIC 具高度自然緩解率，不可將 86.5% 直接視為純藥物淨療效。</span></td>
+      </tr>
+      <tr>
+        <td><strong>止嗽散</strong><br>（Zhisou San）</td>
+        <td>外感後「風邪戀肺」之亞急性／感染後咳嗽（喉癢、遇冷風易咳）。</td>
+        <td>LPS + 香菸煙霧誘導之<strong>小鼠感染後咳嗽模型</strong>：顯著減少咳嗽次數、延長潛伏期，下調 BALF 中 TNF-α、IL-1β、Substance P、CGRP、NGF，並抑制 <strong>TRPA1 / TRPV1</strong> 表現 <span class="cite">J Ethnopharmacol 2024 PMID 38224794</span>。</td>
+        <td><span class="ev ev-b">ev-b｜動物機轉模型</span><br><span class="footnote">僅供「機轉上推測」其可能透過 TRPA1/TRPV1 調節神經源性發炎；尚需高品質雙盲人體 RCT 驗證。</span></td>
+      </tr>
+      <tr>
+        <td><strong>針灸相關療法</strong><br>（針對 GERC）</td>
+        <td>胃食道逆流相關慢性咳嗽（肝胃不和、胃氣上逆犯肺）。</td>
+        <td><strong>2026 年系統性回顧與統合分析（5 項 RCT, N=390）</strong>：相較單獨西藥，併用或單用針灸顯著降低日間（MD -0.41）與夜間咳嗽分數（MD -0.38），<strong>LCQ 提升 +2.29 分（p&lt;0.00001）</strong>，總有效率 RR=1.13，無嚴重不良事件 <span class="cite">Front Med 2026 PMID 41859159</span>。</td>
+        <td><span class="ev ev-a">ev-a｜系統回顧 (中度RoB)</span> <span class="ev ev-u">僅摘要</span><br><span class="footnote">RoB 2 評估為中度偏差風險（盲法與分配隱藏限制），規模尚小但安全性高。</span></td>
+      </tr>
+      <tr>
+        <td><strong>中醫穴位貼敷</strong><br>（針對 CVA）</td>
+        <td>咳嗽變異型氣喘（肺脾氣虛、伏痰內蘊）。</td>
+        <td><strong>系統性回顧與統合分析（13 項 RCT, N=1,237）</strong>：總有效率較對照組高（RD 0.13）、改善 FEV1（+0.35 L）與 LCQ（<strong>+2.30 分</strong>），降低血中 IgE 與嗜酸性球 <span class="cite">BioMed Res Int 2022 PMID 35941975</span>。</td>
+        <td><span class="ev ev-a">ev-a｜系統回顧 (OA全文)</span><br><span class="footnote">多數原始試驗來自中國大陸且缺乏假貼敷（sham）雙盲設計，判讀時應保守估計效應量。</span></td>
+      </tr>
+      <tr>
+        <td><strong>麥門冬湯</strong><br>（Bakumondoto）</td>
+        <td>氣陰兩虛、肺胃津傷之乾咳少痰、咽乾、感染後或 ACEi 相關乾咳。</td>
+        <td>日本臨床觀察顯示可提高部分咳嗽敏感度增高之非氣喘患者的咳嗽閾值；亦有小型試驗用於肺癌氣陰兩虛咳嗽 <span class="cite">PMID 14768364; 28625959</span>。</td>
+        <td><span class="ev ev-c">ev-c｜小型臨床觀察</span> <span class="ev ev-u">僅摘要</span><br><span class="footnote">日本漢方臨床應用廣泛，但現代多中心雙盲大型 RCT 證據仍有限。</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>5.3 中西醫臨床整合框（Layer 3）</h3>
+  <div class="tcm-grid">
+    <div class="tcm-col">
+      <h5>① 可作辨證與醫病溝通參考</h5>
+      <ul>
+        <li>以「五臟皆咳」向病人解釋為何鼻、胃、情緒都會引咳，降低病人對「只看肺」的執著。</li>
+        <li>將「風邪戀肺、咽癢遇冷即咳」精準對接 <strong>CHS／感染後咳嗽</strong>，引導病人重視喉部保濕與保暖。</li>
+        <li>外感初起忌過早重用五味子、烏梅等收斂止咳藥，呼應西醫「有濃痰時忌單純強力中樞鎮咳」。</li>
+      </ul>
+    </div>
+    <div class="tcm-col mid">
+      <h5>② 目前已有何種人體證據</h5>
+      <ul>
+        <li><strong>最佳定位：</strong>作為標準西醫治療（如 ICS/LABA、PPI）之<strong>輔助療法</strong>，或用於西藥無效／不耐受之亞急性與功能性久咳。</li>
+        <li>蘇黃止咳膠囊（氣喘輔助雙盲 RCT）與針灸／穴位貼敷（統合分析）具正向人體訊號，但多數單臂或無假對照試驗仍易受安慰劑與自然緩解影響。</li>
+        <li>止嗽散 TRP 通道調控目前屬動物機轉（ev-b），溝通時應誠實界定。</li>
+      </ul>
+    </div>
+    <div class="tcm-col warn">
+      <h5>③ 安全與轉診邊界（不可妥協）</h5>
+      <ul>
+        <li><strong>含麻黃方劑</strong>（如蘇黃止咳、小青龍湯）：高血壓未控、心律不整、冠心病、甲亢、攝護腺肥大與併用 MAOI 者慎用或禁用。</li>
+        <li><strong>含甘草方劑</strong>（如麥門冬湯、炙甘草）：長期大劑量須防低血鉀、水腫與血壓升高（假性醛固酮增多症）。</li>
+        <li><strong>細辛</strong>須嚴格遵循法規僅用根及根莖、控量且確保無馬兜鈴酸殘留。</li>
+        <li>中藥調理 <strong>2–4 週無明顯改善</strong>或出現任一紅旗徵象，立即轉診影像／肺功能檢查。</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="c-say">
+    <div class="callout-title">💬 門診白話框（可直接對病人說明）</div>
+    <p>「中醫講『五臟六腑皆令人咳』，跟現代醫學發現胃逆流、鼻過敏、自律神經失調都會引起久咳不謀而合。在確認沒有肺炎、腫瘤等危險問題後，中藥跟針灸能針對你的體質——像是咽喉乾癢怕冷風、痰多黏膩、還是胃氣往上頂——幫忙調整氣道發炎與神經敏感度；但吃藥期間如果有高血壓、心臟病或正在吃西藥，一定要告訴醫師避開交互作用。」</p>
+  </div>
+</section>
+
+<!-- ==================== PART 6: APPENDIX ==================== -->
+<section class="section-break compact-page">
+  <div class="part-banner">
+    <div class="part-label">PART 6｜APPENDIX &amp; AUDIT TRAIL</div>
+    <h2>附錄：門診核心決策速查表、檢索紀錄與待調閱清單</h2>
+    <p>本附錄確保報告中每一項核心數據皆可回溯驗證，並透明揭露付費牆限制下尚未完成全文核對的文獻。</p>
+  </div>
+
+  <h3>6.1 門診醫師 60 秒核心評估速查表</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:20%;">門診情境</th>
+        <th style="width:28%;">關鍵問診／理學線索</th>
+        <th style="width:28%;">必做檢查或第一線處置</th>
+        <th style="width:24%;">中醫整合切入點</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>急性咳嗽 (&lt;3w)</strong></td>
+        <td>上感症狀、發燒、喘鳴？排除肺炎與紅旗。</td>
+        <td>支持療法為主；1 歲以上可用蜂蜜；避免無指徵抗生素與兒童 OTC 止咳藥。</td>
+        <td>分清風寒／風熱／燥邪，輕宣透邪，忌早用收斂藥。</td>
+      </tr>
+      <tr>
+        <td><strong>亞急性咳嗽 (3–8w)</strong></td>
+        <td>感冒後遺留乾咳、咽癢、遇冷風或講話即咳。</td>
+        <td>評估 PIC 或百日咳；若 8 週未癒轉入慢性咳嗽流程。</td>
+        <td>疏風宣肺、潤肺利咽（如止嗽散、蘇黃類思路），重喉部保暖保濕。</td>
+      </tr>
+      <tr>
+        <td><strong>慢性咳嗽 (&gt;8w)</strong></td>
+        <td>清查 ACEi、吸菸史、夜咳（CVA）、鼻倒流（UACS）、火燒心（GERC）、耳反射（CHS）。</td>
+        <td><strong>必做 CXR + 肺功能</strong>；依 Treatable Traits 分階段驗證（ICS 1 個月／鼻噴劑／生活減重與選擇性抑酸）。</td>
+        <td>確立西醫診斷邊界後，依臟腑辨證輔助調體質、減低類固醇或抑酸劑依賴。</td>
+      </tr>
+      <tr>
+        <td><strong>難治性慢性咳嗽 (RCC)</strong></td>
+        <td>常規檢查與對因治療皆無效，生活品質重創（漏尿、失眠）。</td>
+        <td>轉介語言／行為抑咳治療（PSALTI）、評估 Gabapentin / 低劑量 Morphine 或未來選擇性 P2X3 新藥。</td>
+        <td>針灸調節迷走神經與情志（合谷、列缺、內關、足三里等思路）合併潤肺安神。</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>6.2 文獻檢索與查核紀錄（Search &amp; Verification Log）</h3>
+  <ul>
+    <li><strong>檢索資料庫：</strong>PubMed (NCBI E-utilities)、PMC Open Access Subset (BioC JSON)、Europe PMC。</li>
+    <li><strong>檢索日期：</strong>2026 年 12 月 24 日｜<strong>檢索範圍：</strong>2012–2026 年國際指引（ERS 2020、CHEST 2016/2018、BTS 2023、中華醫學會呼吸病學分會指南更新）、Cochrane 系統性回顧、關鍵第三期／第二期 RCT 及中醫藥統合分析。</li>
+    <li><strong>OA 全文已完成核實（6 篇核心文獻）：</strong>
+      ERS 2020 指引 (<code>PMID 31515408</code>)、Nature Reviews Disease Primers 2022 (<code>PMID 35773287</code>)、Camlipixant SOOTHE Phase 2b (<code>PMID 40043302</code>)、中國慢性咳嗽盛行率統合分析 (<code>PMID 35151307</code>)、感染後咳嗽中醫辨證綜述 (<code>PMID 36405059</code>)、CVA 穴位貼敷統合分析 (<code>PMID 35941975</code>)。
+    </li>
+    <li><strong>合規聲明：</strong>本報告全程遵守著作權與資料庫使用條款，<strong>未使用 Sci-Hub 或任何繞過付費牆之工具</strong>。所有無法於 PMC OA 取得全文之文獻均僅引述 PubMed 摘要中明確可驗證之數據，並標記 <code>ev-u／僅摘要</code>。</li>
+  </ul>
+
+  <h3>6.3 未能全文核實之文獻清單（節錄，完整版見 <code>待調閱清單.md</code>）</h3>
+  <table>
+    <thead>
+      <tr>
+        <th style="width:10%;">優先度</th>
+        <th style="width:14%;">PMID</th>
+        <th style="width:46%;">文獻標題與期刊</th>
+        <th style="width:30%;">補齊全文後可強化之內容</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>🔴 必要</strong></td>
+        <td><code>38088193</code></td>
+        <td>Parker SM et al. <em>British Thoracic Society Clinical Statement on chronic cough in adults.</em> Thorax 2023.</td>
+        <td>PubMed 無摘要；需全文核實英國最新診斷流程與轉診細節。</td>
+      </tr>
+      <tr>
+        <td><strong>🔴 必要</strong></td>
+        <td><code>35248186</code></td>
+        <td>McGarvey LP et al. <em>Gefapixant in RCC/UCC (COUGH-1 &amp; COUGH-2).</em> Lancet 2022.</td>
+        <td>需核實 52 週延伸期安全性、各亞組反應與停藥率。</td>
+      </tr>
+      <tr>
+        <td><strong>🔴 必要</strong></td>
+        <td><code>40220421</code></td>
+        <td>Pan Y et al. <em>Suhuang Zhike capsules in adults with asthma (RCT).</em> Phytomedicine 2025.</td>
+        <td>需核實實際咳嗽 VAS 降幅數值、p 值、盲法品質與併藥細節。</td>
+      </tr>
+      <tr>
+        <td><strong>🟡 有用</strong></td>
+        <td><code>22951084</code><br><code>27682331</code></td>
+        <td>Ryan NM (Gabapentin, Lancet 2012) &amp; Chamberlain Mitchell (PSALTI, Thorax 2017).</td>
+        <td>核實 Gabapentin 劑量滴定表與 PSALTI 具體 4 週訓練菜單。</td>
+      </tr>
+      <tr>
+        <td><strong>🟡 有用</strong></td>
+        <td><code>32817011</code><br><code>41859159</code></td>
+        <td>Abuelgasim (Honey, BMJ EBM 2021) &amp; Choi (Acupuncture for GERC, Front Med 2026).</td>
+        <td>核實蜂蜜劑量規範、針灸取穴處方與 GRADE 證據降級細項。</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="footnote">
+    <strong>後續更新流程：</strong>若您透過醫院圖書館或合法個人訂閱取得上述 PDF，請放入 <code>reports/cough-evidence-report/papers/</code> 資料夾並告知檔名，系統將立即抽數核對、修正初稿（並於附錄透明記錄更正歷程）後重新印製新版 PDF。
+  </p>
+</section>
+
+</body>
+</html>
